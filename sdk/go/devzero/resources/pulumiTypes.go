@@ -3781,6 +3781,276 @@ func (o HorizontalScalingArgsPtrOutput) TargetUtilization() pulumi.Float64PtrOut
 	}).(pulumi.Float64PtrOutput)
 }
 
+type JVMHeapRuleConfigArgs struct {
+	// Whether JVM heap optimization is enabled.
+	Enabled *bool `pulumi:"enabled"`
+	// Multiplier applied on top of the target percentile for safety headroom.
+	HeadroomMultiplier *float64 `pulumi:"headroomMultiplier"`
+	// Maximum heap size in bytes.
+	MaxHeapBytes *int `pulumi:"maxHeapBytes"`
+	// Minimum heap size in bytes.
+	MinHeapBytes *int `pulumi:"minHeapBytes"`
+	// Non-heap overhead in bytes (alternative to percent).
+	NonHeapOverheadBytes *int `pulumi:"nonHeapOverheadBytes"`
+	// Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+	NonHeapOverheadPercent *float64 `pulumi:"nonHeapOverheadPercent"`
+	// Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+	PreferContainerSupport *bool `pulumi:"preferContainerSupport"`
+	// Target percentile for heap sizing (0.0–1.0).
+	TargetPercentile *float64 `pulumi:"targetPercentile"`
+}
+
+// JVMHeapRuleConfigArgsInput is an input type that accepts JVMHeapRuleConfigArgsArgs and JVMHeapRuleConfigArgsOutput values.
+// You can construct a concrete instance of `JVMHeapRuleConfigArgsInput` via:
+//
+//	JVMHeapRuleConfigArgsArgs{...}
+type JVMHeapRuleConfigArgsInput interface {
+	pulumi.Input
+
+	ToJVMHeapRuleConfigArgsOutput() JVMHeapRuleConfigArgsOutput
+	ToJVMHeapRuleConfigArgsOutputWithContext(context.Context) JVMHeapRuleConfigArgsOutput
+}
+
+type JVMHeapRuleConfigArgsArgs struct {
+	// Whether JVM heap optimization is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Multiplier applied on top of the target percentile for safety headroom.
+	HeadroomMultiplier pulumi.Float64PtrInput `pulumi:"headroomMultiplier"`
+	// Maximum heap size in bytes.
+	MaxHeapBytes pulumi.IntPtrInput `pulumi:"maxHeapBytes"`
+	// Minimum heap size in bytes.
+	MinHeapBytes pulumi.IntPtrInput `pulumi:"minHeapBytes"`
+	// Non-heap overhead in bytes (alternative to percent).
+	NonHeapOverheadBytes pulumi.IntPtrInput `pulumi:"nonHeapOverheadBytes"`
+	// Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+	NonHeapOverheadPercent pulumi.Float64PtrInput `pulumi:"nonHeapOverheadPercent"`
+	// Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+	PreferContainerSupport pulumi.BoolPtrInput `pulumi:"preferContainerSupport"`
+	// Target percentile for heap sizing (0.0–1.0).
+	TargetPercentile pulumi.Float64PtrInput `pulumi:"targetPercentile"`
+}
+
+func (JVMHeapRuleConfigArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*JVMHeapRuleConfigArgs)(nil)).Elem()
+}
+
+func (i JVMHeapRuleConfigArgsArgs) ToJVMHeapRuleConfigArgsOutput() JVMHeapRuleConfigArgsOutput {
+	return i.ToJVMHeapRuleConfigArgsOutputWithContext(context.Background())
+}
+
+func (i JVMHeapRuleConfigArgsArgs) ToJVMHeapRuleConfigArgsOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JVMHeapRuleConfigArgsOutput)
+}
+
+func (i JVMHeapRuleConfigArgsArgs) ToJVMHeapRuleConfigArgsPtrOutput() JVMHeapRuleConfigArgsPtrOutput {
+	return i.ToJVMHeapRuleConfigArgsPtrOutputWithContext(context.Background())
+}
+
+func (i JVMHeapRuleConfigArgsArgs) ToJVMHeapRuleConfigArgsPtrOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JVMHeapRuleConfigArgsOutput).ToJVMHeapRuleConfigArgsPtrOutputWithContext(ctx)
+}
+
+// JVMHeapRuleConfigArgsPtrInput is an input type that accepts JVMHeapRuleConfigArgsArgs, JVMHeapRuleConfigArgsPtr and JVMHeapRuleConfigArgsPtrOutput values.
+// You can construct a concrete instance of `JVMHeapRuleConfigArgsPtrInput` via:
+//
+//	        JVMHeapRuleConfigArgsArgs{...}
+//
+//	or:
+//
+//	        nil
+type JVMHeapRuleConfigArgsPtrInput interface {
+	pulumi.Input
+
+	ToJVMHeapRuleConfigArgsPtrOutput() JVMHeapRuleConfigArgsPtrOutput
+	ToJVMHeapRuleConfigArgsPtrOutputWithContext(context.Context) JVMHeapRuleConfigArgsPtrOutput
+}
+
+type jvmheapRuleConfigArgsPtrType JVMHeapRuleConfigArgsArgs
+
+func JVMHeapRuleConfigArgsPtr(v *JVMHeapRuleConfigArgsArgs) JVMHeapRuleConfigArgsPtrInput {
+	return (*jvmheapRuleConfigArgsPtrType)(v)
+}
+
+func (*jvmheapRuleConfigArgsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**JVMHeapRuleConfigArgs)(nil)).Elem()
+}
+
+func (i *jvmheapRuleConfigArgsPtrType) ToJVMHeapRuleConfigArgsPtrOutput() JVMHeapRuleConfigArgsPtrOutput {
+	return i.ToJVMHeapRuleConfigArgsPtrOutputWithContext(context.Background())
+}
+
+func (i *jvmheapRuleConfigArgsPtrType) ToJVMHeapRuleConfigArgsPtrOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JVMHeapRuleConfigArgsPtrOutput)
+}
+
+type JVMHeapRuleConfigArgsOutput struct{ *pulumi.OutputState }
+
+func (JVMHeapRuleConfigArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*JVMHeapRuleConfigArgs)(nil)).Elem()
+}
+
+func (o JVMHeapRuleConfigArgsOutput) ToJVMHeapRuleConfigArgsOutput() JVMHeapRuleConfigArgsOutput {
+	return o
+}
+
+func (o JVMHeapRuleConfigArgsOutput) ToJVMHeapRuleConfigArgsOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsOutput {
+	return o
+}
+
+func (o JVMHeapRuleConfigArgsOutput) ToJVMHeapRuleConfigArgsPtrOutput() JVMHeapRuleConfigArgsPtrOutput {
+	return o.ToJVMHeapRuleConfigArgsPtrOutputWithContext(context.Background())
+}
+
+func (o JVMHeapRuleConfigArgsOutput) ToJVMHeapRuleConfigArgsPtrOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v JVMHeapRuleConfigArgs) *JVMHeapRuleConfigArgs {
+		return &v
+	}).(JVMHeapRuleConfigArgsPtrOutput)
+}
+
+// Whether JVM heap optimization is enabled.
+func (o JVMHeapRuleConfigArgsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Multiplier applied on top of the target percentile for safety headroom.
+func (o JVMHeapRuleConfigArgsOutput) HeadroomMultiplier() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *float64 { return v.HeadroomMultiplier }).(pulumi.Float64PtrOutput)
+}
+
+// Maximum heap size in bytes.
+func (o JVMHeapRuleConfigArgsOutput) MaxHeapBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *int { return v.MaxHeapBytes }).(pulumi.IntPtrOutput)
+}
+
+// Minimum heap size in bytes.
+func (o JVMHeapRuleConfigArgsOutput) MinHeapBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *int { return v.MinHeapBytes }).(pulumi.IntPtrOutput)
+}
+
+// Non-heap overhead in bytes (alternative to percent).
+func (o JVMHeapRuleConfigArgsOutput) NonHeapOverheadBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *int { return v.NonHeapOverheadBytes }).(pulumi.IntPtrOutput)
+}
+
+// Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+func (o JVMHeapRuleConfigArgsOutput) NonHeapOverheadPercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *float64 { return v.NonHeapOverheadPercent }).(pulumi.Float64PtrOutput)
+}
+
+// Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+func (o JVMHeapRuleConfigArgsOutput) PreferContainerSupport() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *bool { return v.PreferContainerSupport }).(pulumi.BoolPtrOutput)
+}
+
+// Target percentile for heap sizing (0.0–1.0).
+func (o JVMHeapRuleConfigArgsOutput) TargetPercentile() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v JVMHeapRuleConfigArgs) *float64 { return v.TargetPercentile }).(pulumi.Float64PtrOutput)
+}
+
+type JVMHeapRuleConfigArgsPtrOutput struct{ *pulumi.OutputState }
+
+func (JVMHeapRuleConfigArgsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**JVMHeapRuleConfigArgs)(nil)).Elem()
+}
+
+func (o JVMHeapRuleConfigArgsPtrOutput) ToJVMHeapRuleConfigArgsPtrOutput() JVMHeapRuleConfigArgsPtrOutput {
+	return o
+}
+
+func (o JVMHeapRuleConfigArgsPtrOutput) ToJVMHeapRuleConfigArgsPtrOutputWithContext(ctx context.Context) JVMHeapRuleConfigArgsPtrOutput {
+	return o
+}
+
+func (o JVMHeapRuleConfigArgsPtrOutput) Elem() JVMHeapRuleConfigArgsOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) JVMHeapRuleConfigArgs {
+		if v != nil {
+			return *v
+		}
+		var ret JVMHeapRuleConfigArgs
+		return ret
+	}).(JVMHeapRuleConfigArgsOutput)
+}
+
+// Whether JVM heap optimization is enabled.
+func (o JVMHeapRuleConfigArgsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Multiplier applied on top of the target percentile for safety headroom.
+func (o JVMHeapRuleConfigArgsPtrOutput) HeadroomMultiplier() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.HeadroomMultiplier
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Maximum heap size in bytes.
+func (o JVMHeapRuleConfigArgsPtrOutput) MaxHeapBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxHeapBytes
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum heap size in bytes.
+func (o JVMHeapRuleConfigArgsPtrOutput) MinHeapBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinHeapBytes
+	}).(pulumi.IntPtrOutput)
+}
+
+// Non-heap overhead in bytes (alternative to percent).
+func (o JVMHeapRuleConfigArgsPtrOutput) NonHeapOverheadBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NonHeapOverheadBytes
+	}).(pulumi.IntPtrOutput)
+}
+
+// Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+func (o JVMHeapRuleConfigArgsPtrOutput) NonHeapOverheadPercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.NonHeapOverheadPercent
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+func (o JVMHeapRuleConfigArgsPtrOutput) PreferContainerSupport() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PreferContainerSupport
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Target percentile for heap sizing (0.0–1.0).
+func (o JVMHeapRuleConfigArgsPtrOutput) TargetPercentile() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *JVMHeapRuleConfigArgs) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TargetPercentile
+	}).(pulumi.Float64PtrOutput)
+}
+
 type KubeletConfigurationArgs struct {
 	// DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
 	ClusterDns []string `pulumi:"clusterDns"`
@@ -5534,6 +5804,162 @@ func (o SecurityGroupSelectorTermArgsArrayOutput) Index(i pulumi.IntInput) Secur
 	}).(SecurityGroupSelectorTermArgsOutput)
 }
 
+type StringSetSelectorArgs struct {
+	// Values to include. If non-empty, the value must match one entry.
+	In []string `pulumi:"in"`
+	// Values to exclude. Always excluded regardless of In.
+	NotIn []string `pulumi:"notIn"`
+}
+
+// StringSetSelectorArgsInput is an input type that accepts StringSetSelectorArgsArgs and StringSetSelectorArgsOutput values.
+// You can construct a concrete instance of `StringSetSelectorArgsInput` via:
+//
+//	StringSetSelectorArgsArgs{...}
+type StringSetSelectorArgsInput interface {
+	pulumi.Input
+
+	ToStringSetSelectorArgsOutput() StringSetSelectorArgsOutput
+	ToStringSetSelectorArgsOutputWithContext(context.Context) StringSetSelectorArgsOutput
+}
+
+type StringSetSelectorArgsArgs struct {
+	// Values to include. If non-empty, the value must match one entry.
+	In pulumi.StringArrayInput `pulumi:"in"`
+	// Values to exclude. Always excluded regardless of In.
+	NotIn pulumi.StringArrayInput `pulumi:"notIn"`
+}
+
+func (StringSetSelectorArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StringSetSelectorArgs)(nil)).Elem()
+}
+
+func (i StringSetSelectorArgsArgs) ToStringSetSelectorArgsOutput() StringSetSelectorArgsOutput {
+	return i.ToStringSetSelectorArgsOutputWithContext(context.Background())
+}
+
+func (i StringSetSelectorArgsArgs) ToStringSetSelectorArgsOutputWithContext(ctx context.Context) StringSetSelectorArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StringSetSelectorArgsOutput)
+}
+
+func (i StringSetSelectorArgsArgs) ToStringSetSelectorArgsPtrOutput() StringSetSelectorArgsPtrOutput {
+	return i.ToStringSetSelectorArgsPtrOutputWithContext(context.Background())
+}
+
+func (i StringSetSelectorArgsArgs) ToStringSetSelectorArgsPtrOutputWithContext(ctx context.Context) StringSetSelectorArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StringSetSelectorArgsOutput).ToStringSetSelectorArgsPtrOutputWithContext(ctx)
+}
+
+// StringSetSelectorArgsPtrInput is an input type that accepts StringSetSelectorArgsArgs, StringSetSelectorArgsPtr and StringSetSelectorArgsPtrOutput values.
+// You can construct a concrete instance of `StringSetSelectorArgsPtrInput` via:
+//
+//	        StringSetSelectorArgsArgs{...}
+//
+//	or:
+//
+//	        nil
+type StringSetSelectorArgsPtrInput interface {
+	pulumi.Input
+
+	ToStringSetSelectorArgsPtrOutput() StringSetSelectorArgsPtrOutput
+	ToStringSetSelectorArgsPtrOutputWithContext(context.Context) StringSetSelectorArgsPtrOutput
+}
+
+type stringSetSelectorArgsPtrType StringSetSelectorArgsArgs
+
+func StringSetSelectorArgsPtr(v *StringSetSelectorArgsArgs) StringSetSelectorArgsPtrInput {
+	return (*stringSetSelectorArgsPtrType)(v)
+}
+
+func (*stringSetSelectorArgsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StringSetSelectorArgs)(nil)).Elem()
+}
+
+func (i *stringSetSelectorArgsPtrType) ToStringSetSelectorArgsPtrOutput() StringSetSelectorArgsPtrOutput {
+	return i.ToStringSetSelectorArgsPtrOutputWithContext(context.Background())
+}
+
+func (i *stringSetSelectorArgsPtrType) ToStringSetSelectorArgsPtrOutputWithContext(ctx context.Context) StringSetSelectorArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StringSetSelectorArgsPtrOutput)
+}
+
+type StringSetSelectorArgsOutput struct{ *pulumi.OutputState }
+
+func (StringSetSelectorArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StringSetSelectorArgs)(nil)).Elem()
+}
+
+func (o StringSetSelectorArgsOutput) ToStringSetSelectorArgsOutput() StringSetSelectorArgsOutput {
+	return o
+}
+
+func (o StringSetSelectorArgsOutput) ToStringSetSelectorArgsOutputWithContext(ctx context.Context) StringSetSelectorArgsOutput {
+	return o
+}
+
+func (o StringSetSelectorArgsOutput) ToStringSetSelectorArgsPtrOutput() StringSetSelectorArgsPtrOutput {
+	return o.ToStringSetSelectorArgsPtrOutputWithContext(context.Background())
+}
+
+func (o StringSetSelectorArgsOutput) ToStringSetSelectorArgsPtrOutputWithContext(ctx context.Context) StringSetSelectorArgsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StringSetSelectorArgs) *StringSetSelectorArgs {
+		return &v
+	}).(StringSetSelectorArgsPtrOutput)
+}
+
+// Values to include. If non-empty, the value must match one entry.
+func (o StringSetSelectorArgsOutput) In() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StringSetSelectorArgs) []string { return v.In }).(pulumi.StringArrayOutput)
+}
+
+// Values to exclude. Always excluded regardless of In.
+func (o StringSetSelectorArgsOutput) NotIn() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StringSetSelectorArgs) []string { return v.NotIn }).(pulumi.StringArrayOutput)
+}
+
+type StringSetSelectorArgsPtrOutput struct{ *pulumi.OutputState }
+
+func (StringSetSelectorArgsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StringSetSelectorArgs)(nil)).Elem()
+}
+
+func (o StringSetSelectorArgsPtrOutput) ToStringSetSelectorArgsPtrOutput() StringSetSelectorArgsPtrOutput {
+	return o
+}
+
+func (o StringSetSelectorArgsPtrOutput) ToStringSetSelectorArgsPtrOutputWithContext(ctx context.Context) StringSetSelectorArgsPtrOutput {
+	return o
+}
+
+func (o StringSetSelectorArgsPtrOutput) Elem() StringSetSelectorArgsOutput {
+	return o.ApplyT(func(v *StringSetSelectorArgs) StringSetSelectorArgs {
+		if v != nil {
+			return *v
+		}
+		var ret StringSetSelectorArgs
+		return ret
+	}).(StringSetSelectorArgsOutput)
+}
+
+// Values to include. If non-empty, the value must match one entry.
+func (o StringSetSelectorArgsPtrOutput) In() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *StringSetSelectorArgs) []string {
+		if v == nil {
+			return nil
+		}
+		return v.In
+	}).(pulumi.StringArrayOutput)
+}
+
+// Values to exclude. Always excluded regardless of In.
+func (o StringSetSelectorArgsPtrOutput) NotIn() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *StringSetSelectorArgs) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NotIn
+	}).(pulumi.StringArrayOutput)
+}
+
 type SubnetSelectorTermArgs struct {
 	// Explicit AWS subnet ID (use instead of tags for a fixed subnet). Example: 'subnet-0a1b2c3d4e5f'.
 	Id *string `pulumi:"id"`
@@ -6369,6 +6795,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*HPAScalingRulesArgsPtrInput)(nil)).Elem(), HPAScalingRulesArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HorizontalScalingArgsInput)(nil)).Elem(), HorizontalScalingArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HorizontalScalingArgsPtrInput)(nil)).Elem(), HorizontalScalingArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JVMHeapRuleConfigArgsInput)(nil)).Elem(), JVMHeapRuleConfigArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JVMHeapRuleConfigArgsPtrInput)(nil)).Elem(), JVMHeapRuleConfigArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubeletConfigurationArgsInput)(nil)).Elem(), KubeletConfigurationArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubeletConfigurationArgsPtrInput)(nil)).Elem(), KubeletConfigurationArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LabelSelectorArgsInput)(nil)).Elem(), LabelSelectorArgsArgs{})
@@ -6387,6 +6815,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceRuleConfigArgsPtrInput)(nil)).Elem(), ResourceRuleConfigArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityGroupSelectorTermArgsInput)(nil)).Elem(), SecurityGroupSelectorTermArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityGroupSelectorTermArgsArrayInput)(nil)).Elem(), SecurityGroupSelectorTermArgsArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StringSetSelectorArgsInput)(nil)).Elem(), StringSetSelectorArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StringSetSelectorArgsPtrInput)(nil)).Elem(), StringSetSelectorArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SubnetSelectorTermArgsInput)(nil)).Elem(), SubnetSelectorTermArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SubnetSelectorTermArgsArrayInput)(nil)).Elem(), SubnetSelectorTermArgsArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaintArgsInput)(nil)).Elem(), TaintArgsArgs{})
@@ -6431,6 +6861,8 @@ func init() {
 	pulumi.RegisterOutputType(HPAScalingRulesArgsPtrOutput{})
 	pulumi.RegisterOutputType(HorizontalScalingArgsOutput{})
 	pulumi.RegisterOutputType(HorizontalScalingArgsPtrOutput{})
+	pulumi.RegisterOutputType(JVMHeapRuleConfigArgsOutput{})
+	pulumi.RegisterOutputType(JVMHeapRuleConfigArgsPtrOutput{})
 	pulumi.RegisterOutputType(KubeletConfigurationArgsOutput{})
 	pulumi.RegisterOutputType(KubeletConfigurationArgsPtrOutput{})
 	pulumi.RegisterOutputType(LabelSelectorArgsOutput{})
@@ -6449,6 +6881,8 @@ func init() {
 	pulumi.RegisterOutputType(ResourceRuleConfigArgsPtrOutput{})
 	pulumi.RegisterOutputType(SecurityGroupSelectorTermArgsOutput{})
 	pulumi.RegisterOutputType(SecurityGroupSelectorTermArgsArrayOutput{})
+	pulumi.RegisterOutputType(StringSetSelectorArgsOutput{})
+	pulumi.RegisterOutputType(StringSetSelectorArgsPtrOutput{})
 	pulumi.RegisterOutputType(SubnetSelectorTermArgsOutput{})
 	pulumi.RegisterOutputType(SubnetSelectorTermArgsArrayOutput{})
 	pulumi.RegisterOutputType(TaintArgsOutput{})

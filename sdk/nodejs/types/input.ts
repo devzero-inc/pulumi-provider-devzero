@@ -504,6 +504,41 @@ export namespace resources {
         targetUtilization?: pulumi.Input<number>;
     }
 
+    export interface JVMHeapRuleConfigArgsArgs {
+        /**
+         * Whether JVM heap optimization is enabled.
+         */
+        enabled?: pulumi.Input<boolean>;
+        /**
+         * Multiplier applied on top of the target percentile for safety headroom.
+         */
+        headroomMultiplier?: pulumi.Input<number>;
+        /**
+         * Maximum heap size in bytes.
+         */
+        maxHeapBytes?: pulumi.Input<number>;
+        /**
+         * Minimum heap size in bytes.
+         */
+        minHeapBytes?: pulumi.Input<number>;
+        /**
+         * Non-heap overhead in bytes (alternative to percent).
+         */
+        nonHeapOverheadBytes?: pulumi.Input<number>;
+        /**
+         * Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+         */
+        nonHeapOverheadPercent?: pulumi.Input<number>;
+        /**
+         * Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+         */
+        preferContainerSupport?: pulumi.Input<boolean>;
+        /**
+         * Target percentile for heap sizing (0.0–1.0).
+         */
+        targetPercentile?: pulumi.Input<number>;
+    }
+
     export interface KubeletConfigurationArgsArgs {
         /**
          * DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
@@ -693,6 +728,17 @@ export namespace resources {
          * Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
          */
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    }
+
+    export interface StringSetSelectorArgsArgs {
+        /**
+         * Values to include. If non-empty, the value must match one entry.
+         */
+        in?: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Values to exclude. Always excluded regardless of In.
+         */
+        notIn?: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface SubnetSelectorTermArgsArgs {

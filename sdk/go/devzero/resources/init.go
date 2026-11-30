@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &NodePolicy{}
 	case "devzero:resources:NodePolicyTarget":
 		r = &NodePolicyTarget{}
+	case "devzero:resources:WorkloadOptimizationPolicy":
+		r = &WorkloadOptimizationPolicy{}
 	case "devzero:resources:WorkloadPolicy":
 		r = &WorkloadPolicy{}
 	case "devzero:resources:WorkloadPolicyTarget":

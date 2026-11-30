@@ -504,6 +504,41 @@ export namespace resources {
         targetUtilization?: number;
     }
 
+    export interface JVMHeapRuleConfigArgs {
+        /**
+         * Whether JVM heap optimization is enabled.
+         */
+        enabled?: boolean;
+        /**
+         * Multiplier applied on top of the target percentile for safety headroom.
+         */
+        headroomMultiplier?: number;
+        /**
+         * Maximum heap size in bytes.
+         */
+        maxHeapBytes?: number;
+        /**
+         * Minimum heap size in bytes.
+         */
+        minHeapBytes?: number;
+        /**
+         * Non-heap overhead in bytes (alternative to percent).
+         */
+        nonHeapOverheadBytes?: number;
+        /**
+         * Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+         */
+        nonHeapOverheadPercent?: number;
+        /**
+         * Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+         */
+        preferContainerSupport?: boolean;
+        /**
+         * Target percentile for heap sizing (0.0–1.0).
+         */
+        targetPercentile?: number;
+    }
+
     export interface KubeletConfigurationArgs {
         /**
          * DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
@@ -693,6 +728,17 @@ export namespace resources {
          * Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
          */
         tags?: {[key: string]: string};
+    }
+
+    export interface StringSetSelectorArgs {
+        /**
+         * Values to include. If non-empty, the value must match one entry.
+         */
+        in?: string[];
+        /**
+         * Values to exclude. Always excluded regardless of In.
+         */
+        notIn?: string[];
     }
 
     export interface SubnetSelectorTermArgs {

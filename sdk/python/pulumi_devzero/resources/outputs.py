@@ -34,6 +34,7 @@ __all__ = [
     'HPAScalingPolicyArgs',
     'HPAScalingRulesArgs',
     'HorizontalScalingArgs',
+    'JVMHeapRuleConfigArgs',
     'KubeletConfigurationArgs',
     'LabelSelectorArgs',
     'LabelSelectorRequirementArgs',
@@ -43,6 +44,7 @@ __all__ = [
     'ResourceLimitsArgs',
     'ResourceRuleConfigArgs',
     'SecurityGroupSelectorTermArgs',
+    'StringSetSelectorArgs',
     'SubnetSelectorTermArgs',
     'TaintArgs',
     'VerticalScalingArgs',
@@ -1939,6 +1941,138 @@ class HorizontalScalingArgs(dict):
 
 
 @pulumi.output_type
+class JVMHeapRuleConfigArgs(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headroomMultiplier":
+            suggest = "headroom_multiplier"
+        elif key == "maxHeapBytes":
+            suggest = "max_heap_bytes"
+        elif key == "minHeapBytes":
+            suggest = "min_heap_bytes"
+        elif key == "nonHeapOverheadBytes":
+            suggest = "non_heap_overhead_bytes"
+        elif key == "nonHeapOverheadPercent":
+            suggest = "non_heap_overhead_percent"
+        elif key == "preferContainerSupport":
+            suggest = "prefer_container_support"
+        elif key == "targetPercentile":
+            suggest = "target_percentile"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in JVMHeapRuleConfigArgs. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        JVMHeapRuleConfigArgs.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        JVMHeapRuleConfigArgs.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 headroom_multiplier: Optional[_builtins.float] = None,
+                 max_heap_bytes: Optional[_builtins.int] = None,
+                 min_heap_bytes: Optional[_builtins.int] = None,
+                 non_heap_overhead_bytes: Optional[_builtins.int] = None,
+                 non_heap_overhead_percent: Optional[_builtins.float] = None,
+                 prefer_container_support: Optional[_builtins.bool] = None,
+                 target_percentile: Optional[_builtins.float] = None):
+        """
+        :param _builtins.bool enabled: Whether JVM heap optimization is enabled.
+        :param _builtins.float headroom_multiplier: Multiplier applied on top of the target percentile for safety headroom.
+        :param _builtins.int max_heap_bytes: Maximum heap size in bytes.
+        :param _builtins.int min_heap_bytes: Minimum heap size in bytes.
+        :param _builtins.int non_heap_overhead_bytes: Non-heap overhead in bytes (alternative to percent).
+        :param _builtins.float non_heap_overhead_percent: Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+        :param _builtins.bool prefer_container_support: Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+        :param _builtins.float target_percentile: Target percentile for heap sizing (0.0–1.0).
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if headroom_multiplier is not None:
+            pulumi.set(__self__, "headroom_multiplier", headroom_multiplier)
+        if max_heap_bytes is not None:
+            pulumi.set(__self__, "max_heap_bytes", max_heap_bytes)
+        if min_heap_bytes is not None:
+            pulumi.set(__self__, "min_heap_bytes", min_heap_bytes)
+        if non_heap_overhead_bytes is not None:
+            pulumi.set(__self__, "non_heap_overhead_bytes", non_heap_overhead_bytes)
+        if non_heap_overhead_percent is not None:
+            pulumi.set(__self__, "non_heap_overhead_percent", non_heap_overhead_percent)
+        if prefer_container_support is not None:
+            pulumi.set(__self__, "prefer_container_support", prefer_container_support)
+        if target_percentile is not None:
+            pulumi.set(__self__, "target_percentile", target_percentile)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether JVM heap optimization is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headroomMultiplier")
+    def headroom_multiplier(self) -> Optional[_builtins.float]:
+        """
+        Multiplier applied on top of the target percentile for safety headroom.
+        """
+        return pulumi.get(self, "headroom_multiplier")
+
+    @_builtins.property
+    @pulumi.getter(name="maxHeapBytes")
+    def max_heap_bytes(self) -> Optional[_builtins.int]:
+        """
+        Maximum heap size in bytes.
+        """
+        return pulumi.get(self, "max_heap_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="minHeapBytes")
+    def min_heap_bytes(self) -> Optional[_builtins.int]:
+        """
+        Minimum heap size in bytes.
+        """
+        return pulumi.get(self, "min_heap_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="nonHeapOverheadBytes")
+    def non_heap_overhead_bytes(self) -> Optional[_builtins.int]:
+        """
+        Non-heap overhead in bytes (alternative to percent).
+        """
+        return pulumi.get(self, "non_heap_overhead_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="nonHeapOverheadPercent")
+    def non_heap_overhead_percent(self) -> Optional[_builtins.float]:
+        """
+        Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
+        """
+        return pulumi.get(self, "non_heap_overhead_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="preferContainerSupport")
+    def prefer_container_support(self) -> Optional[_builtins.bool]:
+        """
+        Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
+        """
+        return pulumi.get(self, "prefer_container_support")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPercentile")
+    def target_percentile(self) -> Optional[_builtins.float]:
+        """
+        Target percentile for heap sizing (0.0–1.0).
+        """
+        return pulumi.get(self, "target_percentile")
+
+
+@pulumi.output_type
 class KubeletConfigurationArgs(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2678,6 +2812,56 @@ class SecurityGroupSelectorTermArgs(dict):
         Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
         """
         return pulumi.get(self, "tags")
+
+
+@pulumi.output_type
+class StringSetSelectorArgs(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "in":
+            suggest = "in_"
+        elif key == "notIn":
+            suggest = "not_in"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StringSetSelectorArgs. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StringSetSelectorArgs.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StringSetSelectorArgs.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 in_: Optional[Sequence[_builtins.str]] = None,
+                 not_in: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] in_: Values to include. If non-empty, the value must match one entry.
+        :param Sequence[_builtins.str] not_in: Values to exclude. Always excluded regardless of In.
+        """
+        if in_ is not None:
+            pulumi.set(__self__, "in_", in_)
+        if not_in is not None:
+            pulumi.set(__self__, "not_in", not_in)
+
+    @_builtins.property
+    @pulumi.getter(name="in")
+    def in_(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Values to include. If non-empty, the value must match one entry.
+        """
+        return pulumi.get(self, "in_")
+
+    @_builtins.property
+    @pulumi.getter(name="notIn")
+    def not_in(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Values to exclude. Always excluded regardless of In.
+        """
+        return pulumi.get(self, "not_in")
 
 
 @pulumi.output_type

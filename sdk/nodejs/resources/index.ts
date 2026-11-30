@@ -25,6 +25,11 @@ export type NodePolicyTarget = import("./nodePolicyTarget").NodePolicyTarget;
 export const NodePolicyTarget: typeof import("./nodePolicyTarget").NodePolicyTarget = null as any;
 utilities.lazyLoad(exports, ["NodePolicyTarget"], () => require("./nodePolicyTarget"));
 
+export { WorkloadOptimizationPolicyArgs } from "./workloadOptimizationPolicy";
+export type WorkloadOptimizationPolicy = import("./workloadOptimizationPolicy").WorkloadOptimizationPolicy;
+export const WorkloadOptimizationPolicy: typeof import("./workloadOptimizationPolicy").WorkloadOptimizationPolicy = null as any;
+utilities.lazyLoad(exports, ["WorkloadOptimizationPolicy"], () => require("./workloadOptimizationPolicy"));
+
 export { WorkloadPolicyArgs } from "./workloadPolicy";
 export type WorkloadPolicy = import("./workloadPolicy").WorkloadPolicy;
 export const WorkloadPolicy: typeof import("./workloadPolicy").WorkloadPolicy = null as any;
@@ -51,6 +56,8 @@ const _module = {
                 return new NodePolicy(name, <any>undefined, { urn })
             case "devzero:resources:NodePolicyTarget":
                 return new NodePolicyTarget(name, <any>undefined, { urn })
+            case "devzero:resources:WorkloadOptimizationPolicy":
+                return new WorkloadOptimizationPolicy(name, <any>undefined, { urn })
             case "devzero:resources:WorkloadPolicy":
                 return new WorkloadPolicy(name, <any>undefined, { urn })
             case "devzero:resources:WorkloadPolicyTarget":
