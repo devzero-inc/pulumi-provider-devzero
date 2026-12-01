@@ -153,4 +153,54 @@ func TestWorkloadOptimizationPolicy_WithSelectors(t *testing.T) {
 	assert.True(t, createResp.Output.LiveMigrationEnabled)
 }
 
+func TestWorkloadOptimizationPolicy_ToggleDisabled(t *testing.T) {
+	withFakeServer(t)
+	ctx := context.Background()
+	r := &WorkloadOptimizationPolicy{}
+
+	// Create enabled (default).
+	createResp, err := r.Create(ctx, infer.CreateRequest[WorkloadOptimizationPolicyArgs]{
+		Inputs: WorkloadOptimizationPolicyArgs{
+			Name: "toggle-disabled-wop",
+		},
+	})
+	require.NoError(t, err)
+	assert.False(t, createResp.Output.Disabled)
+
+	id := createResp.ID
+
+	// Update: flip disabled true — must converge and reflect server state.
+	updateResp, err := r.Update(ctx, infer.UpdateRequest[WorkloadOptimizationPolicyArgs, WorkloadOptimizationPolicyState]{
+		ID: id,
+		Inputs: WorkloadOptimizationPolicyArgs{
+			Name:     "toggle-disabled-wop",
+			Disabled: true,
+		},
+		State: createResp.Output,
+	})
+	require.NoError(t, err)
+	assert.True(t, updateResp.Output.Disabled, "policy should be disabled after update")
+
+	// Read back: server state must agree.
+	readResp, err := r.Read(ctx, infer.ReadRequest[WorkloadOptimizationPolicyArgs, WorkloadOptimizationPolicyState]{
+		ID:     id,
+		Inputs: updateResp.Output.WorkloadOptimizationPolicyArgs,
+		State:  updateResp.Output,
+	})
+	require.NoError(t, err)
+	assert.True(t, readResp.State.Disabled, "read-back state should show disabled=true")
+
+	// Update: flip disabled back to false — must converge.
+	updateResp2, err := r.Update(ctx, infer.UpdateRequest[WorkloadOptimizationPolicyArgs, WorkloadOptimizationPolicyState]{
+		ID: id,
+		Inputs: WorkloadOptimizationPolicyArgs{
+			Name:     "toggle-disabled-wop",
+			Disabled: false,
+		},
+		State: updateResp.Output,
+	})
+	require.NoError(t, err)
+	assert.False(t, updateResp2.Output.Disabled, "policy should be re-enabled after second update")
+}
+
 func intPtr(i int) *int { return &i }

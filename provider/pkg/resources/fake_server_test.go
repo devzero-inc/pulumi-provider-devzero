@@ -468,6 +468,17 @@ func (f *fakeBackend) DeleteWorkloadOptimizationPolicy(_ context.Context, req *c
 	return connect.NewResponse(&apiv1.DeleteWorkloadOptimizationPolicyResponse{}), nil
 }
 
+func (f *fakeBackend) ToggleWorkloadOptimizationPolicyDisabled(_ context.Context, req *connect.Request[apiv1.ToggleWorkloadOptimizationPolicyDisabledRequest]) (*connect.Response[apiv1.ToggleWorkloadOptimizationPolicyDisabledResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	p, ok := f.wop[req.Msg.PolicyId]
+	if !ok {
+		return nil, connect.NewError(connect.CodeNotFound, fmt.Errorf("workload optimization policy not found"))
+	}
+	p.Disabled = req.Msg.Disabled
+	return connect.NewResponse(&apiv1.ToggleWorkloadOptimizationPolicyDisabledResponse{Policy: p}), nil
+}
+
 // ---------------------------------------------------------------------------
 // Harness plumbing
 // ---------------------------------------------------------------------------

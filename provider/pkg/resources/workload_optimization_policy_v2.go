@@ -223,9 +223,25 @@ func (w *WorkloadOptimizationPolicy) Update(
 			fmt.Errorf("UpdateWorkloadOptimizationPolicy: %w", err)
 	}
 
-	return infer.UpdateResponse[WorkloadOptimizationPolicyState]{
-		Output: wopProtoToState(resp.Msg.Policy),
-	}, nil
+	out := wopProtoToState(resp.Msg.Policy)
+
+	// disabled is not part of UpdateWorkloadOptimizationPolicyRequest; use the
+	// dedicated toggle RPC when the value changes.
+	if req.Inputs.Disabled != out.Disabled {
+		tResp, err := cs.RecommendationClient.ToggleWorkloadOptimizationPolicyDisabled(ctx,
+			connect.NewRequest(&apiv1.ToggleWorkloadOptimizationPolicyDisabledRequest{
+				TeamId:   cs.TeamID,
+				PolicyId: req.ID,
+				Disabled: req.Inputs.Disabled,
+			}))
+		if err != nil {
+			return infer.UpdateResponse[WorkloadOptimizationPolicyState]{},
+				fmt.Errorf("ToggleWorkloadOptimizationPolicyDisabled: %w", err)
+		}
+		out = wopProtoToState(tResp.Msg.Policy)
+	}
+
+	return infer.UpdateResponse[WorkloadOptimizationPolicyState]{Output: out}, nil
 }
 
 // Delete removes a WorkloadOptimizationPolicy via the API.
