@@ -118,5 +118,14 @@ func validateWorkloadRuleArgs(a WorkloadRuleArgs) error {
 	if err := validateEnumList("actionTriggers", a.ActionTriggers, validActionTriggers); err != nil {
 		return err
 	}
-	return validateEnumList("detectionTriggers", a.DetectionTriggers, validDetectionTriggers)
+	if err := validateEnumList("detectionTriggers", a.DetectionTriggers, validDetectionTriggers); err != nil {
+		return err
+	}
+	if a.StartupPeriodSeconds != nil {
+		return fmt.Errorf("devzero: startupPeriodSeconds is no longer accepted by the API; remove it from your configuration")
+	}
+	if err := rejectRemovedRuleFields(a.CpuRule); err != nil {
+		return fmt.Errorf("cpuRule: %w", err)
+	}
+	return rejectRemovedRuleFields(a.MemoryRule)
 }

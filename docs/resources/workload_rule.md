@@ -48,20 +48,17 @@ const rule = new resources.WorkloadRule("manual-rule", {
     useInPlaceVerticalScaling: true,
 
     cpuRule: {
-        enabled:             true,
-        targetPercentile:    0.9,
-        maxScaleUpPercent:   50,
-        maxScaleDownPercent: 20,
-        limitMultiplier:     1.5,
-        floorPercent:        20,
-        ceilingPercent:      200,
+        enabled:          true,
+        targetPercentile: 0.9,
+        limitMultiplier:  1.5,
+        floorPercent:     20,
+        ceilingPercent:   200,
     },
     memoryRule: {
-        enabled:             true,
-        targetPercentile:    0.95,
-        maxScaleDownPercent: 10,
-        requestUseRss:       true,
-        limitUseRss:         true,
+        enabled:          true,
+        targetPercentile: 0.95,
+        requestUseRss:    true,
+        limitUseRss:      true,
     },
 
     emergencyResponse: {
@@ -130,7 +127,6 @@ const rule = new resources.WorkloadRule("per-container", {
 | `cronSchedule` | string | 5-field UTC cron expression. Required when `actionTriggers` includes `'on_schedule'`. Example: `'0 2 * * *'`. |
 | `cooldownMinutes` | int | Minimum minutes between consecutive recommendation applications. Example: `60`. |
 | `lookbackPeriodSeconds` | int | Metrics lookback window in seconds. Example: `604800` (7 days). |
-| `startupPeriodSeconds` | int | Seconds after workload start to exclude from usage data. Example: `300`. |
 | `liveMigrationEnabled` | bool | Allow live pod migration (CRIU) when applying recommendations. Example: `false`. |
 | `useInPlaceVerticalScaling` | bool | Use in-place pod vertical scaling instead of pod restarts. Example: `false`. |
 
@@ -143,16 +139,12 @@ Used by `cpuRule`, `memoryRule`, and per-container `cpuRule`/`memoryRule`/`gpuRu
 | `enabled` | bool | Enable this resource axis rule. Example: `true`. |
 | `minRequest` | int | Minimum resource request (millicores for CPU, bytes for memory/GPU). Example: `100`. |
 | `maxRequest` | int | Maximum resource request (millicores for CPU, bytes for memory/GPU). Example: `4000`. |
-| `initialRequest` | int | Initial resource request set when no history is available. |
 | `targetPercentile` | float | Percentile of usage data used as the recommendation target (`0.0`–`1.0`). Example: `0.95`. |
-| `maxScaleUpPercent` | float | Maximum percentage increase allowed in a single cycle. Example: `50.0`. |
-| `maxScaleDownPercent` | float | Maximum percentage decrease allowed in a single cycle. Example: `20.0`. |
 | `floorPercent` | int | Minimum request as a percentage of the current value (floor guard). Example: `20`. |
 | `ceilingPercent` | int | Maximum request as a percentage of the current value (ceiling guard). Example: `200`. |
 | `limitMultiplier` | float | Multiplier applied to the request to derive the resource limit. Example: `1.5`. |
 | `limitsAdjustmentEnabled` | bool | Whether to also adjust resource limits alongside requests. Example: `true`. |
 | `limitsRemovalEnabled` | bool | Actively remove limits from workloads. Example: `false`. |
-| `initialLimit` | int | Initial resource limit set when no history is available. |
 | `limitFloorPercent` | int | Minimum limit as a percentage of the current value. |
 | `limitCeilingPercent` | int | Maximum limit as a percentage of the current value. |
 | `requestUseRss` | bool | Use RSS (resident set size) instead of working set for memory request recommendations. |

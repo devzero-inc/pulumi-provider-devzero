@@ -43,9 +43,11 @@ func (r *ResourceRuleConfigArgs) Annotate(a infer.Annotator) {
 	a.Describe(&r.LimitMultiplier, "Multiplier applied to the request to derive the resource limit. Example: 1.5.")
 	a.Describe(&r.LimitsAdjustmentEnabled, "Whether to also adjust resource limits alongside requests. Example: true.")
 	a.Describe(&r.TargetPercentile, "Percentile of usage data used as the recommendation target (0-1). Example: 0.95.")
-	a.Describe(&r.MaxScaleUpPercent, "Maximum percentage increase allowed in a single cycle. Example: 50.0.")
-	a.Describe(&r.MaxScaleDownPercent, "Maximum percentage decrease allowed in a single cycle. Example: 20.0.")
+	a.Describe(&r.MaxScaleUpPercent, "Removed: no longer accepted by the API. Setting this field returns an error.")
+	a.Describe(&r.MaxScaleDownPercent, "Removed: no longer accepted by the API. Setting this field returns an error.")
 	a.Describe(&r.LimitsRemovalEnabled, "Actively remove limits from workloads. Example: false.")
+	a.Describe(&r.InitialRequest, "Removed: no longer accepted by the API. Setting this field returns an error.")
+	a.Describe(&r.InitialLimit, "Removed: no longer accepted by the API. Setting this field returns an error.")
 }
 
 // HPAMetricTriggerArgs configures a single metric source for the HPA.
@@ -225,7 +227,7 @@ func (a *WorkloadRuleArgs) Annotate(ann infer.Annotator) {
 	ann.Describe(&a.MemoryRule, "Memory vertical scaling rule configuration.")
 	ann.Describe(&a.EmergencyResponse, "Emergency response configuration for OOM and CPU throttle events.")
 	ann.Describe(&a.ActionTriggers, "When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: [\"on_detection\"].")
-	ann.Describe(&a.StartupPeriodSeconds, "Seconds after workload start to exclude from usage data. Example: 300.")
+	ann.Describe(&a.StartupPeriodSeconds, "Removed: no longer accepted by the API. Setting this field returns an error.")
 	ann.Describe(&a.CronSchedule, "Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.")
 	ann.Describe(&a.CooldownMinutes, "Minimum minutes between consecutive recommendation applications. Example: 60.")
 	ann.Describe(&a.DetectionTriggers, "Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: [\"pod_creation\"].")
@@ -494,10 +496,6 @@ func ruleProtoToArgs(r *apiv1.WorkloadRule) WorkloadRuleArgs {
 		v := int(*r.LookbackPeriodSeconds)
 		a.LookbackPeriodSeconds = &v
 	}
-	if r.StartupPeriodSeconds != nil {
-		v := int(*r.StartupPeriodSeconds)
-		a.StartupPeriodSeconds = &v
-	}
 	if r.CronSchedule != nil {
 		a.CronSchedule = r.CronSchedule
 	}
@@ -520,10 +518,26 @@ func ruleProtoToArgs(r *apiv1.WorkloadRule) WorkloadRuleArgs {
 	return a
 }
 
-// validateContainerRules is a placeholder for per-container rule validation.
-// MaxScaleUpPercent and MaxScaleDownPercent were previously validated here,
-// but those fields were removed from ResourceRuleConfig in the proto.
-func validateContainerRules(_ []ContainerResourceRuleConfigArgs) error {
+// rejectRemovedRuleFields returns an error if any resource rule field that is
+// no longer accepted by the API is set. These fields were removed from
+// ResourceRuleConfig in the proto; setting them is silently dropped and causes
+// permanent drift in pulumi preview. We reject them explicitly so the user
+// gets a clear error rather than a confusing no-op.
+func rejectRemovedRuleFields(r *ResourceRuleConfigArgs) error {
+	if r != nil && (r.MaxScaleUpPercent != nil || r.MaxScaleDownPercent != nil || r.InitialRequest != nil || r.InitialLimit != nil) {
+		return fmt.Errorf("devzero: maxScaleUpPercent, maxScaleDownPercent, initialRequest, and initialLimit are no longer supported by the API; remove them from your configuration")
+	}
+	return nil
+}
+
+func validateContainerRules(cs []ContainerResourceRuleConfigArgs) error {
+	for _, c := range cs {
+		for _, r := range []*ResourceRuleConfigArgs{c.CpuRule, c.MemoryRule, c.GpuRule} {
+			if err := rejectRemovedRuleFields(r); err != nil {
+				return fmt.Errorf("container %q: %w", c.ContainerName, err)
+			}
+		}
+	}
 	return nil
 }
 

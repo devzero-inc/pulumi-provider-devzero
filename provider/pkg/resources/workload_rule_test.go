@@ -480,6 +480,59 @@ func TestWorkloadRule_Delete_APIError(t *testing.T) {
 	}
 }
 
+// ---------- validation ----------
+
+func TestWorkloadRule_Create_RejectsRemovedFields(t *testing.T) {
+	w := &WorkloadRule{}
+	base := WorkloadRuleArgs{ClusterID: "c", Namespace: "ns", Kind: "Deployment", Name: "app"}
+
+	for name, mutate := range map[string]func(*WorkloadRuleArgs){
+		"startupPeriodSeconds": func(a *WorkloadRuleArgs) {
+			v := 300
+			a.StartupPeriodSeconds = &v
+		},
+		"cpuRule.maxScaleUpPercent": func(a *WorkloadRuleArgs) {
+			v := 50.0
+			a.CpuRule = &ResourceRuleConfigArgs{MaxScaleUpPercent: &v}
+		},
+		"cpuRule.maxScaleDownPercent": func(a *WorkloadRuleArgs) {
+			v := 20.0
+			a.CpuRule = &ResourceRuleConfigArgs{MaxScaleDownPercent: &v}
+		},
+		"cpuRule.initialRequest": func(a *WorkloadRuleArgs) {
+			v := 100
+			a.CpuRule = &ResourceRuleConfigArgs{InitialRequest: &v}
+		},
+		"cpuRule.initialLimit": func(a *WorkloadRuleArgs) {
+			v := 200
+			a.CpuRule = &ResourceRuleConfigArgs{InitialLimit: &v}
+		},
+		"memoryRule.maxScaleDownPercent": func(a *WorkloadRuleArgs) {
+			v := 10.0
+			a.MemoryRule = &ResourceRuleConfigArgs{MaxScaleDownPercent: &v}
+		},
+		"container.maxScaleUpPercent": func(a *WorkloadRuleArgs) {
+			v := 50.0
+			a.Containers = []ContainerResourceRuleConfigArgs{{
+				ContainerName: "main",
+				CpuRule:       &ResourceRuleConfigArgs{MaxScaleUpPercent: &v},
+			}}
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			args := base
+			mutate(&args)
+			_, err := w.Create(context.Background(), infer.CreateRequest[WorkloadRuleArgs]{
+				Inputs: args,
+				DryRun: true,
+			})
+			if err == nil {
+				t.Fatalf("expected validation error for %s, got nil", name)
+			}
+		})
+	}
+}
+
 // ---------- conversion round-trips ----------
 
 func TestResourceRuleConfig_RoundTrip(t *testing.T) {
@@ -487,8 +540,6 @@ func TestResourceRuleConfig_RoundTrip(t *testing.T) {
 	maxReq := 4000
 	limitMul := 1.5
 	targetPct := 0.95
-	maxUp := 50.0
-	maxDown := 20.0
 
 	a := &ResourceRuleConfigArgs{
 		Enabled:                 true,
@@ -497,8 +548,6 @@ func TestResourceRuleConfig_RoundTrip(t *testing.T) {
 		LimitMultiplier:         &limitMul,
 		LimitsAdjustmentEnabled: true,
 		TargetPercentile:        &targetPct,
-		MaxScaleUpPercent:       &maxUp,
-		MaxScaleDownPercent:     &maxDown,
 		LimitsRemovalEnabled:    true,
 	}
 
