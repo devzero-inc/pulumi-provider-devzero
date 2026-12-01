@@ -68,24 +68,36 @@ type WorkloadOptimizationPolicyArgs struct {
 	DetectionTriggers []string `pulumi:"detectionTriggers,optional"`
 
 	// Scheduler settings
-	SchedulerPlugins          []string `pulumi:"schedulerPlugins,optional"`
-	DefragmentationSchedule   *string  `pulumi:"defragmentationSchedule,optional"`
-	LiveMigrationEnabled      bool     `pulumi:"liveMigrationEnabled,optional"`
-	UseInPlaceVerticalScaling bool     `pulumi:"useInPlaceVerticalScaling,optional"`
+	LiveMigrationEnabled            bool `pulumi:"liveMigrationEnabled,optional"`
+	UseInPlaceVerticalScaling       bool `pulumi:"useInPlaceVerticalScaling,optional"`
 	AllowInPlaceMemoryLimitDecrease bool `pulumi:"allowInPlaceMemoryLimitDecrease,optional"`
-	HpaEnabled                bool     `pulumi:"hpaEnabled,optional"`
+	HpaEnabled                      bool `pulumi:"hpaEnabled,optional"`
+
+	// Ownership / config mode
+	TakeOverOwned    bool   `pulumi:"takeOverOwned,optional"`
+	TakeOverExternal bool   `pulumi:"takeOverExternal,optional"`
+	ConfigMode       string `pulumi:"configMode,optional"`
 
 	// Metrics lookback
 	LookbackPeriodSeconds *int `pulumi:"lookbackPeriodSeconds,optional"`
 
 	// Resource optimization settings
-	CpuRule                      *ResourceRuleConfigArgs    `pulumi:"cpuRule,optional"`
-	MemoryRule                   *ResourceRuleConfigArgs    `pulumi:"memoryRule,optional"`
-	GpuRule                      *ResourceRuleConfigArgs    `pulumi:"gpuRule,optional"`
-	HpaRule                      *HPARuleConfigArgs         `pulumi:"hpaRule,optional"`
-	JvmHeapRule                  *JVMHeapRuleConfigArgs     `pulumi:"jvmHeapRule,optional"`
-	JvmCpuStartupFloorMillicores *int                       `pulumi:"jvmCpuStartupFloorMillicores,optional"`
+	CpuRule                      *ResourceRuleConfigArgs      `pulumi:"cpuRule,optional"`
+	MemoryRule                   *ResourceRuleConfigArgs      `pulumi:"memoryRule,optional"`
+	JvmHeapRule                  *JVMHeapRuleConfigArgs       `pulumi:"jvmHeapRule,optional"`
+	JvmCpuStartupFloorMillicores *int                         `pulumi:"jvmCpuStartupFloorMillicores,optional"`
 	EmergencyResponse            *EmergencyResponseConfigArgs `pulumi:"emergencyResponse,optional"`
+
+	// Generic optimization tuning
+	MinChangePercent             *float64 `pulumi:"minChangePercent,optional"`
+	EnablePmaxProtection         *bool    `pulumi:"enablePmaxProtection,optional"`
+	PmaxRatioThreshold           *float64 `pulumi:"pmaxRatioThreshold,optional"`
+	CpuPmaxRatioThreshold        *float64 `pulumi:"cpuPmaxRatioThreshold,optional"`
+	CpuStartupBoostEnabled       *bool    `pulumi:"cpuStartupBoostEnabled,optional"`
+	CpuStartupSettleSeconds      *int     `pulumi:"cpuStartupSettleSeconds,optional"`
+	CpuStartupMaxSeconds         *int     `pulumi:"cpuStartupMaxSeconds,optional"`
+	HpaHandling                  string   `pulumi:"hpaHandling,optional"`
+	HpaTargetHeadroomPercent     *float64 `pulumi:"hpaTargetHeadroomPercent,optional"`
 }
 
 // Annotate provides SDK documentation and defaults for WorkloadOptimizationPolicyArgs fields.
@@ -103,20 +115,28 @@ func (a *WorkloadOptimizationPolicyArgs) Annotate(ann infer.Annotator) {
 	ann.Describe(&a.CronSchedule, "Cron expression for scheduled actions (e.g. '0 2 * * *').")
 	ann.Describe(&a.CooldownMinutes, "Minimum minutes between successive actions. Default: 360.")
 	ann.Describe(&a.DetectionTriggers, "Events that trigger workload detection.")
-	ann.Describe(&a.SchedulerPlugins, "Scheduler plugin names to enable.")
-	ann.Describe(&a.DefragmentationSchedule, "Cron expression for defragmentation runs.")
 	ann.Describe(&a.LiveMigrationEnabled, "When true, use CRIU live migration instead of pod eviction.")
 	ann.Describe(&a.UseInPlaceVerticalScaling, "When true, use in-place vertical scaling (IPVS) where supported.")
 	ann.Describe(&a.AllowInPlaceMemoryLimitDecrease, "Allow in-place memory limit decrease (requires useInPlaceVerticalScaling).")
 	ann.Describe(&a.HpaEnabled, "When true, HPA management is enabled for matching workloads.")
+	ann.Describe(&a.TakeOverOwned, "When true, claim workloads already owned by another policy.")
+	ann.Describe(&a.TakeOverExternal, "When true, claim workloads owned by an external/CRD provider.")
+	ann.Describe(&a.ConfigMode, "Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).")
 	ann.Describe(&a.LookbackPeriodSeconds, "Metrics lookback window in seconds. Default: 7 days.")
 	ann.Describe(&a.CpuRule, "CPU vertical scaling configuration.")
 	ann.Describe(&a.MemoryRule, "Memory vertical scaling configuration.")
-	ann.Describe(&a.GpuRule, "GPU vertical scaling configuration.")
-	ann.Describe(&a.HpaRule, "HPA (Horizontal Pod Autoscaler) configuration.")
 	ann.Describe(&a.JvmHeapRule, "JVM heap optimization configuration.")
 	ann.Describe(&a.JvmCpuStartupFloorMillicores, "Minimum CPU millicores during JVM startup.")
 	ann.Describe(&a.EmergencyResponse, "Emergency response configuration for resource pressure events.")
+	ann.Describe(&a.MinChangePercent, "Minimum percent change required before a new recommendation is applied.")
+	ann.Describe(&a.EnablePmaxProtection, "Enable pmax (peak-max) protection to avoid OOM from burst load.")
+	ann.Describe(&a.PmaxRatioThreshold, "Memory pmax ratio threshold (0.0–1.0) used for pmax protection.")
+	ann.Describe(&a.CpuPmaxRatioThreshold, "CPU pmax ratio threshold (0.0–1.0) used for pmax protection.")
+	ann.Describe(&a.CpuStartupBoostEnabled, "Enable CPU startup boost to allow temporary higher CPU on pod start.")
+	ann.Describe(&a.CpuStartupSettleSeconds, "Seconds after pod start before startup boost expires.")
+	ann.Describe(&a.CpuStartupMaxSeconds, "Maximum seconds startup boost is allowed to run.")
+	ann.Describe(&a.HpaHandling, "How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.")
+	ann.Describe(&a.HpaTargetHeadroomPercent, "Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.")
 }
 
 // WorkloadOptimizationPolicyState is the full persisted state.
@@ -358,9 +378,13 @@ func jvmHeapRuleFromProto(p *apiv1.JVMHeapRuleConfig) *JVMHeapRuleConfigArgs {
 }
 
 func argsToWOPSettings(a WorkloadOptimizationPolicyArgs) *apiv1.GenericOptimizationSettings {
-	hasSettings := a.CpuRule != nil || a.MemoryRule != nil || a.GpuRule != nil ||
-		a.HpaRule != nil || a.JvmHeapRule != nil || a.JvmCpuStartupFloorMillicores != nil ||
-		a.EmergencyResponse != nil
+	hasSettings := a.CpuRule != nil || a.MemoryRule != nil ||
+		a.JvmHeapRule != nil || a.JvmCpuStartupFloorMillicores != nil ||
+		a.EmergencyResponse != nil || a.MinChangePercent != nil ||
+		a.EnablePmaxProtection != nil || a.PmaxRatioThreshold != nil ||
+		a.CpuPmaxRatioThreshold != nil || a.CpuStartupBoostEnabled != nil ||
+		a.CpuStartupSettleSeconds != nil || a.CpuStartupMaxSeconds != nil ||
+		a.HpaHandling != "" || a.HpaTargetHeadroomPercent != nil
 	if !hasSettings {
 		return nil
 	}
@@ -371,12 +395,6 @@ func argsToWOPSettings(a WorkloadOptimizationPolicyArgs) *apiv1.GenericOptimizat
 	if a.MemoryRule != nil {
 		s.MemoryRule = resourceRuleConfigToProto(a.MemoryRule)
 	}
-	if a.GpuRule != nil {
-		s.GpuRule = resourceRuleConfigToProto(a.GpuRule)
-	}
-	if a.HpaRule != nil {
-		s.HpaRule = hpaRuleConfigToProto(a.HpaRule)
-	}
 	if a.JvmHeapRule != nil {
 		s.JvmHeapRule = jvmHeapRuleToProto(a.JvmHeapRule)
 	}
@@ -386,6 +404,42 @@ func argsToWOPSettings(a WorkloadOptimizationPolicyArgs) *apiv1.GenericOptimizat
 	}
 	if a.EmergencyResponse != nil {
 		s.EmergencyResponse = emergencyResponseToProto(a.EmergencyResponse)
+	}
+	if a.MinChangePercent != nil {
+		v := float32(*a.MinChangePercent)
+		s.MinChangePercent = &v
+	}
+	if a.EnablePmaxProtection != nil {
+		v := *a.EnablePmaxProtection
+		s.EnablePmaxProtection = &v
+	}
+	if a.PmaxRatioThreshold != nil {
+		v := float32(*a.PmaxRatioThreshold)
+		s.PmaxRatioThreshold = &v
+	}
+	if a.CpuPmaxRatioThreshold != nil {
+		v := float32(*a.CpuPmaxRatioThreshold)
+		s.CpuPmaxRatioThreshold = &v
+	}
+	if a.CpuStartupBoostEnabled != nil {
+		v := *a.CpuStartupBoostEnabled
+		s.CpuStartupBoostEnabled = &v
+	}
+	if a.CpuStartupSettleSeconds != nil {
+		v := int32(*a.CpuStartupSettleSeconds)
+		s.CpuStartupSettleSeconds = &v
+	}
+	if a.CpuStartupMaxSeconds != nil {
+		v := int32(*a.CpuStartupMaxSeconds)
+		s.CpuStartupMaxSeconds = &v
+	}
+	if a.HpaHandling != "" {
+		v := hpaHandlingToProto(a.HpaHandling)
+		s.HpaHandling = &v
+	}
+	if a.HpaTargetHeadroomPercent != nil {
+		v := float32(*a.HpaTargetHeadroomPercent)
+		s.HpaTargetHeadroomPercent = &v
 	}
 	return s
 }
@@ -404,12 +458,13 @@ func argsToCreateWOPRequest(teamID string, a WorkloadOptimizationPolicyArgs) (*a
 		ActionTriggers:                  actionTriggers,
 		CronSchedule:                    a.CronSchedule,
 		DetectionTriggers:               detectionTriggers,
-		SchedulerPlugins:                a.SchedulerPlugins,
-		DefragmentationSchedule:         a.DefragmentationSchedule,
 		LiveMigrationEnabled:            a.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling:       a.UseInPlaceVerticalScaling,
 		AllowInPlaceMemoryLimitDecrease: a.AllowInPlaceMemoryLimitDecrease,
 		HpaEnabled:                      a.HpaEnabled,
+		TakeOverOwned:                   a.TakeOverOwned,
+		TakeOverExternal:                a.TakeOverExternal,
+		ConfigMode:                      workloadConfigModeToProto(a.ConfigMode),
 		KindSelector:                    stringSetSelectorToProto(a.KindSelector),
 		LabelSelector:                   labelSelectorToProto(a.LabelSelector),
 		NamePattern:                     namePatternToProto(a.NamePattern),
@@ -441,12 +496,13 @@ func argsToUpdateWOPRequest(teamID, policyID string, a WorkloadOptimizationPolic
 		ActionTriggers:                  actionTriggers,
 		CronSchedule:                    a.CronSchedule,
 		DetectionTriggers:               detectionTriggers,
-		SchedulerPlugins:                a.SchedulerPlugins,
-		DefragmentationSchedule:         a.DefragmentationSchedule,
 		LiveMigrationEnabled:            &a.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling:       &a.UseInPlaceVerticalScaling,
 		AllowInPlaceMemoryLimitDecrease: &a.AllowInPlaceMemoryLimitDecrease,
 		HpaEnabled:                      &a.HpaEnabled,
+		TakeOverOwned:                   a.TakeOverOwned,
+		TakeOverExternal:                a.TakeOverExternal,
+		ConfigMode:                      workloadConfigModeToProto(a.ConfigMode),
 		KindSelector:                    stringSetSelectorToProto(a.KindSelector),
 		LabelSelector:                   labelSelectorToProto(a.LabelSelector),
 		NamePattern:                     namePatternToProto(a.NamePattern),
@@ -474,18 +530,20 @@ func wopProtoToState(p *apiv1.WorkloadOptimizationPolicyProto) WorkloadOptimizat
 		ActionTriggers:                  actionTriggersFromProto(p.ActionTriggers),
 		CronSchedule:                    p.CronSchedule,
 		DetectionTriggers:               detectionTriggersFromProto(p.DetectionTriggers),
-		SchedulerPlugins:                p.SchedulerPlugins,
-		DefragmentationSchedule:         p.DefragmentationSchedule,
 		LiveMigrationEnabled:            p.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling:       p.UseInPlaceVerticalScaling,
 		AllowInPlaceMemoryLimitDecrease: p.AllowInPlaceMemoryLimitDecrease,
 		HpaEnabled:                      p.HpaEnabled,
+		TakeOverOwned:                   p.TakeOverOwned,
+		TakeOverExternal:                p.TakeOverExternal,
+		ConfigMode:                      workloadConfigModeFromProto(p.ConfigMode),
 		KindSelector:                    stringSetSelectorFromProto(p.KindSelector),
 		LabelSelector:                   labelSelectorFromProto(p.LabelSelector),
 		NamePattern:                     namePatternFromProto(p.NamePattern),
 		NamespacePattern:                namePatternFromProto(p.NamespacePattern),
 		JvmHeapRule:                     jvmHeapRuleFromProto(p.JvmHeapRule),
 		EmergencyResponse:               emergencyResponseFromProto(p.EmergencyResponse),
+		HpaHandling:                     hpaHandlingFromProto(p.HpaHandling),
 	}
 	if p.CooldownMinutes != nil {
 		v := int(*p.CooldownMinutes)
@@ -505,11 +563,92 @@ func wopProtoToState(p *apiv1.WorkloadOptimizationPolicyProto) WorkloadOptimizat
 	if p.MemoryRule != nil {
 		args.MemoryRule = resourceRuleConfigFromProto(p.MemoryRule)
 	}
-	if p.GpuRule != nil {
-		args.GpuRule = resourceRuleConfigFromProto(p.GpuRule)
+	if p.MinChangePercent != nil {
+		v := float64(*p.MinChangePercent)
+		args.MinChangePercent = &v
 	}
-	if p.HpaRule != nil {
-		args.HpaRule = hpaRuleConfigFromProto(p.HpaRule)
+	if p.EnablePmaxProtection != nil {
+		v := *p.EnablePmaxProtection
+		args.EnablePmaxProtection = &v
+	}
+	if p.PmaxRatioThreshold != nil {
+		v := float64(*p.PmaxRatioThreshold)
+		args.PmaxRatioThreshold = &v
+	}
+	if p.CpuPmaxRatioThreshold != nil {
+		v := float64(*p.CpuPmaxRatioThreshold)
+		args.CpuPmaxRatioThreshold = &v
+	}
+	if p.CpuStartupBoostEnabled != nil {
+		v := *p.CpuStartupBoostEnabled
+		args.CpuStartupBoostEnabled = &v
+	}
+	if p.CpuStartupSettleSeconds != nil {
+		v := int(*p.CpuStartupSettleSeconds)
+		args.CpuStartupSettleSeconds = &v
+	}
+	if p.CpuStartupMaxSeconds != nil {
+		v := int(*p.CpuStartupMaxSeconds)
+		args.CpuStartupMaxSeconds = &v
+	}
+	if p.HpaTargetHeadroomPercent != nil {
+		v := float64(*p.HpaTargetHeadroomPercent)
+		args.HpaTargetHeadroomPercent = &v
 	}
 	return WorkloadOptimizationPolicyState{args}
+}
+
+func hpaHandlingToProto(s string) apiv1.HPAHandling {
+	switch s {
+	case "size_normally":
+		return apiv1.HPAHandling_HPA_HANDLING_SIZE_NORMALLY
+	case "clamp_to_target":
+		return apiv1.HPAHandling_HPA_HANDLING_CLAMP_TO_TARGET
+	case "skip_scaled_resource":
+		return apiv1.HPAHandling_HPA_HANDLING_SKIP_SCALED_RESOURCE
+	case "skip_workload":
+		return apiv1.HPAHandling_HPA_HANDLING_SKIP_WORKLOAD
+	default:
+		return apiv1.HPAHandling_HPA_HANDLING_UNSPECIFIED
+	}
+}
+
+func hpaHandlingFromProto(p *apiv1.HPAHandling) string {
+	if p == nil {
+		return ""
+	}
+	switch *p {
+	case apiv1.HPAHandling_HPA_HANDLING_SIZE_NORMALLY:
+		return "size_normally"
+	case apiv1.HPAHandling_HPA_HANDLING_CLAMP_TO_TARGET:
+		return "clamp_to_target"
+	case apiv1.HPAHandling_HPA_HANDLING_SKIP_SCALED_RESOURCE:
+		return "skip_scaled_resource"
+	case apiv1.HPAHandling_HPA_HANDLING_SKIP_WORKLOAD:
+		return "skip_workload"
+	default:
+		return ""
+	}
+}
+
+func workloadConfigModeToProto(s string) apiv1.WorkloadConfigMode {
+	switch s {
+	case "recommended":
+		return apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED
+	case "custom":
+		return apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_CUSTOM
+	default:
+		return apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_UNSPECIFIED
+	}
+}
+
+func workloadConfigModeFromProto(m apiv1.WorkloadConfigMode) string {
+	switch m {
+	case apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED:
+		return "recommended"
+	case apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_CUSTOM:
+		return "custom"
+	default:
+		return ""
+	}
 }

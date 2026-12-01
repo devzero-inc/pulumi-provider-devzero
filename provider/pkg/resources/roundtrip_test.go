@@ -211,29 +211,28 @@ func TestRoundTrip_AllFields_WorkloadRule(t *testing.T) {
 		t.Fatal("expected manual fields")
 	}
 	// Synthesize the rule the server would echo back for these fields.
+	// CPU/memory rules are now nested under DefaultContainer on the read path.
 	f := req1.Fields
 	echo := &apiv1.WorkloadRule{
-		RuleId:                    "id",
-		ClusterId:                 req1.ClusterId,
-		Namespace:                 req1.Namespace,
-		Kind:                      req1.Kind,
-		Name:                      req1.Name,
-		CurrentSource:             "pulumi_manual",
-		CpuRule:                   f.CpuRule,
-		MemoryRule:                f.MemoryRule,
-		GpuRule:                   f.GpuRule,
-		HpaRule:                   f.HpaRule,
+		RuleId:    "id",
+		ClusterId: req1.ClusterId,
+		Namespace: req1.Namespace,
+		Kind:      req1.Kind,
+		Name:      req1.Name,
+		ConfigMode: apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_CUSTOM,
+		DefaultContainer: &apiv1.ContainerResourceRuleConfig{
+			ContainerName: "*",
+			CpuRule:       resourceRuleConfigToContainerConfig(f.CpuRule),
+			MemoryRule:    resourceRuleConfigToContainerConfig(f.MemoryRule),
+		},
 		EmergencyResponse:         f.EmergencyResponse,
 		ActionTriggers:            f.ActionTriggers,
 		DetectionTriggers:         f.DetectionTriggers,
-		SchedulerPlugins:          f.SchedulerPlugins,
 		LiveMigrationEnabled:      f.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling: f.UseInPlaceVerticalScaling,
 		Containers:                f.Containers,
-		StartupPeriodSeconds:      f.StartupPeriodSeconds,
 		CronSchedule:              f.CronSchedule,
 		CooldownMinutes:           f.CooldownMinutes,
-		DefragmentationSchedule:   f.DefragmentationSchedule,
 		LookbackPeriodSeconds:     f.LookbackPeriodSeconds,
 	}
 	if f.Disabled != nil {
@@ -248,14 +247,11 @@ func TestRoundTrip_AllFields_WorkloadRule(t *testing.T) {
 	if f2.LookbackPeriodSeconds == nil || f2.Disabled == nil {
 		t.Fatal("lookback/disabled did not round-trip")
 	}
-	if f2.CpuRule.InitialRequest == nil || f2.CpuRule.FloorPercent == nil || f2.CpuRule.LimitCeilingPercent == nil {
-		t.Fatal("initial/floor/ceiling bounds did not round-trip")
+	if f2.CpuRule.FloorPercent == nil || f2.CpuRule.LimitCeilingPercent == nil {
+		t.Fatal("floor/ceiling bounds did not round-trip")
 	}
 	if f2.MemoryRule.RequestUseRss == nil || f2.MemoryRule.LimitUseRss == nil {
 		t.Fatal("RSS flags did not round-trip")
-	}
-	if len(f2.HpaRule.Metrics) != 1 || f2.HpaRule.Metrics[0].ConnectorId == nil {
-		t.Fatal("metric connectorId did not round-trip")
 	}
 	if len(f2.Containers) != 1 || f2.Containers[0].CpuRule.RequestUseRss == nil {
 		t.Fatal("container RSS flags did not round-trip")

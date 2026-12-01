@@ -157,8 +157,8 @@ func TestWorkloadRule_Create_APIError(t *testing.T) {
 func TestWorkloadRule_Create_WithAutoGenerate(t *testing.T) {
 	rec := &mockWorkloadRuleClient{
 		upsertFn: func(_ context.Context, req *connect.Request[apiv1.UpsertManualWorkloadRuleRequest]) (*connect.Response[apiv1.UpsertManualWorkloadRuleResponse], error) {
-			if !req.Msg.AutoGenerate {
-				t.Error("AutoGenerate: expected true")
+			if req.Msg.ConfigMode != apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED {
+				t.Errorf("ConfigMode: got %v, want RECOMMENDED", req.Msg.ConfigMode)
 			}
 			if req.Msg.Fields != nil {
 				t.Error("Fields: expected nil when auto_generate=true")
@@ -213,8 +213,11 @@ func TestWorkloadRule_Create_WithCpuRule(t *testing.T) {
 			}
 			return connect.NewResponse(&apiv1.UpsertManualWorkloadRuleResponse{
 				Rule: &apiv1.WorkloadRule{
-					RuleId:  "rule-cpu",
-					CpuRule: cpu,
+					RuleId: "rule-cpu",
+					DefaultContainer: &apiv1.ContainerResourceRuleConfig{
+						ContainerName: "*",
+						CpuRule:       resourceRuleConfigToContainerConfig(cpu),
+					},
 				},
 			}), nil
 		},
@@ -535,44 +538,6 @@ func TestResourceRuleConfig_Nil(t *testing.T) {
 	}
 }
 
-func TestHPARuleConfig_RoundTrip(t *testing.T) {
-	minR := 1
-	maxR := 10
-	maxChange := 50.0
-
-	h := &HPARuleConfigArgs{
-		Enabled:                 true,
-		MinReplicas:             &minR,
-		MaxReplicas:             &maxR,
-		MaxReplicaChangePercent: &maxChange,
-	}
-
-	back := hpaRuleConfigFromProto(hpaRuleConfigToProto(h))
-	if back == nil {
-		t.Fatal("expected non-nil")
-	}
-	if !back.Enabled {
-		t.Error("Enabled: expected true")
-	}
-	if back.MinReplicas == nil || *back.MinReplicas != minR {
-		t.Errorf("MinReplicas: got %v, want %d", back.MinReplicas, minR)
-	}
-	if back.MaxReplicas == nil || *back.MaxReplicas != maxR {
-		t.Errorf("MaxReplicas: got %v, want %d", back.MaxReplicas, maxR)
-	}
-	if back.MaxReplicaChangePercent == nil || *back.MaxReplicaChangePercent != maxChange {
-		t.Errorf("MaxReplicaChangePercent: got %v, want %f", back.MaxReplicaChangePercent, maxChange)
-	}
-}
-
-func TestHPARuleConfig_Nil(t *testing.T) {
-	if hpaRuleConfigToProto(nil) != nil {
-		t.Error("expected nil for nil input")
-	}
-	if hpaRuleConfigFromProto(nil) != nil {
-		t.Error("expected nil for nil input")
-	}
-}
 
 func TestEmergencyResponseConfig_RoundTrip(t *testing.T) {
 	e := &EmergencyResponseConfigArgs{
@@ -620,15 +585,15 @@ func TestEmergencyResponseConfig_Nil(t *testing.T) {
 func TestWorkloadRule_Create_AutoGenerate_RoundTrips(t *testing.T) {
 	rec := &mockWorkloadRuleClient{
 		upsertFn: func(_ context.Context, _ *connect.Request[apiv1.UpsertManualWorkloadRuleRequest]) (*connect.Response[apiv1.UpsertManualWorkloadRuleResponse], error) {
-			// Server returns rule without auto_generate field — it only has current_source.
+			// Server returns rule with ConfigMode RECOMMENDED (auto-optimized).
 			return connect.NewResponse(&apiv1.UpsertManualWorkloadRuleResponse{
 				Rule: &apiv1.WorkloadRule{
-					RuleId:        "rule-ag",
-					ClusterId:     "c",
-					Namespace:     "ns",
-					Kind:          "Deployment",
-					Name:          "app",
-					CurrentSource: "auto_optimization",
+					RuleId:     "rule-ag",
+					ClusterId:  "c",
+					Namespace:  "ns",
+					Kind:       "Deployment",
+					Name:       "app",
+					ConfigMode: apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED,
 				},
 			}), nil
 		},
@@ -654,17 +619,17 @@ func TestWorkloadRule_Create_AutoGenerate_RoundTrips(t *testing.T) {
 	}
 }
 
-func TestWorkloadRule_Read_AutoGenerate_InferredFromCurrentSource(t *testing.T) {
+func TestWorkloadRule_Read_AutoGenerate_InferredFromConfigMode(t *testing.T) {
 	rec := &mockWorkloadRuleClient{
 		getFn: func(_ context.Context, _ *connect.Request[apiv1.GetWorkloadRuleByIDRequest]) (*connect.Response[apiv1.GetWorkloadRuleByIDResponse], error) {
 			return connect.NewResponse(&apiv1.GetWorkloadRuleByIDResponse{
 				Rule: &apiv1.WorkloadRule{
-					RuleId:        "rule-ag",
-					ClusterId:     "c",
-					Namespace:     "ns",
-					Kind:          "Deployment",
-					Name:          "app",
-					CurrentSource: "auto_optimization",
+					RuleId:     "rule-ag",
+					ClusterId:  "c",
+					Namespace:  "ns",
+					Kind:       "Deployment",
+					Name:       "app",
+					ConfigMode: apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED,
 				},
 			}), nil
 		},
@@ -679,7 +644,7 @@ func TestWorkloadRule_Read_AutoGenerate_InferredFromCurrentSource(t *testing.T) 
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if resp.Inputs.AutoGenerate == nil || !*resp.Inputs.AutoGenerate {
-		t.Error("AutoGenerate should be inferred true from current_source=auto_optimization")
+		t.Error("AutoGenerate should be inferred true from ConfigMode=RECOMMENDED")
 	}
 }
 
@@ -688,12 +653,12 @@ func TestWorkloadRule_Read_AutoGenerate_NilWhenNotAutoOpt(t *testing.T) {
 		getFn: func(_ context.Context, _ *connect.Request[apiv1.GetWorkloadRuleByIDRequest]) (*connect.Response[apiv1.GetWorkloadRuleByIDResponse], error) {
 			return connect.NewResponse(&apiv1.GetWorkloadRuleByIDResponse{
 				Rule: &apiv1.WorkloadRule{
-					RuleId:        "rule-manual",
-					ClusterId:     "c",
-					Namespace:     "ns",
-					Kind:          "Deployment",
-					Name:          "app",
-					CurrentSource: "manual",
+					RuleId:    "rule-manual",
+					ClusterId: "c",
+					Namespace: "ns",
+					Kind:      "Deployment",
+					Name:      "app",
+					// ConfigMode unset (UNSPECIFIED) → AutoGenerate stays nil
 				},
 			}), nil
 		},
@@ -712,61 +677,6 @@ func TestWorkloadRule_Read_AutoGenerate_NilWhenNotAutoOpt(t *testing.T) {
 	}
 }
 
-func TestWorkloadRule_Create_ContainerMaxScalePercent_Rejected(t *testing.T) {
-	maxUp := 50.0
-	w := &WorkloadRule{}
-	prev := clientset.Get()
-	clientset.Set(&clientset.ClientSet{TeamID: "team-test", RecommendationClient: &mockWorkloadRuleClient{}})
-	defer clientset.Set(prev)
-
-	_, err := w.Create(context.Background(), infer.CreateRequest[WorkloadRuleArgs]{
-		Inputs: WorkloadRuleArgs{
-			ClusterID: "c",
-			Namespace: "ns",
-			Kind:      "Deployment",
-			Name:      "app",
-			Containers: []ContainerResourceRuleConfigArgs{
-				{
-					ContainerName: "main",
-					CpuRule: &ResourceRuleConfigArgs{
-						MaxScaleUpPercent: &maxUp,
-					},
-				},
-			},
-		},
-	})
-	if err == nil {
-		t.Fatal("expected error when MaxScaleUpPercent is set on a container rule")
-	}
-}
-
-func TestWorkloadRule_Create_ContainerMaxScaleDownPercent_Rejected(t *testing.T) {
-	maxDown := 20.0
-	w := &WorkloadRule{}
-	prev := clientset.Get()
-	clientset.Set(&clientset.ClientSet{TeamID: "team-test", RecommendationClient: &mockWorkloadRuleClient{}})
-	defer clientset.Set(prev)
-
-	_, err := w.Create(context.Background(), infer.CreateRequest[WorkloadRuleArgs]{
-		Inputs: WorkloadRuleArgs{
-			ClusterID: "c",
-			Namespace: "ns",
-			Kind:      "Deployment",
-			Name:      "app",
-			Containers: []ContainerResourceRuleConfigArgs{
-				{
-					ContainerName: "main",
-					MemoryRule: &ResourceRuleConfigArgs{
-						MaxScaleDownPercent: &maxDown,
-					},
-				},
-			},
-		},
-	})
-	if err == nil {
-		t.Fatal("expected error when MaxScaleDownPercent is set on a container rule")
-	}
-}
 
 func ptrVal(f *float64) float64 {
 	if f == nil {

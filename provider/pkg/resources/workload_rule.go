@@ -201,16 +201,12 @@ type WorkloadRuleArgs struct {
 	AutoGenerate              *bool                             `pulumi:"autoGenerate,optional"`
 	CpuRule                   *ResourceRuleConfigArgs           `pulumi:"cpuRule,optional"`
 	MemoryRule                *ResourceRuleConfigArgs           `pulumi:"memoryRule,optional"`
-	GpuRule                   *ResourceRuleConfigArgs           `pulumi:"gpuRule,optional"`
-	HpaRule                   *HPARuleConfigArgs                `pulumi:"hpaRule,optional"`
 	EmergencyResponse         *EmergencyResponseConfigArgs      `pulumi:"emergencyResponse,optional"`
 	ActionTriggers            []string                          `pulumi:"actionTriggers,optional"`
 	StartupPeriodSeconds      *int                              `pulumi:"startupPeriodSeconds,optional"`
 	CronSchedule              *string                           `pulumi:"cronSchedule,optional"`
 	CooldownMinutes           *int                              `pulumi:"cooldownMinutes,optional"`
 	DetectionTriggers         []string                          `pulumi:"detectionTriggers,optional"`
-	SchedulerPlugins          []string                          `pulumi:"schedulerPlugins,optional"`
-	DefragmentationSchedule   *string                           `pulumi:"defragmentationSchedule,optional"`
 	LiveMigrationEnabled      bool                              `pulumi:"liveMigrationEnabled,optional"`
 	UseInPlaceVerticalScaling bool                              `pulumi:"useInPlaceVerticalScaling,optional"`
 	Containers                []ContainerResourceRuleConfigArgs `pulumi:"containers,optional"`
@@ -227,16 +223,12 @@ func (a *WorkloadRuleArgs) Annotate(ann infer.Annotator) {
 	ann.Describe(&a.AutoGenerate, "When true the engine generates all rule fields automatically; manual field overrides are ignored. Example: false.")
 	ann.Describe(&a.CpuRule, "CPU vertical scaling rule configuration.")
 	ann.Describe(&a.MemoryRule, "Memory vertical scaling rule configuration.")
-	ann.Describe(&a.GpuRule, "GPU vertical scaling rule configuration.")
-	ann.Describe(&a.HpaRule, "Horizontal (replica) scaling rule configuration.")
 	ann.Describe(&a.EmergencyResponse, "Emergency response configuration for OOM and CPU throttle events.")
 	ann.Describe(&a.ActionTriggers, "When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: [\"on_detection\"].")
 	ann.Describe(&a.StartupPeriodSeconds, "Seconds after workload start to exclude from usage data. Example: 300.")
 	ann.Describe(&a.CronSchedule, "Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.")
 	ann.Describe(&a.CooldownMinutes, "Minimum minutes between consecutive recommendation applications. Example: 60.")
 	ann.Describe(&a.DetectionTriggers, "Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: [\"pod_creation\"].")
-	ann.Describe(&a.SchedulerPlugins, "Kubernetes scheduler plugins to activate. Example: [\"binpacking\"].")
-	ann.Describe(&a.DefragmentationSchedule, "Cron expression for node defragmentation. Example: '0 3 * * 0'.")
 	ann.Describe(&a.LiveMigrationEnabled, "Allow live pod migration when applying recommendations. Example: false.")
 	ann.Describe(&a.UseInPlaceVerticalScaling, "Use in-place pod vertical scaling instead of pod restarts. Example: false.")
 	ann.Describe(&a.Containers, "Per-container resource rule configurations. When empty, workload-level rules apply to all containers.")
@@ -427,43 +419,33 @@ func (w *WorkloadRule) Delete(ctx context.Context, req infer.DeleteRequest[Workl
 // true only on Create: the server rejects fields.disabled when updating an
 // existing rule (ToggleWorkloadRuleDisabled is the update path).
 func ruleArgsToUpsertRequest(teamID string, a WorkloadRuleArgs, includeDisabled bool) *apiv1.UpsertManualWorkloadRuleRequest {
-	// Attribute the rule to the Pulumi provider so the server persists
-	// source=pulumi_manual or source=pulumi_auto. Audit + UI surfaces use
-	// this to distinguish IaC-managed rules from UI edits AND to tell whether
-	// the user hand-specified fields or asked the engine to generate them
-	// (which matters for round-tripping AutoGenerate on read).
-	source := apiv1.WorkloadRuleSource_WORKLOAD_RULE_SOURCE_PULUMI_MANUAL
-	if a.AutoGenerate != nil && *a.AutoGenerate {
-		source = apiv1.WorkloadRuleSource_WORKLOAD_RULE_SOURCE_PULUMI_AUTO
-	}
+	// Always attribute this write to the IaC provider. Only MANUAL and IAC
+	// may be sent; an IaC-managed rule rejects writes from any other manager.
 	req := &apiv1.UpsertManualWorkloadRuleRequest{
 		TeamId:    teamID,
 		ClusterId: a.ClusterID,
 		Namespace: a.Namespace,
 		Kind:      a.Kind,
 		Name:      a.Name,
-		Source:    source,
+		ManagedBy: apiv1.WorkloadRuleManager_WORKLOAD_RULE_MANAGER_IAC,
 	}
+	// AutoGenerate=true maps to RECOMMENDED mode: the server stamps its own
+	// defaults and ignores Fields. AutoGenerate=false/nil maps to CUSTOM mode:
+	// the user's field values are saved as given.
 	if a.AutoGenerate != nil && *a.AutoGenerate {
-		req.AutoGenerate = true
+		req.ConfigMode = apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED
 		return req
 	}
+	req.ConfigMode = apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_CUSTOM
 	req.Fields = &apiv1.ManualRuleFields{
 		CpuRule:                   resourceRuleConfigToProto(a.CpuRule),
 		MemoryRule:                resourceRuleConfigToProto(a.MemoryRule),
-		GpuRule:                   resourceRuleConfigToProto(a.GpuRule),
-		HpaRule:                   hpaRuleConfigToProto(a.HpaRule),
 		EmergencyResponse:         emergencyResponseToProto(a.EmergencyResponse),
 		ActionTriggers:            actionTriggersToProto(a.ActionTriggers),
 		DetectionTriggers:         detectionTriggersToProto(a.DetectionTriggers),
-		SchedulerPlugins:          a.SchedulerPlugins,
 		LiveMigrationEnabled:      a.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling: a.UseInPlaceVerticalScaling,
 		Containers:                containerRuleConfigsToProto(a.Containers),
-	}
-	if a.StartupPeriodSeconds != nil {
-		v := int64(*a.StartupPeriodSeconds)
-		req.Fields.StartupPeriodSeconds = &v
 	}
 	if a.CronSchedule != nil {
 		req.Fields.CronSchedule = a.CronSchedule
@@ -471,9 +453,6 @@ func ruleArgsToUpsertRequest(teamID string, a WorkloadRuleArgs, includeDisabled 
 	if a.CooldownMinutes != nil {
 		v := int32(*a.CooldownMinutes)
 		req.Fields.CooldownMinutes = &v
-	}
-	if a.DefragmentationSchedule != nil {
-		req.Fields.DefragmentationSchedule = a.DefragmentationSchedule
 	}
 	if a.LookbackPeriodSeconds != nil {
 		v := int32(*a.LookbackPeriodSeconds)
@@ -486,19 +465,24 @@ func ruleArgsToUpsertRequest(teamID string, a WorkloadRuleArgs, includeDisabled 
 }
 
 func ruleProtoToArgs(r *apiv1.WorkloadRule) WorkloadRuleArgs {
+	// CPU/memory rules are now nested under DefaultContainer on the read path.
+	// DefaultContainer.CpuRule/MemoryRule are *ContainerResourceConfig, so use
+	// the container-scoped converter (not resourceRuleConfigFromProto).
+	var cpuRule, memoryRule *ResourceRuleConfigArgs
+	if r.DefaultContainer != nil {
+		cpuRule = containerResourceConfigFromProto(r.DefaultContainer.CpuRule)
+		memoryRule = containerResourceConfigFromProto(r.DefaultContainer.MemoryRule)
+	}
 	a := WorkloadRuleArgs{
 		ClusterID:                 r.ClusterId,
 		Namespace:                 r.Namespace,
 		Kind:                      r.Kind,
 		Name:                      r.Name,
-		CpuRule:                   resourceRuleConfigFromProto(r.CpuRule),
-		MemoryRule:                resourceRuleConfigFromProto(r.MemoryRule),
-		GpuRule:                   resourceRuleConfigFromProto(r.GpuRule),
-		HpaRule:                   hpaRuleConfigFromProto(r.HpaRule),
+		CpuRule:                   cpuRule,
+		MemoryRule:                memoryRule,
 		EmergencyResponse:         emergencyResponseFromProto(r.EmergencyResponse),
 		ActionTriggers:            actionTriggersFromProto(r.ActionTriggers),
 		DetectionTriggers:         detectionTriggersFromProto(r.DetectionTriggers),
-		SchedulerPlugins:          r.SchedulerPlugins,
 		LiveMigrationEnabled:      r.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling: r.UseInPlaceVerticalScaling,
 		Containers:                containerRuleConfigsFromProto(r.Containers),
@@ -521,42 +505,25 @@ func ruleProtoToArgs(r *apiv1.WorkloadRule) WorkloadRuleArgs {
 		v := int(*r.CooldownMinutes)
 		a.CooldownMinutes = &v
 	}
-	if r.DefragmentationSchedule != nil {
-		a.DefragmentationSchedule = r.DefragmentationSchedule
-	}
-	// Round-trip AutoGenerate. "auto_optimization" covers legacy auto rules;
-	// "pulumi_auto" / "terraform_auto" are the per-IaC-provider markers we
-	// now persist so the read path can distinguish auto vs manual unambiguously.
-	// Explicitly setting false for *_manual prevents drift detection from
-	// flagging a Pulumi-managed manual rule as needing to flip to AutoGenerate.
-	switch r.CurrentSource {
-	case "auto_optimization", "pulumi_auto", "terraform_auto":
+	// Round-trip AutoGenerate via ConfigMode. RECOMMENDED = server-generated
+	// defaults (old AutoGenerate=true); CUSTOM = user-specified values (old
+	// AutoGenerate=false). Unspecified leaves AutoGenerate nil so Pulumi does
+	// not flag a spurious diff on rules created before this field existed.
+	switch r.ConfigMode {
+	case apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_RECOMMENDED:
 		autoGen := true
 		a.AutoGenerate = &autoGen
-	case "pulumi_manual", "terraform_manual":
+	case apiv1.WorkloadConfigMode_WORKLOAD_CONFIG_MODE_CUSTOM:
 		autoGen := false
 		a.AutoGenerate = &autoGen
 	}
 	return a
 }
 
-// validateContainerRules returns an error if any container rule uses fields that the
-// ContainerResourceConfig proto does not support (MaxScaleUpPercent, MaxScaleDownPercent).
-// Setting these would silently discard the values rather than applying them.
-func validateContainerRules(containers []ContainerResourceRuleConfigArgs) error {
-	for _, c := range containers {
-		for _, r := range []*ResourceRuleConfigArgs{c.CpuRule, c.MemoryRule, c.GpuRule} {
-			if r == nil {
-				continue
-			}
-			if r.MaxScaleUpPercent != nil {
-				return fmt.Errorf("devzero: maxScaleUpPercent is not supported on container-level rules (container %q) — set it on the workload-level cpuRule/memoryRule/gpuRule instead", c.ContainerName)
-			}
-			if r.MaxScaleDownPercent != nil {
-				return fmt.Errorf("devzero: maxScaleDownPercent is not supported on container-level rules (container %q) — set it on the workload-level cpuRule/memoryRule/gpuRule instead", c.ContainerName)
-			}
-		}
-	}
+// validateContainerRules is a placeholder for per-container rule validation.
+// MaxScaleUpPercent and MaxScaleDownPercent were previously validated here,
+// but those fields were removed from ResourceRuleConfig in the proto.
+func validateContainerRules(_ []ContainerResourceRuleConfigArgs) error {
 	return nil
 }
 
@@ -585,18 +552,11 @@ func resourceRuleConfigToProto(r *ResourceRuleConfigArgs) *apiv1.ResourceRuleCon
 		v := float32(*r.TargetPercentile)
 		p.TargetPercentile = &v
 	}
-	if r.MaxScaleUpPercent != nil {
-		v := float32(*r.MaxScaleUpPercent)
-		p.MaxScaleUpPercent = &v
-	}
-	if r.MaxScaleDownPercent != nil {
-		v := float32(*r.MaxScaleDownPercent)
-		p.MaxScaleDownPercent = &v
-	}
-	p.InitialRequest = intPtrToInt64Ptr(r.InitialRequest)
+	// MaxScaleUpPercent, MaxScaleDownPercent, InitialRequest, and InitialLimit
+	// were removed from ResourceRuleConfig in the proto. The provider still holds
+	// these fields for backward state compatibility but no longer writes them here.
 	p.FloorPercent = intPtrToInt64Ptr(r.FloorPercent)
 	p.CeilingPercent = intPtrToInt64Ptr(r.CeilingPercent)
-	p.InitialLimit = intPtrToInt64Ptr(r.InitialLimit)
 	p.LimitFloorPercent = intPtrToInt64Ptr(r.LimitFloorPercent)
 	p.LimitCeilingPercent = intPtrToInt64Ptr(r.LimitCeilingPercent)
 	p.RequestUseRss = r.RequestUseRss
@@ -629,18 +589,11 @@ func resourceRuleConfigFromProto(p *apiv1.ResourceRuleConfig) *ResourceRuleConfi
 		v := f32to64(*p.TargetPercentile)
 		r.TargetPercentile = &v
 	}
-	if p.MaxScaleUpPercent != nil {
-		v := f32to64(*p.MaxScaleUpPercent)
-		r.MaxScaleUpPercent = &v
-	}
-	if p.MaxScaleDownPercent != nil {
-		v := f32to64(*p.MaxScaleDownPercent)
-		r.MaxScaleDownPercent = &v
-	}
-	r.InitialRequest = int64PtrToIntPtr(p.InitialRequest)
+	// MaxScaleUpPercent, MaxScaleDownPercent, InitialRequest, and InitialLimit
+	// are no longer on ResourceRuleConfig in the proto. The provider fields
+	// remain for backward state compatibility but are not populated here.
 	r.FloorPercent = int64PtrToIntPtr(p.FloorPercent)
 	r.CeilingPercent = int64PtrToIntPtr(p.CeilingPercent)
-	r.InitialLimit = int64PtrToIntPtr(p.InitialLimit)
 	r.LimitFloorPercent = int64PtrToIntPtr(p.LimitFloorPercent)
 	r.LimitCeilingPercent = int64PtrToIntPtr(p.LimitCeilingPercent)
 	r.RequestUseRss = p.RequestUseRss
@@ -648,153 +601,6 @@ func resourceRuleConfigFromProto(p *apiv1.ResourceRuleConfig) *ResourceRuleConfi
 	return r
 }
 
-func hpaRuleConfigToProto(h *HPARuleConfigArgs) *apiv1.HPARuleConfig {
-	if h == nil {
-		return nil
-	}
-	p := &apiv1.HPARuleConfig{
-		Enabled: h.Enabled,
-	}
-	if h.MinReplicas != nil {
-		v := int32(*h.MinReplicas)
-		p.MinReplicas = &v
-	}
-	if h.MaxReplicas != nil {
-		v := int32(*h.MaxReplicas)
-		p.MaxReplicas = &v
-	}
-	if h.MaxReplicaChangePercent != nil {
-		v := float32(*h.MaxReplicaChangePercent)
-		p.MaxReplicaChangePercent = &v
-	}
-	if h.ScaleDownCooldownSeconds != nil {
-		v := int32(*h.ScaleDownCooldownSeconds)
-		p.ScaleDownCooldownSeconds = &v
-	}
-	if len(h.Metrics) > 0 {
-		p.Metrics = hpaMetricTriggersToProto(h.Metrics)
-	}
-	if h.CompositeFormula != nil {
-		p.CompositeFormula = h.CompositeFormula
-	}
-	if h.Behavior != nil {
-		p.Behavior = hpaBehaviorToProto(h.Behavior)
-	}
-	if h.Fallback != nil {
-		p.Fallback = hpaFallbackToProto(h.Fallback)
-	}
-	return p
-}
-
-func hpaRuleConfigFromProto(p *apiv1.HPARuleConfig) *HPARuleConfigArgs {
-	if p == nil {
-		return nil
-	}
-	h := &HPARuleConfigArgs{
-		Enabled: p.Enabled,
-	}
-	if p.MinReplicas != nil {
-		v := int(*p.MinReplicas)
-		h.MinReplicas = &v
-	}
-	if p.MaxReplicas != nil {
-		v := int(*p.MaxReplicas)
-		h.MaxReplicas = &v
-	}
-	if p.MaxReplicaChangePercent != nil {
-		v := f32to64(*p.MaxReplicaChangePercent)
-		h.MaxReplicaChangePercent = &v
-	}
-	if p.ScaleDownCooldownSeconds != nil {
-		v := int(*p.ScaleDownCooldownSeconds)
-		h.ScaleDownCooldownSeconds = &v
-	}
-	if len(p.Metrics) > 0 {
-		h.Metrics = hpaMetricTriggersFromProto(p.Metrics)
-	}
-	if p.CompositeFormula != nil {
-		h.CompositeFormula = p.CompositeFormula
-	}
-	if p.Behavior != nil {
-		h.Behavior = hpaBehaviorFromProto(p.Behavior)
-	}
-	if p.Fallback != nil {
-		h.Fallback = hpaFallbackFromProto(p.Fallback)
-	}
-	return h
-}
-
-func hpaMetricTriggersToProto(ms []HPAMetricTriggerArgs) []*apiv1.HPAMetricTrigger {
-	result := make([]*apiv1.HPAMetricTrigger, len(ms))
-	for i, m := range ms {
-		result[i] = &apiv1.HPAMetricTrigger{
-			Type:     m.Type,
-			Metadata: m.Metadata,
-		}
-		result[i].TargetUtilization = m.TargetUtilization
-		result[i].TargetValue = m.TargetValue
-		result[i].Weight = m.Weight
-		result[i].ServerAddress = m.ServerAddress
-		result[i].Query = m.Query
-		result[i].ConnectorId = m.ConnectorId
-	}
-	return result
-}
-
-func hpaMetricTriggersFromProto(ps []*apiv1.HPAMetricTrigger) []HPAMetricTriggerArgs {
-	result := make([]HPAMetricTriggerArgs, 0, len(ps))
-	for _, p := range ps {
-		if p == nil {
-			continue
-		}
-		// The backend folds serverAddress/query into metadata on write and
-		// re-derives the dedicated fields on read; strip the folded keys so
-		// metadata reflects only what the user configured.
-		var metadata map[string]string
-		for k, v := range p.Metadata {
-			if k == "serverAddress" || k == "query" {
-				continue
-			}
-			if metadata == nil {
-				metadata = map[string]string{}
-			}
-			metadata[k] = v
-		}
-		result = append(result, HPAMetricTriggerArgs{
-			Type:              p.Type,
-			TargetUtilization: p.TargetUtilization,
-			TargetValue:       p.TargetValue,
-			Weight:            p.Weight,
-			Metadata:          metadata,
-			ServerAddress:     p.ServerAddress,
-			Query:             p.Query,
-			ConnectorId:       p.ConnectorId,
-		})
-	}
-	return result
-}
-
-func hpaFallbackToProto(f *HPAFallbackArgs) *apiv1.HPAFallback {
-	if f == nil {
-		return nil
-	}
-	return &apiv1.HPAFallback{
-		Replicas:         int32(f.Replicas),
-		Behavior:         f.Behavior,
-		FailureThreshold: int32(f.FailureThreshold),
-	}
-}
-
-func hpaFallbackFromProto(p *apiv1.HPAFallback) *HPAFallbackArgs {
-	if p == nil {
-		return nil
-	}
-	return &HPAFallbackArgs{
-		Replicas:         int(p.Replicas),
-		Behavior:         p.Behavior,
-		FailureThreshold: int(p.FailureThreshold),
-	}
-}
 
 func hpaBehaviorToProto(b *HPABehaviorArgs) *apiv1.HPABehavior {
 	if b == nil {
@@ -944,6 +750,10 @@ func containerResourceConfigToProto(r *ResourceRuleConfigArgs) *apiv1.ContainerR
 		v := float32(*r.TargetPercentile)
 		p.TargetPercentile = &v
 	}
+	p.FloorPercent = intPtrToInt64Ptr(r.FloorPercent)
+	p.CeilingPercent = intPtrToInt64Ptr(r.CeilingPercent)
+	p.LimitFloorPercent = intPtrToInt64Ptr(r.LimitFloorPercent)
+	p.LimitCeilingPercent = intPtrToInt64Ptr(r.LimitCeilingPercent)
 	p.RequestUseRss = r.RequestUseRss
 	p.LimitUseRss = r.LimitUseRss
 	return p
@@ -974,6 +784,10 @@ func containerResourceConfigFromProto(p *apiv1.ContainerResourceConfig) *Resourc
 		v := f32to64(*p.TargetPercentile)
 		r.TargetPercentile = &v
 	}
+	r.FloorPercent = int64PtrToIntPtr(p.FloorPercent)
+	r.CeilingPercent = int64PtrToIntPtr(p.CeilingPercent)
+	r.LimitFloorPercent = int64PtrToIntPtr(p.LimitFloorPercent)
+	r.LimitCeilingPercent = int64PtrToIntPtr(p.LimitCeilingPercent)
 	r.RequestUseRss = p.RequestUseRss
 	r.LimitUseRss = p.LimitUseRss
 	return r

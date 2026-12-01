@@ -267,6 +267,31 @@ func (f *fakeBackend) DeleteWorkloadPolicyTarget(_ context.Context, req *connect
 	return connect.NewResponse(&apiv1.DeleteWorkloadPolicyTargetResponse{}), nil
 }
 
+// resourceRuleConfigToContainerConfig converts a *ResourceRuleConfig (from
+// ManualRuleFields) to a *ContainerResourceConfig (stored in DefaultContainer).
+// This mirrors how the real dakr server promotes the workload-level rule into
+// the default-container record on the returned WorkloadRule.
+func resourceRuleConfigToContainerConfig(r *apiv1.ResourceRuleConfig) *apiv1.ContainerResourceConfig {
+	if r == nil {
+		return nil
+	}
+	return &apiv1.ContainerResourceConfig{
+		Enabled:                 r.Enabled,
+		MinRequest:              r.MinRequest,
+		MaxRequest:              r.MaxRequest,
+		LimitMultiplier:         r.LimitMultiplier,
+		LimitsAdjustmentEnabled: r.LimitsAdjustmentEnabled,
+		LimitsRemovalEnabled:    r.LimitsRemovalEnabled,
+		TargetPercentile:        r.TargetPercentile,
+		FloorPercent:            r.FloorPercent,
+		CeilingPercent:          r.CeilingPercent,
+		LimitFloorPercent:       r.LimitFloorPercent,
+		LimitCeilingPercent:     r.LimitCeilingPercent,
+		RequestUseRss:           r.RequestUseRss,
+		LimitUseRss:             r.LimitUseRss,
+	}
+}
+
 func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.Request[apiv1.UpsertManualWorkloadRuleRequest]) (*connect.Response[apiv1.UpsertManualWorkloadRuleResponse], error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -290,12 +315,10 @@ func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.R
 		SyncStatus: "pending",
 		Generation: 1,
 	}
-	switch req.Msg.Source {
-	case apiv1.WorkloadRuleSource_WORKLOAD_RULE_SOURCE_PULUMI_AUTO:
-		rule.CurrentSource = "pulumi_auto"
-	default:
-		rule.CurrentSource = "pulumi_manual"
-	}
+	// Reflect the config mode and manager from the request into the stored rule
+	// so that ruleProtoToArgs can round-trip AutoGenerate via ConfigMode.
+	rule.ConfigMode = req.Msg.ConfigMode
+	rule.ManagedBy = req.Msg.ManagedBy
 	if existing != nil {
 		rule.RuleId = existing.RuleId
 		rule.Generation = existing.Generation + 1
@@ -304,22 +327,21 @@ func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.R
 		rule.RuleId = f.id("wr")
 	}
 	if fields := req.Msg.Fields; fields != nil {
-		rule.CpuRule = fields.CpuRule
-		rule.MemoryRule = fields.MemoryRule
-		rule.GpuRule = fields.GpuRule
-		rule.HpaRule = fields.HpaRule
+		// CPU/memory are now stored under DefaultContainer on the WorkloadRule.
+		rule.DefaultContainer = &apiv1.ContainerResourceRuleConfig{
+			ContainerName: "*",
+			CpuRule:       resourceRuleConfigToContainerConfig(fields.CpuRule),
+			MemoryRule:    resourceRuleConfigToContainerConfig(fields.MemoryRule),
+		}
 		rule.EmergencyResponse = fields.EmergencyResponse
 		rule.ActionTriggers = fields.ActionTriggers
 		rule.DetectionTriggers = fields.DetectionTriggers
-		rule.SchedulerPlugins = fields.SchedulerPlugins
 		rule.LiveMigrationEnabled = fields.LiveMigrationEnabled
 		rule.UseInPlaceVerticalScaling = fields.UseInPlaceVerticalScaling
 		rule.Containers = fields.Containers
 		rule.LookbackPeriodSeconds = fields.LookbackPeriodSeconds
-		rule.StartupPeriodSeconds = fields.StartupPeriodSeconds
 		rule.CronSchedule = fields.CronSchedule
 		rule.CooldownMinutes = fields.CooldownMinutes
-		rule.DefragmentationSchedule = fields.DefragmentationSchedule
 		if fields.Disabled != nil {
 			rule.Disabled = *fields.Disabled
 		}
@@ -375,8 +397,6 @@ func (f *fakeBackend) CreateWorkloadOptimizationPolicy(_ context.Context, req *c
 		CronSchedule:                    req.Msg.CronSchedule,
 		CooldownMinutes:                 req.Msg.CooldownMinutes,
 		DetectionTriggers:               req.Msg.DetectionTriggers,
-		SchedulerPlugins:                req.Msg.SchedulerPlugins,
-		DefragmentationSchedule:         req.Msg.DefragmentationSchedule,
 		LiveMigrationEnabled:            req.Msg.LiveMigrationEnabled,
 		UseInPlaceVerticalScaling:       req.Msg.UseInPlaceVerticalScaling,
 		AllowInPlaceMemoryLimitDecrease: req.Msg.AllowInPlaceMemoryLimitDecrease,
@@ -390,8 +410,6 @@ func (f *fakeBackend) CreateWorkloadOptimizationPolicy(_ context.Context, req *c
 	if s := req.Msg.Settings; s != nil {
 		p.CpuRule = s.CpuRule
 		p.MemoryRule = s.MemoryRule
-		p.GpuRule = s.GpuRule
-		p.HpaRule = s.HpaRule
 		p.JvmHeapRule = s.JvmHeapRule
 		p.JvmCpuStartupFloorMillicores = s.JvmCpuStartupFloorMillicores
 		p.EmergencyResponse = s.EmergencyResponse
@@ -427,8 +445,6 @@ func (f *fakeBackend) UpdateWorkloadOptimizationPolicy(_ context.Context, req *c
 	p.CronSchedule = req.Msg.CronSchedule
 	p.CooldownMinutes = req.Msg.CooldownMinutes
 	p.DetectionTriggers = req.Msg.DetectionTriggers
-	p.SchedulerPlugins = req.Msg.SchedulerPlugins
-	p.DefragmentationSchedule = req.Msg.DefragmentationSchedule
 	if req.Msg.LiveMigrationEnabled != nil {
 		p.LiveMigrationEnabled = *req.Msg.LiveMigrationEnabled
 	}
@@ -449,8 +465,6 @@ func (f *fakeBackend) UpdateWorkloadOptimizationPolicy(_ context.Context, req *c
 	if s := req.Msg.Settings; s != nil {
 		p.CpuRule = s.CpuRule
 		p.MemoryRule = s.MemoryRule
-		p.GpuRule = s.GpuRule
-		p.HpaRule = s.HpaRule
 		p.JvmHeapRule = s.JvmHeapRule
 		p.JvmCpuStartupFloorMillicores = s.JvmCpuStartupFloorMillicores
 		p.EmergencyResponse = s.EmergencyResponse
