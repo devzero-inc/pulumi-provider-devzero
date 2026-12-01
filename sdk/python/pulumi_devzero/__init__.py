@@ -29,6 +29,7 @@ _utilities.register(
    "devzero:resources:Cluster": "Cluster",
    "devzero:resources:NodePolicy": "NodePolicy",
    "devzero:resources:NodePolicyTarget": "NodePolicyTarget",
+   "devzero:resources:WorkloadOptimizationPolicy": "WorkloadOptimizationPolicy",
    "devzero:resources:WorkloadPolicy": "WorkloadPolicy",
    "devzero:resources:WorkloadPolicyTarget": "WorkloadPolicyTarget",
    "devzero:resources:WorkloadRule": "WorkloadRule"

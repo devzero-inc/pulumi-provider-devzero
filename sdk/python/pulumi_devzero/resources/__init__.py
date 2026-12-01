@@ -10,6 +10,7 @@ from .cluster import *
 from .get_cluster_id_by_name import *
 from .node_policy import *
 from .node_policy_target import *
+from .workload_optimization_policy import *
 from .workload_policy import *
 from .workload_policy_target import *
 from .workload_rule import *

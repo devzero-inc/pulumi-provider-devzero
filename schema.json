@@ -714,6 +714,43 @@
             },
             "type": "object"
         },
+        "devzero:resources:JVMHeapRuleConfigArgs": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether JVM heap optimization is enabled."
+                },
+                "headroomMultiplier": {
+                    "type": "number",
+                    "description": "Multiplier applied on top of the target percentile for safety headroom."
+                },
+                "maxHeapBytes": {
+                    "type": "integer",
+                    "description": "Maximum heap size in bytes."
+                },
+                "minHeapBytes": {
+                    "type": "integer",
+                    "description": "Minimum heap size in bytes."
+                },
+                "nonHeapOverheadBytes": {
+                    "type": "integer",
+                    "description": "Non-heap overhead in bytes (alternative to percent)."
+                },
+                "nonHeapOverheadPercent": {
+                    "type": "number",
+                    "description": "Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%)."
+                },
+                "preferContainerSupport": {
+                    "type": "boolean",
+                    "description": "Prefer container-aware GC tuning flags (-XX:+UseContainerSupport)."
+                },
+                "targetPercentile": {
+                    "type": "number",
+                    "description": "Target percentile for heap sizing (0.0\u20131.0)."
+                }
+            },
+            "type": "object"
+        },
         "devzero:resources:KubeletConfigurationArgs": {
             "properties": {
                 "clusterDns": {
@@ -975,6 +1012,25 @@
             },
             "type": "object"
         },
+        "devzero:resources:StringSetSelectorArgs": {
+            "properties": {
+                "in": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Values to include. If non-empty, the value must match one entry."
+                },
+                "notIn": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Values to exclude. Always excluded regardless of In."
+                }
+            },
+            "type": "object"
+        },
         "devzero:resources:SubnetSelectorTermArgs": {
             "properties": {
                 "id": {
@@ -1103,7 +1159,7 @@
                 },
                 "token": {
                     "type": "string",
-                    "description": "Authentication token for the cluster. Rotated automatically if empty on update (e.g. after import).",
+                    "description": "Bearer token minted for the cluster at creation. Not retrievable afterwards; imported clusters have an empty token (rotate it deliberately from the DevZero UI if you need it in state).",
                     "secret": true
                 }
             },
@@ -1403,6 +1459,258 @@
                 "name",
                 "policyId",
                 "clusterIds"
+            ]
+        },
+        "devzero:resources:WorkloadOptimizationPolicy": {
+            "properties": {
+                "actionTriggers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Events that trigger a recommendation action. Valid: 'schedule', 'admission'."
+                },
+                "allowInPlaceMemoryLimitDecrease": {
+                    "type": "boolean",
+                    "description": "Allow in-place memory limit decrease (requires useInPlaceVerticalScaling)."
+                },
+                "clusterIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of cluster IDs this policy applies to."
+                },
+                "cooldownMinutes": {
+                    "type": "integer",
+                    "description": "Minimum minutes between successive actions. Default: 360."
+                },
+                "cpuRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "CPU vertical scaling configuration."
+                },
+                "cronSchedule": {
+                    "type": "string",
+                    "description": "Cron expression for scheduled actions (e.g. '0 2 * * *')."
+                },
+                "defragmentationSchedule": {
+                    "type": "string",
+                    "description": "Cron expression for defragmentation runs."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Optional description."
+                },
+                "detectionTriggers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Events that trigger workload detection."
+                },
+                "disabled": {
+                    "type": "boolean",
+                    "description": "When true, the policy is disabled and no recommendations are generated."
+                },
+                "emergencyResponse": {
+                    "$ref": "#/types/devzero:resources:EmergencyResponseConfigArgs",
+                    "description": "Emergency response configuration for resource pressure events."
+                },
+                "gpuRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "GPU vertical scaling configuration."
+                },
+                "hpaEnabled": {
+                    "type": "boolean",
+                    "description": "When true, HPA management is enabled for matching workloads."
+                },
+                "hpaRule": {
+                    "$ref": "#/types/devzero:resources:HPARuleConfigArgs",
+                    "description": "HPA (Horizontal Pod Autoscaler) configuration."
+                },
+                "jvmCpuStartupFloorMillicores": {
+                    "type": "integer",
+                    "description": "Minimum CPU millicores during JVM startup."
+                },
+                "jvmHeapRule": {
+                    "$ref": "#/types/devzero:resources:JVMHeapRuleConfigArgs",
+                    "description": "JVM heap optimization configuration."
+                },
+                "kindSelector": {
+                    "$ref": "#/types/devzero:resources:StringSetSelectorArgs",
+                    "description": "Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet')."
+                },
+                "labelSelector": {
+                    "$ref": "#/types/devzero:resources:LabelSelectorArgs",
+                    "description": "Label selector for workloads."
+                },
+                "liveMigrationEnabled": {
+                    "type": "boolean",
+                    "description": "When true, use CRIU live migration instead of pod eviction."
+                },
+                "lookbackPeriodSeconds": {
+                    "type": "integer",
+                    "description": "Metrics lookback window in seconds. Default: 7 days."
+                },
+                "memoryRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "Memory vertical scaling configuration."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Human-friendly name for this optimization policy."
+                },
+                "namePattern": {
+                    "$ref": "#/types/devzero:resources:NamePatternArgs",
+                    "description": "Regular expression pattern to match workload names."
+                },
+                "namespacePattern": {
+                    "$ref": "#/types/devzero:resources:NamePatternArgs",
+                    "description": "Regular expression pattern to match namespace names."
+                },
+                "namespaceSelector": {
+                    "$ref": "#/types/devzero:resources:StringSetSelectorArgs",
+                    "description": "Include/exclude selector for namespaces."
+                },
+                "schedulerPlugins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Scheduler plugin names to enable."
+                },
+                "useInPlaceVerticalScaling": {
+                    "type": "boolean",
+                    "description": "When true, use in-place vertical scaling (IPVS) where supported."
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "inputProperties": {
+                "actionTriggers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Events that trigger a recommendation action. Valid: 'schedule', 'admission'."
+                },
+                "allowInPlaceMemoryLimitDecrease": {
+                    "type": "boolean",
+                    "description": "Allow in-place memory limit decrease (requires useInPlaceVerticalScaling)."
+                },
+                "clusterIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of cluster IDs this policy applies to."
+                },
+                "cooldownMinutes": {
+                    "type": "integer",
+                    "description": "Minimum minutes between successive actions. Default: 360."
+                },
+                "cpuRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "CPU vertical scaling configuration."
+                },
+                "cronSchedule": {
+                    "type": "string",
+                    "description": "Cron expression for scheduled actions (e.g. '0 2 * * *')."
+                },
+                "defragmentationSchedule": {
+                    "type": "string",
+                    "description": "Cron expression for defragmentation runs."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Optional description."
+                },
+                "detectionTriggers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Events that trigger workload detection."
+                },
+                "disabled": {
+                    "type": "boolean",
+                    "description": "When true, the policy is disabled and no recommendations are generated."
+                },
+                "emergencyResponse": {
+                    "$ref": "#/types/devzero:resources:EmergencyResponseConfigArgs",
+                    "description": "Emergency response configuration for resource pressure events."
+                },
+                "gpuRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "GPU vertical scaling configuration."
+                },
+                "hpaEnabled": {
+                    "type": "boolean",
+                    "description": "When true, HPA management is enabled for matching workloads."
+                },
+                "hpaRule": {
+                    "$ref": "#/types/devzero:resources:HPARuleConfigArgs",
+                    "description": "HPA (Horizontal Pod Autoscaler) configuration."
+                },
+                "jvmCpuStartupFloorMillicores": {
+                    "type": "integer",
+                    "description": "Minimum CPU millicores during JVM startup."
+                },
+                "jvmHeapRule": {
+                    "$ref": "#/types/devzero:resources:JVMHeapRuleConfigArgs",
+                    "description": "JVM heap optimization configuration."
+                },
+                "kindSelector": {
+                    "$ref": "#/types/devzero:resources:StringSetSelectorArgs",
+                    "description": "Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet')."
+                },
+                "labelSelector": {
+                    "$ref": "#/types/devzero:resources:LabelSelectorArgs",
+                    "description": "Label selector for workloads."
+                },
+                "liveMigrationEnabled": {
+                    "type": "boolean",
+                    "description": "When true, use CRIU live migration instead of pod eviction."
+                },
+                "lookbackPeriodSeconds": {
+                    "type": "integer",
+                    "description": "Metrics lookback window in seconds. Default: 7 days."
+                },
+                "memoryRule": {
+                    "$ref": "#/types/devzero:resources:ResourceRuleConfigArgs",
+                    "description": "Memory vertical scaling configuration."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Human-friendly name for this optimization policy."
+                },
+                "namePattern": {
+                    "$ref": "#/types/devzero:resources:NamePatternArgs",
+                    "description": "Regular expression pattern to match workload names."
+                },
+                "namespacePattern": {
+                    "$ref": "#/types/devzero:resources:NamePatternArgs",
+                    "description": "Regular expression pattern to match namespace names."
+                },
+                "namespaceSelector": {
+                    "$ref": "#/types/devzero:resources:StringSetSelectorArgs",
+                    "description": "Include/exclude selector for namespaces."
+                },
+                "schedulerPlugins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Scheduler plugin names to enable."
+                },
+                "useInPlaceVerticalScaling": {
+                    "type": "boolean",
+                    "description": "When true, use in-place vertical scaling (IPVS) where supported."
+                }
+            },
+            "requiredInputs": [
+                "name"
             ]
         },
         "devzero:resources:WorkloadPolicy": {

@@ -35,6 +35,7 @@ type fakeBackend struct {
 	wp      map[string]*apiv1.WorkloadRecommendationPolicy
 	wpt     map[string]*apiv1.WorkloadPolicyTarget
 	rules   map[string]*apiv1.WorkloadRule
+	wop     map[string]*apiv1.WorkloadOptimizationPolicyProto
 }
 
 func newFakeBackend() *fakeBackend {
@@ -44,6 +45,7 @@ func newFakeBackend() *fakeBackend {
 		wp:      map[string]*apiv1.WorkloadRecommendationPolicy{},
 		wpt:     map[string]*apiv1.WorkloadPolicyTarget{},
 		rules:   map[string]*apiv1.WorkloadRule{},
+		wop:     map[string]*apiv1.WorkloadOptimizationPolicyProto{},
 	}
 }
 
@@ -265,6 +267,31 @@ func (f *fakeBackend) DeleteWorkloadPolicyTarget(_ context.Context, req *connect
 	return connect.NewResponse(&apiv1.DeleteWorkloadPolicyTargetResponse{}), nil
 }
 
+// resourceRuleConfigToContainerConfig converts a *ResourceRuleConfig (from
+// ManualRuleFields) to a *ContainerResourceConfig (stored in DefaultContainer).
+// This mirrors how the real dakr server promotes the workload-level rule into
+// the default-container record on the returned WorkloadRule.
+func resourceRuleConfigToContainerConfig(r *apiv1.ResourceRuleConfig) *apiv1.ContainerResourceConfig {
+	if r == nil {
+		return nil
+	}
+	return &apiv1.ContainerResourceConfig{
+		Enabled:                 r.Enabled,
+		MinRequest:              r.MinRequest,
+		MaxRequest:              r.MaxRequest,
+		LimitMultiplier:         r.LimitMultiplier,
+		LimitsAdjustmentEnabled: r.LimitsAdjustmentEnabled,
+		LimitsRemovalEnabled:    r.LimitsRemovalEnabled,
+		TargetPercentile:        r.TargetPercentile,
+		FloorPercent:            r.FloorPercent,
+		CeilingPercent:          r.CeilingPercent,
+		LimitFloorPercent:       r.LimitFloorPercent,
+		LimitCeilingPercent:     r.LimitCeilingPercent,
+		RequestUseRss:           r.RequestUseRss,
+		LimitUseRss:             r.LimitUseRss,
+	}
+}
+
 func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.Request[apiv1.UpsertManualWorkloadRuleRequest]) (*connect.Response[apiv1.UpsertManualWorkloadRuleResponse], error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -288,12 +315,10 @@ func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.R
 		SyncStatus: "pending",
 		Generation: 1,
 	}
-	switch req.Msg.Source {
-	case apiv1.WorkloadRuleSource_WORKLOAD_RULE_SOURCE_PULUMI_AUTO:
-		rule.CurrentSource = "pulumi_auto"
-	default:
-		rule.CurrentSource = "pulumi_manual"
-	}
+	// Reflect the config mode and manager from the request into the stored rule
+	// so that ruleProtoToArgs can round-trip AutoGenerate via ConfigMode.
+	rule.ConfigMode = req.Msg.ConfigMode
+	rule.ManagedBy = req.Msg.ManagedBy
 	if existing != nil {
 		rule.RuleId = existing.RuleId
 		rule.Generation = existing.Generation + 1
@@ -302,22 +327,21 @@ func (f *fakeBackend) UpsertManualWorkloadRule(_ context.Context, req *connect.R
 		rule.RuleId = f.id("wr")
 	}
 	if fields := req.Msg.Fields; fields != nil {
-		rule.CpuRule = fields.CpuRule
-		rule.MemoryRule = fields.MemoryRule
-		rule.GpuRule = fields.GpuRule
-		rule.HpaRule = fields.HpaRule
+		// CPU/memory are now stored under DefaultContainer on the WorkloadRule.
+		rule.DefaultContainer = &apiv1.ContainerResourceRuleConfig{
+			ContainerName: "*",
+			CpuRule:       resourceRuleConfigToContainerConfig(fields.CpuRule),
+			MemoryRule:    resourceRuleConfigToContainerConfig(fields.MemoryRule),
+		}
 		rule.EmergencyResponse = fields.EmergencyResponse
 		rule.ActionTriggers = fields.ActionTriggers
 		rule.DetectionTriggers = fields.DetectionTriggers
-		rule.SchedulerPlugins = fields.SchedulerPlugins
 		rule.LiveMigrationEnabled = fields.LiveMigrationEnabled
 		rule.UseInPlaceVerticalScaling = fields.UseInPlaceVerticalScaling
 		rule.Containers = fields.Containers
 		rule.LookbackPeriodSeconds = fields.LookbackPeriodSeconds
-		rule.StartupPeriodSeconds = fields.StartupPeriodSeconds
 		rule.CronSchedule = fields.CronSchedule
 		rule.CooldownMinutes = fields.CooldownMinutes
-		rule.DefragmentationSchedule = fields.DefragmentationSchedule
 		if fields.Disabled != nil {
 			rule.Disabled = *fields.Disabled
 		}
@@ -355,6 +379,118 @@ func (f *fakeBackend) ToggleWorkloadRuleDisabled(_ context.Context, req *connect
 	}
 	r.Disabled = req.Msg.Disabled
 	return connect.NewResponse(&apiv1.ToggleWorkloadRuleDisabledResponse{Rule: r}), nil
+}
+
+func (f *fakeBackend) CreateWorkloadOptimizationPolicy(_ context.Context, req *connect.Request[apiv1.CreateWorkloadOptimizationPolicyRequest]) (*connect.Response[apiv1.CreateWorkloadOptimizationPolicyResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	id := f.id("wop")
+	p := &apiv1.WorkloadOptimizationPolicyProto{
+		Id:                              id,
+		TeamId:                          req.Msg.TeamId,
+		Name:                            req.Msg.Name,
+		Description:                     req.Msg.Description,
+		Disabled:                        req.Msg.Disabled,
+		ClusterIds:                      req.Msg.ClusterIds,
+		NamespaceSelector:               req.Msg.NamespaceSelector,
+		ActionTriggers:                  req.Msg.ActionTriggers,
+		CronSchedule:                    req.Msg.CronSchedule,
+		CooldownMinutes:                 req.Msg.CooldownMinutes,
+		DetectionTriggers:               req.Msg.DetectionTriggers,
+		LiveMigrationEnabled:            req.Msg.LiveMigrationEnabled,
+		UseInPlaceVerticalScaling:       req.Msg.UseInPlaceVerticalScaling,
+		AllowInPlaceMemoryLimitDecrease: req.Msg.AllowInPlaceMemoryLimitDecrease,
+		HpaEnabled:                      req.Msg.HpaEnabled,
+		KindSelector:                    req.Msg.KindSelector,
+		LabelSelector:                   req.Msg.LabelSelector,
+		NamePattern:                     req.Msg.NamePattern,
+		NamespacePattern:                req.Msg.NamespacePattern,
+		LookbackPeriodSeconds:           req.Msg.LookbackPeriodSeconds,
+	}
+	if s := req.Msg.Settings; s != nil {
+		p.CpuRule = s.CpuRule
+		p.MemoryRule = s.MemoryRule
+		p.JvmHeapRule = s.JvmHeapRule
+		p.JvmCpuStartupFloorMillicores = s.JvmCpuStartupFloorMillicores
+		p.EmergencyResponse = s.EmergencyResponse
+	}
+	f.wop[id] = p
+	return connect.NewResponse(&apiv1.CreateWorkloadOptimizationPolicyResponse{Policy: p}), nil
+}
+
+func (f *fakeBackend) GetWorkloadOptimizationPolicy(_ context.Context, req *connect.Request[apiv1.GetWorkloadOptimizationPolicyRequest]) (*connect.Response[apiv1.GetWorkloadOptimizationPolicyResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	p, ok := f.wop[req.Msg.PolicyId]
+	if !ok {
+		return nil, connect.NewError(connect.CodeNotFound, fmt.Errorf("workload optimization policy not found"))
+	}
+	return connect.NewResponse(&apiv1.GetWorkloadOptimizationPolicyResponse{Policy: p}), nil
+}
+
+func (f *fakeBackend) UpdateWorkloadOptimizationPolicy(_ context.Context, req *connect.Request[apiv1.UpdateWorkloadOptimizationPolicyRequest]) (*connect.Response[apiv1.UpdateWorkloadOptimizationPolicyResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	p, ok := f.wop[req.Msg.PolicyId]
+	if !ok {
+		return nil, connect.NewError(connect.CodeNotFound, fmt.Errorf("workload optimization policy not found"))
+	}
+	if req.Msg.Name != nil {
+		p.Name = *req.Msg.Name
+	}
+	p.Description = req.Msg.Description
+	p.ClusterIds = req.Msg.ClusterIds
+	p.NamespaceSelector = req.Msg.NamespaceSelector
+	p.ActionTriggers = req.Msg.ActionTriggers
+	p.CronSchedule = req.Msg.CronSchedule
+	p.CooldownMinutes = req.Msg.CooldownMinutes
+	p.DetectionTriggers = req.Msg.DetectionTriggers
+	if req.Msg.LiveMigrationEnabled != nil {
+		p.LiveMigrationEnabled = *req.Msg.LiveMigrationEnabled
+	}
+	if req.Msg.UseInPlaceVerticalScaling != nil {
+		p.UseInPlaceVerticalScaling = *req.Msg.UseInPlaceVerticalScaling
+	}
+	if req.Msg.AllowInPlaceMemoryLimitDecrease != nil {
+		p.AllowInPlaceMemoryLimitDecrease = *req.Msg.AllowInPlaceMemoryLimitDecrease
+	}
+	if req.Msg.HpaEnabled != nil {
+		p.HpaEnabled = *req.Msg.HpaEnabled
+	}
+	p.KindSelector = req.Msg.KindSelector
+	p.LabelSelector = req.Msg.LabelSelector
+	p.NamePattern = req.Msg.NamePattern
+	p.NamespacePattern = req.Msg.NamespacePattern
+	p.LookbackPeriodSeconds = req.Msg.LookbackPeriodSeconds
+	if s := req.Msg.Settings; s != nil {
+		p.CpuRule = s.CpuRule
+		p.MemoryRule = s.MemoryRule
+		p.JvmHeapRule = s.JvmHeapRule
+		p.JvmCpuStartupFloorMillicores = s.JvmCpuStartupFloorMillicores
+		p.EmergencyResponse = s.EmergencyResponse
+	}
+	return connect.NewResponse(&apiv1.UpdateWorkloadOptimizationPolicyResponse{Policy: p}), nil
+}
+
+func (f *fakeBackend) DeleteWorkloadOptimizationPolicy(_ context.Context, req *connect.Request[apiv1.DeleteWorkloadOptimizationPolicyRequest]) (*connect.Response[apiv1.DeleteWorkloadOptimizationPolicyResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if _, ok := f.wop[req.Msg.PolicyId]; !ok {
+		return nil, connect.NewError(connect.CodeNotFound, fmt.Errorf("workload optimization policy not found"))
+	}
+	delete(f.wop, req.Msg.PolicyId)
+	return connect.NewResponse(&apiv1.DeleteWorkloadOptimizationPolicyResponse{}), nil
+}
+
+func (f *fakeBackend) ToggleWorkloadOptimizationPolicyDisabled(_ context.Context, req *connect.Request[apiv1.ToggleWorkloadOptimizationPolicyDisabledRequest]) (*connect.Response[apiv1.ToggleWorkloadOptimizationPolicyDisabledResponse], error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	p, ok := f.wop[req.Msg.PolicyId]
+	if !ok {
+		return nil, connect.NewError(connect.CodeNotFound, fmt.Errorf("workload optimization policy not found"))
+	}
+	p.Disabled = req.Msg.Disabled
+	return connect.NewResponse(&apiv1.ToggleWorkloadOptimizationPolicyDisabledResponse{Policy: p}), nil
 }
 
 // ---------------------------------------------------------------------------

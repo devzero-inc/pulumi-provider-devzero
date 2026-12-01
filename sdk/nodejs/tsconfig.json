@@ -22,6 +22,7 @@
         "resources/index.ts",
         "resources/nodePolicy.ts",
         "resources/nodePolicyTarget.ts",
+        "resources/workloadOptimizationPolicy.ts",
         "resources/workloadPolicy.ts",
         "resources/workloadPolicyTarget.ts",
         "resources/workloadRule.ts",

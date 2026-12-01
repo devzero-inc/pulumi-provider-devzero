@@ -10,6 +10,7 @@ The official [Pulumi](https://www.pulumi.com/) provider for [DevZero](https://de
 | `WorkloadPolicy` | Configure vertical/horizontal scaling policies for workloads |
 | `WorkloadPolicyTarget` | Apply a workload policy to one or more clusters with filters |
 | `WorkloadRule` | Pin explicit resource rules to a specific workload (MPA v3) |
+| `WorkloadOptimizationPolicy` | MPA v2 cluster-level optimization policy (percentile bands, pmax, HPA, JVM) |
 | `NodePolicy` | Configure node provisioning and pooling (AWS / Azure) |
 | `NodePolicyTarget` | Apply a node policy to one or more clusters |
 
