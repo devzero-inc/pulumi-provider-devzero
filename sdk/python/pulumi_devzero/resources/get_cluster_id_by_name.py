@@ -72,11 +72,11 @@ def get_cluster_id_by_name(cloud_provider: Optional[_builtins.str] = None,
 
     return AwaitableGetClusterIdByNameResult(
         cluster_id=pulumi.get(__ret__, 'cluster_id'))
-def get_cluster_id_by_name_output(cloud_provider: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                                  liveness: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                                  name: Optional[pulumi.Input[_builtins.str]] = None,
-                                  region: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                                  team_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_cluster_id_by_name_output(cloud_provider: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  liveness: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterIdByNameResult]:
     """
     Use this data source to access information about an existing resource.

@@ -19,6 +19,16 @@ export class WorkloadPolicy extends pulumi.CustomResource {
         return new WorkloadPolicy(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing WorkloadPolicy resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("devzero:resources:WorkloadPolicy", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:WorkloadPolicy';
 
@@ -162,7 +172,7 @@ export class WorkloadPolicy extends pulumi.CustomResource {
             resourceInputs["cpuFloorPercent"] = args?.cpuFloorPercent;
             resourceInputs["cpuLimitCeilingPercent"] = args?.cpuLimitCeilingPercent;
             resourceInputs["cpuLimitFloorPercent"] = args?.cpuLimitFloorPercent;
-            resourceInputs["cpuVerticalScaling"] = args ? (args.cpuVerticalScaling ? pulumi.output(args.cpuVerticalScaling).apply(inputs.resources.verticalScalingArgsArgsProvideDefaults) : undefined) : undefined;
+            resourceInputs["cpuVerticalScaling"] = args ? pulumi.output(args.cpuVerticalScaling).apply(v => v === undefined ? undefined : inputs.resources.verticalScalingArgsArgsProvideDefaults(v)) : undefined;
             resourceInputs["cronSchedule"] = args?.cronSchedule;
             resourceInputs["defragmentationSchedule"] = args?.defragmentationSchedule;
             resourceInputs["description"] = args?.description;
@@ -170,8 +180,8 @@ export class WorkloadPolicy extends pulumi.CustomResource {
             resourceInputs["driftDeltaPercent"] = args?.driftDeltaPercent;
             resourceInputs["enableInPlaceVerticalScaling"] = args?.enableInPlaceVerticalScaling;
             resourceInputs["enablePmaxProtection"] = args?.enablePmaxProtection;
-            resourceInputs["gpuVerticalScaling"] = args ? (args.gpuVerticalScaling ? pulumi.output(args.gpuVerticalScaling).apply(inputs.resources.verticalScalingArgsArgsProvideDefaults) : undefined) : undefined;
-            resourceInputs["gpuVramVerticalScaling"] = args ? (args.gpuVramVerticalScaling ? pulumi.output(args.gpuVramVerticalScaling).apply(inputs.resources.verticalScalingArgsArgsProvideDefaults) : undefined) : undefined;
+            resourceInputs["gpuVerticalScaling"] = args ? pulumi.output(args.gpuVerticalScaling).apply(v => v === undefined ? undefined : inputs.resources.verticalScalingArgsArgsProvideDefaults(v)) : undefined;
+            resourceInputs["gpuVramVerticalScaling"] = args ? pulumi.output(args.gpuVramVerticalScaling).apply(v => v === undefined ? undefined : inputs.resources.verticalScalingArgsArgsProvideDefaults(v)) : undefined;
             resourceInputs["horizontalScaling"] = args?.horizontalScaling;
             resourceInputs["hysteresisVsTarget"] = args?.hysteresisVsTarget;
             resourceInputs["jvmCpuStartupFloorMillicores"] = args?.jvmCpuStartupFloorMillicores;
@@ -189,7 +199,7 @@ export class WorkloadPolicy extends pulumi.CustomResource {
             resourceInputs["memoryFloorPercent"] = args?.memoryFloorPercent;
             resourceInputs["memoryLimitCeilingPercent"] = args?.memoryLimitCeilingPercent;
             resourceInputs["memoryLimitFloorPercent"] = args?.memoryLimitFloorPercent;
-            resourceInputs["memoryVerticalScaling"] = args ? (args.memoryVerticalScaling ? pulumi.output(args.memoryVerticalScaling).apply(inputs.resources.verticalScalingArgsArgsProvideDefaults) : undefined) : undefined;
+            resourceInputs["memoryVerticalScaling"] = args ? pulumi.output(args.memoryVerticalScaling).apply(v => v === undefined ? undefined : inputs.resources.verticalScalingArgsArgsProvideDefaults(v)) : undefined;
             resourceInputs["minChangePercent"] = (args?.minChangePercent) ?? 0.2;
             resourceInputs["minDataPoints"] = (args?.minDataPoints) ?? 15;
             resourceInputs["minVpaWindowDataPoints"] = (args?.minVpaWindowDataPoints) ?? 30;
@@ -257,108 +267,108 @@ export interface WorkloadPolicyArgs {
     /**
      * When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
      */
-    actionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
-    allowInPlaceMemoryLimitDecrease?: pulumi.Input<boolean>;
+    actionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    allowInPlaceMemoryLimitDecrease?: pulumi.Input<boolean | undefined>;
     /**
      * Minimum minutes to wait between consecutive recommendation applications. Example: 300 (5 h, default).
      */
-    cooldownMinutes?: pulumi.Input<number>;
-    cpuCeilingPercent?: pulumi.Input<number>;
-    cpuFloorPercent?: pulumi.Input<number>;
-    cpuLimitCeilingPercent?: pulumi.Input<number>;
-    cpuLimitFloorPercent?: pulumi.Input<number>;
-    cpuVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs>;
+    cooldownMinutes?: pulumi.Input<number | undefined>;
+    cpuCeilingPercent?: pulumi.Input<number | undefined>;
+    cpuFloorPercent?: pulumi.Input<number | undefined>;
+    cpuLimitCeilingPercent?: pulumi.Input<number | undefined>;
+    cpuLimitFloorPercent?: pulumi.Input<number | undefined>;
+    cpuVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs | undefined>;
     /**
      * Cron expression for scheduled application (5-field UTC format). Required when actionTriggers includes 'on_schedule'. Example: '0 2 * * *' (daily at 2 am UTC).
      */
-    cronSchedule?: pulumi.Input<string>;
+    cronSchedule?: pulumi.Input<string | undefined>;
     /**
      * Cron expression for background node defragmentation. Example: '0 3 * * 0' (weekly Sunday at 3 am).
      */
-    defragmentationSchedule?: pulumi.Input<string>;
+    defragmentationSchedule?: pulumi.Input<string | undefined>;
     /**
      * Free-form description of the policy. Example: 'VPA policy for production workloads'.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Events that trigger a new recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation", "pod_reschedule"].
      */
-    detectionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
+    detectionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Percentage change from the baseline recommendation that triggers a VPA refresh. Example: 20.0.
      */
-    driftDeltaPercent?: pulumi.Input<number>;
-    enableInPlaceVerticalScaling?: pulumi.Input<boolean>;
+    driftDeltaPercent?: pulumi.Input<number | undefined>;
+    enableInPlaceVerticalScaling?: pulumi.Input<boolean | undefined>;
     /**
      * Raise requests to cover observed peak usage when the peak/recommendation ratio exceeds pmaxRatioThreshold. Default: false.
      */
-    enablePmaxProtection?: pulumi.Input<boolean>;
+    enablePmaxProtection?: pulumi.Input<boolean | undefined>;
     /**
      * Vertical scaling configuration for GPU cores. Uses the same fields as cpuVerticalScaling; units are GPU cores (millicores).
      */
-    gpuVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs>;
+    gpuVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs | undefined>;
     /**
      * Vertical scaling configuration for GPU VRAM. Uses the same fields as cpuVerticalScaling; units are bytes.
      */
-    gpuVramVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs>;
-    horizontalScaling?: pulumi.Input<inputs.resources.HorizontalScalingArgsArgs>;
+    gpuVramVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs | undefined>;
+    horizontalScaling?: pulumi.Input<inputs.resources.HorizontalScalingArgsArgs | undefined>;
     /**
      * Dead-band ratio around the HPA target to suppress oscillation between VPA and HPA. Example: 0.1 (10% band).
      */
-    hysteresisVsTarget?: pulumi.Input<number>;
-    jvmCpuStartupFloorMillicores?: pulumi.Input<number>;
-    jvmHeapHeadroomMultiplier?: pulumi.Input<number>;
-    jvmHeapOptimizationEnabled?: pulumi.Input<boolean>;
-    jvmHeapTargetPercentile?: pulumi.Input<number>;
-    jvmMaxHeapBytes?: pulumi.Input<number>;
-    jvmMinHeapBytes?: pulumi.Input<number>;
-    jvmNonHeapOverheadBytes?: pulumi.Input<number>;
-    jvmNonHeapOverheadPercent?: pulumi.Input<number>;
-    jvmPreferContainerSupport?: pulumi.Input<boolean>;
+    hysteresisVsTarget?: pulumi.Input<number | undefined>;
+    jvmCpuStartupFloorMillicores?: pulumi.Input<number | undefined>;
+    jvmHeapHeadroomMultiplier?: pulumi.Input<number | undefined>;
+    jvmHeapOptimizationEnabled?: pulumi.Input<boolean | undefined>;
+    jvmHeapTargetPercentile?: pulumi.Input<number | undefined>;
+    jvmMaxHeapBytes?: pulumi.Input<number | undefined>;
+    jvmMinHeapBytes?: pulumi.Input<number | undefined>;
+    jvmNonHeapOverheadBytes?: pulumi.Input<number | undefined>;
+    jvmNonHeapOverheadPercent?: pulumi.Input<number | undefined>;
+    jvmPreferContainerSupport?: pulumi.Input<boolean | undefined>;
     /**
      * Allow live pod migration when applying recommendations without restart. Example: false.
      */
-    liveMigrationEnabled?: pulumi.Input<boolean>;
+    liveMigrationEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Seconds of historical usage data considered per recommendation. Example: 86400 (24 h, default).
      */
-    loopbackPeriodSeconds?: pulumi.Input<number>;
-    memoryCeilingPercent?: pulumi.Input<number>;
-    memoryFloorPercent?: pulumi.Input<number>;
-    memoryLimitCeilingPercent?: pulumi.Input<number>;
-    memoryLimitFloorPercent?: pulumi.Input<number>;
-    memoryVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs>;
+    loopbackPeriodSeconds?: pulumi.Input<number | undefined>;
+    memoryCeilingPercent?: pulumi.Input<number | undefined>;
+    memoryFloorPercent?: pulumi.Input<number | undefined>;
+    memoryLimitCeilingPercent?: pulumi.Input<number | undefined>;
+    memoryLimitFloorPercent?: pulumi.Input<number | undefined>;
+    memoryVerticalScaling?: pulumi.Input<inputs.resources.VerticalScalingArgsArgs | undefined>;
     /**
      * Minimum relative change (0-1) required before a recommendation is applied globally. Example: 0.2 means 20% change needed (default).
      */
-    minChangePercent?: pulumi.Input<number>;
+    minChangePercent?: pulumi.Input<number | undefined>;
     /**
      * Global minimum number of usage data points needed before any recommendation is emitted. Example: 15 (default).
      */
-    minDataPoints?: pulumi.Input<number>;
+    minDataPoints?: pulumi.Input<number | undefined>;
     /**
      * Minimum data points inside the VPA analysis window before a recommendation is generated. Example: 30 (default).
      */
-    minVpaWindowDataPoints?: pulumi.Input<number>;
+    minVpaWindowDataPoints?: pulumi.Input<number | undefined>;
     /**
      * Human-friendly name for the policy. Example: 'production-vpa-policy'.
      */
     name: pulumi.Input<string>;
-    pdbEnabled?: pulumi.Input<boolean>;
+    pdbEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Peak-to-recommendation ratio above which pmax protection activates. Example: 3.0 (default) — triggers when peak is 3× the recommendation.
      */
-    pmaxRatioThreshold?: pulumi.Input<number>;
+    pmaxRatioThreshold?: pulumi.Input<number | undefined>;
     /**
      * Kubernetes scheduler plugins to activate for this policy. Example: ["binpacking"].
      */
-    schedulerPlugins?: pulumi.Input<pulumi.Input<string>[]>;
+    schedulerPlugins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Maximum coefficient of variation (stddev/mean) for a workload to be considered stable enough for VPA. Example: 0.3.
      */
-    stabilityCvMax?: pulumi.Input<number>;
+    stabilityCvMax?: pulumi.Input<number | undefined>;
     /**
      * Seconds after workload start to exclude from usage data (avoids cold-start spikes). Example: 300 (5 min).
      */
-    startupPeriodSeconds?: pulumi.Input<number>;
+    startupPeriodSeconds?: pulumi.Input<number | undefined>;
 }

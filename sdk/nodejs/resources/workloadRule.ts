@@ -19,6 +19,16 @@ export class WorkloadRule extends pulumi.CustomResource {
         return new WorkloadRule(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing WorkloadRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("devzero:resources:WorkloadRule", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:WorkloadRule';
 
@@ -62,10 +72,6 @@ export class WorkloadRule extends pulumi.CustomResource {
      */
     declare public readonly cronSchedule: pulumi.Output<string | undefined>;
     /**
-     * Cron expression for node defragmentation. Example: '0 3 * * 0'.
-     */
-    declare public readonly defragmentationSchedule: pulumi.Output<string | undefined>;
-    /**
      * Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
      */
     declare public readonly detectionTriggers: pulumi.Output<string[] | undefined>;
@@ -74,14 +80,6 @@ export class WorkloadRule extends pulumi.CustomResource {
      * Emergency response configuration for OOM and CPU throttle events.
      */
     declare public readonly emergencyResponse: pulumi.Output<outputs.resources.EmergencyResponseConfigArgs | undefined>;
-    /**
-     * GPU vertical scaling rule configuration.
-     */
-    declare public readonly gpuRule: pulumi.Output<outputs.resources.ResourceRuleConfigArgs | undefined>;
-    /**
-     * Horizontal (replica) scaling rule configuration.
-     */
-    declare public readonly hpaRule: pulumi.Output<outputs.resources.HPARuleConfigArgs | undefined>;
     /**
      * Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
      */
@@ -104,11 +102,7 @@ export class WorkloadRule extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * Kubernetes scheduler plugins to activate. Example: ["binpacking"].
-     */
-    declare public readonly schedulerPlugins: pulumi.Output<string[] | undefined>;
-    /**
-     * Seconds after workload start to exclude from usage data. Example: 300.
+     * Removed: no longer accepted by the API. Setting this field returns an error.
      */
     declare public readonly startupPeriodSeconds: pulumi.Output<number | undefined>;
     /**
@@ -146,19 +140,15 @@ export class WorkloadRule extends pulumi.CustomResource {
             resourceInputs["cooldownMinutes"] = args?.cooldownMinutes;
             resourceInputs["cpuRule"] = args?.cpuRule;
             resourceInputs["cronSchedule"] = args?.cronSchedule;
-            resourceInputs["defragmentationSchedule"] = args?.defragmentationSchedule;
             resourceInputs["detectionTriggers"] = args?.detectionTriggers;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["emergencyResponse"] = args?.emergencyResponse;
-            resourceInputs["gpuRule"] = args?.gpuRule;
-            resourceInputs["hpaRule"] = args?.hpaRule;
             resourceInputs["kind"] = args?.kind;
             resourceInputs["liveMigrationEnabled"] = args?.liveMigrationEnabled;
             resourceInputs["lookbackPeriodSeconds"] = args?.lookbackPeriodSeconds;
             resourceInputs["memoryRule"] = args?.memoryRule;
             resourceInputs["name"] = args?.name;
             resourceInputs["namespace"] = args?.namespace;
-            resourceInputs["schedulerPlugins"] = args?.schedulerPlugins;
             resourceInputs["startupPeriodSeconds"] = args?.startupPeriodSeconds;
             resourceInputs["useInPlaceVerticalScaling"] = args?.useInPlaceVerticalScaling;
         } else {
@@ -169,19 +159,15 @@ export class WorkloadRule extends pulumi.CustomResource {
             resourceInputs["cooldownMinutes"] = undefined /*out*/;
             resourceInputs["cpuRule"] = undefined /*out*/;
             resourceInputs["cronSchedule"] = undefined /*out*/;
-            resourceInputs["defragmentationSchedule"] = undefined /*out*/;
             resourceInputs["detectionTriggers"] = undefined /*out*/;
             resourceInputs["disabled"] = undefined /*out*/;
             resourceInputs["emergencyResponse"] = undefined /*out*/;
-            resourceInputs["gpuRule"] = undefined /*out*/;
-            resourceInputs["hpaRule"] = undefined /*out*/;
             resourceInputs["kind"] = undefined /*out*/;
             resourceInputs["liveMigrationEnabled"] = undefined /*out*/;
             resourceInputs["lookbackPeriodSeconds"] = undefined /*out*/;
             resourceInputs["memoryRule"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["namespace"] = undefined /*out*/;
-            resourceInputs["schedulerPlugins"] = undefined /*out*/;
             resourceInputs["startupPeriodSeconds"] = undefined /*out*/;
             resourceInputs["useInPlaceVerticalScaling"] = undefined /*out*/;
         }
@@ -197,11 +183,11 @@ export interface WorkloadRuleArgs {
     /**
      * When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
      */
-    actionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
+    actionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * When true the engine generates all rule fields automatically; manual field overrides are ignored. Example: false.
      */
-    autoGenerate?: pulumi.Input<boolean>;
+    autoGenerate?: pulumi.Input<boolean | undefined>;
     /**
      * ID of the cluster this rule targets. Example: 'cluster-abc123'.
      */
@@ -209,40 +195,28 @@ export interface WorkloadRuleArgs {
     /**
      * Per-container resource rule configurations. When empty, workload-level rules apply to all containers.
      */
-    containers?: pulumi.Input<pulumi.Input<inputs.resources.ContainerResourceRuleConfigArgsArgs>[]>;
+    containers?: pulumi.Input<pulumi.Input<inputs.resources.ContainerResourceRuleConfigArgsArgs>[] | undefined>;
     /**
      * Minimum minutes between consecutive recommendation applications. Example: 60.
      */
-    cooldownMinutes?: pulumi.Input<number>;
+    cooldownMinutes?: pulumi.Input<number | undefined>;
     /**
      * CPU vertical scaling rule configuration.
      */
-    cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
+    cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
     /**
      * Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
      */
-    cronSchedule?: pulumi.Input<string>;
-    /**
-     * Cron expression for node defragmentation. Example: '0 3 * * 0'.
-     */
-    defragmentationSchedule?: pulumi.Input<string>;
+    cronSchedule?: pulumi.Input<string | undefined>;
     /**
      * Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
      */
-    detectionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
-    disabled?: pulumi.Input<boolean>;
+    detectionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    disabled?: pulumi.Input<boolean | undefined>;
     /**
      * Emergency response configuration for OOM and CPU throttle events.
      */
-    emergencyResponse?: pulumi.Input<inputs.resources.EmergencyResponseConfigArgsArgs>;
-    /**
-     * GPU vertical scaling rule configuration.
-     */
-    gpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
-    /**
-     * Horizontal (replica) scaling rule configuration.
-     */
-    hpaRule?: pulumi.Input<inputs.resources.HPARuleConfigArgsArgs>;
+    emergencyResponse?: pulumi.Input<inputs.resources.EmergencyResponseConfigArgsArgs | undefined>;
     /**
      * Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
      */
@@ -250,12 +224,12 @@ export interface WorkloadRuleArgs {
     /**
      * Allow live pod migration when applying recommendations. Example: false.
      */
-    liveMigrationEnabled?: pulumi.Input<boolean>;
-    lookbackPeriodSeconds?: pulumi.Input<number>;
+    liveMigrationEnabled?: pulumi.Input<boolean | undefined>;
+    lookbackPeriodSeconds?: pulumi.Input<number | undefined>;
     /**
      * Memory vertical scaling rule configuration.
      */
-    memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
+    memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
     /**
      * Name of the Kubernetes workload. Example: 'my-api'.
      */
@@ -265,15 +239,11 @@ export interface WorkloadRuleArgs {
      */
     namespace: pulumi.Input<string>;
     /**
-     * Kubernetes scheduler plugins to activate. Example: ["binpacking"].
+     * Removed: no longer accepted by the API. Setting this field returns an error.
      */
-    schedulerPlugins?: pulumi.Input<pulumi.Input<string>[]>;
-    /**
-     * Seconds after workload start to exclude from usage data. Example: 300.
-     */
-    startupPeriodSeconds?: pulumi.Input<number>;
+    startupPeriodSeconds?: pulumi.Input<number | undefined>;
     /**
      * Use in-place pod vertical scaling instead of pod restarts. Example: false.
      */
-    useInPlaceVerticalScaling?: pulumi.Input<boolean>;
+    useInPlaceVerticalScaling?: pulumi.Input<boolean | undefined>;
 }

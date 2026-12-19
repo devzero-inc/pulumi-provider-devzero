@@ -12,238 +12,238 @@ export namespace resources {
         /**
          * Well-known alias for the AMI family. Example: 'al2@latest' or 'bottlerocket@latest'.
          */
-        alias?: pulumi.Input<string>;
+        alias?: pulumi.Input<string | undefined>;
         /**
          * Explicit AMI ID. Example: 'ami-0a1b2c3d4e5f67890'.
          */
-        id?: pulumi.Input<string>;
+        id?: pulumi.Input<string | undefined>;
         /**
          * AMI name filter (supports wildcards). Example: 'my-org-eks-node-*'.
          */
-        name?: pulumi.Input<string>;
+        name?: pulumi.Input<string | undefined>;
         /**
          * AWS account ID or alias that owns the AMI. Example: '123456789012' or 'amazon'.
          */
-        owner?: pulumi.Input<string>;
+        owner?: pulumi.Input<string | undefined>;
         /**
          * SSM parameter path that stores the AMI ID. Example: '/aws/service/eks/optimized-ami/1.29/amazon-linux-2/recommended/image_id'.
          */
-        ssmParameter?: pulumi.Input<string>;
+        ssmParameter?: pulumi.Input<string | undefined>;
         /**
          * Map of AWS tags used to select AMIs. Example: {"my-org/ami": "approved"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface AWSNodeClassSpecArgsArgs {
         /**
          * AMI family shorthand used when no amiSelectorTerms are specified. One of: 'AL2', 'AL2023', 'Bottlerocket', 'Windows2019', 'Windows2022'. Example: 'AL2'.
          */
-        amiFamily?: pulumi.Input<string>;
+        amiFamily?: pulumi.Input<string | undefined>;
         /**
          * Selectors for the AMIs used to launch nodes. Example: [{alias: "al2@latest"}].
          */
-        amiSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.AMISelectorTermArgsArgs>[]>;
+        amiSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.AMISelectorTermArgsArgs>[] | undefined>;
         /**
          * Whether to assign a public IP address to provisioned nodes. Example: false.
          */
-        associatePublicIpAddress?: pulumi.Input<boolean>;
+        associatePublicIpAddress?: pulumi.Input<boolean | undefined>;
         /**
          * EBS block device mappings for nodes. Example: [{deviceName: "/dev/xvda", rootVolume: true, ebs: {volumeSize: "50Gi", volumeType: "gp3"}}].
          */
-        blockDeviceMappings?: pulumi.Input<pulumi.Input<inputs.resources.BlockDeviceMappingArgsArgs>[]>;
+        blockDeviceMappings?: pulumi.Input<pulumi.Input<inputs.resources.BlockDeviceMappingArgsArgs>[] | undefined>;
         /**
          * Selectors for EC2 capacity reservations to prioritize. Example: [{tags: {"aws:ec2:fleet-id": "fleet-123"}}].
          */
-        capacityReservationSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.CapacityReservationSelectorTermArgsArgs>[]>;
+        capacityReservationSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.CapacityReservationSelectorTermArgsArgs>[] | undefined>;
         /**
          * Additional EC2 launch template context ARN for advanced customization. Example: 'arn:aws:ec2:us-east-1:123456789012:launch-template/lt-0abc123'.
          */
-        context?: pulumi.Input<string>;
+        context?: pulumi.Input<string | undefined>;
         /**
          * Enable detailed (1-minute interval) CloudWatch monitoring for instances. Example: false.
          */
-        detailedMonitoring?: pulumi.Input<boolean>;
+        detailedMonitoring?: pulumi.Input<boolean | undefined>;
         /**
          * IAM instance profile name to use directly (alternative to Role). Example: 'KarpenterNodeInstanceProfile-my-cluster'.
          */
-        instanceProfile?: pulumi.Input<string>;
+        instanceProfile?: pulumi.Input<string | undefined>;
         /**
          * Policy for handling NVMe instance store volumes. One of: 'INSTANCE_STORE_POLICY_RAID0'. Example: 'INSTANCE_STORE_POLICY_RAID0'.
          */
-        instanceStorePolicy?: pulumi.Input<string>;
+        instanceStorePolicy?: pulumi.Input<string | undefined>;
         /**
          * Kubelet configuration overrides applied to all nodes in this class.
          */
-        kubelet?: pulumi.Input<inputs.resources.KubeletConfigurationArgsArgs>;
+        kubelet?: pulumi.Input<inputs.resources.KubeletConfigurationArgsArgs | undefined>;
         /**
          * EC2 instance metadata service (IMDS) configuration.
          */
-        metadataOptions?: pulumi.Input<inputs.resources.MetadataOptionsArgsArgs>;
+        metadataOptions?: pulumi.Input<inputs.resources.MetadataOptionsArgsArgs | undefined>;
         /**
          * IAM role name assigned to nodes (Karpenter creates the instance profile). Example: 'KarpenterNodeRole-my-cluster'.
          */
-        role?: pulumi.Input<string>;
+        role?: pulumi.Input<string | undefined>;
         /**
          * Selectors for security groups attached to provisioned nodes. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
          */
-        securityGroupSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.SecurityGroupSelectorTermArgsArgs>[]>;
+        securityGroupSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.SecurityGroupSelectorTermArgsArgs>[] | undefined>;
         /**
          * Selectors for the subnets nodes will be launched into. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
          */
-        subnetSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.SubnetSelectorTermArgsArgs>[]>;
+        subnetSelectorTerms?: pulumi.Input<pulumi.Input<inputs.resources.SubnetSelectorTermArgsArgs>[] | undefined>;
         /**
          * AWS tags applied to all resources (instances, volumes, ENIs) created by this node class. Example: {"environment": "production", "team": "platform"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Custom user data script merged into the node launch template (base64 or plain text). Example: '#!/bin/bash\necho hello'.
          */
-        userData?: pulumi.Input<string>;
+        userData?: pulumi.Input<string | undefined>;
     }
 
     export interface AzureKubeletConfigurationArgsArgs {
         /**
          * Unsafe sysctl patterns permitted on nodes. Example: ["net.ipv4.*", "net.ipv6.*"].
          */
-        allowedUnsafeSysctls?: pulumi.Input<pulumi.Input<string>[]>;
+        allowedUnsafeSysctls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Maximum number of container log files to retain per container. Example: 5.
          */
-        containerLogMaxFiles?: pulumi.Input<number>;
+        containerLogMaxFiles?: pulumi.Input<number | undefined>;
         /**
          * Maximum container log file size before rotation. Example: '10Mi'.
          */
-        containerLogMaxSize?: pulumi.Input<string>;
+        containerLogMaxSize?: pulumi.Input<string | undefined>;
         /**
          * Whether to enforce CPU CFS quota limits for containers. Example: true.
          */
-        cpuCfsQuota?: pulumi.Input<boolean>;
+        cpuCfsQuota?: pulumi.Input<boolean | undefined>;
         /**
          * CPU CFS quota period. Example: '100ms'.
          */
-        cpuCfsQuotaPeriod?: pulumi.Input<string>;
+        cpuCfsQuotaPeriod?: pulumi.Input<string | undefined>;
         /**
          * CPU manager policy for CPU pinning. One of: 'none', 'static'. Example: 'static'.
          */
-        cpuManagerPolicy?: pulumi.Input<string>;
+        cpuManagerPolicy?: pulumi.Input<string | undefined>;
         /**
          * Disk usage % that triggers image garbage collection. Example: 85.
          */
-        imageGcHighThresholdPercent?: pulumi.Input<number>;
+        imageGcHighThresholdPercent?: pulumi.Input<number | undefined>;
         /**
          * Disk usage % at which image GC stops freeing space. Example: 70.
          */
-        imageGcLowThresholdPercent?: pulumi.Input<number>;
+        imageGcLowThresholdPercent?: pulumi.Input<number | undefined>;
         /**
          * Maximum number of process IDs allowed per pod. Example: 1024.
          */
-        podPidsLimit?: pulumi.Input<number>;
+        podPidsLimit?: pulumi.Input<number | undefined>;
         /**
          * Topology manager policy for NUMA-aware workloads. One of: 'none', 'best-effort', 'restricted', 'single-numa-node'. Example: 'none'.
          */
-        topologyManagerPolicy?: pulumi.Input<string>;
+        topologyManagerPolicy?: pulumi.Input<string | undefined>;
     }
 
     export interface AzureNodeClassSpecArgsArgs {
         /**
          * FIPS 140-2 compliance mode for the node. One of: 'Enabled', 'Disabled'. Example: 'Disabled'.
          */
-        fipsMode?: pulumi.Input<string>;
+        fipsMode?: pulumi.Input<string | undefined>;
         /**
          * Azure node image family. One of: 'AzureLinux', 'Ubuntu2204'. Example: 'AzureLinux'.
          */
-        imageFamily?: pulumi.Input<string>;
-        imageVersion?: pulumi.Input<string>;
+        imageFamily?: pulumi.Input<string | undefined>;
+        imageVersion?: pulumi.Input<string | undefined>;
         /**
          * Kubelet configuration overrides for Azure nodes.
          */
-        kubelet?: pulumi.Input<inputs.resources.AzureKubeletConfigurationArgsArgs>;
+        kubelet?: pulumi.Input<inputs.resources.AzureKubeletConfigurationArgsArgs | undefined>;
         /**
          * Maximum pods per node, overrides the AKS cluster default. Example: 110.
          */
-        maxPods?: pulumi.Input<number>;
+        maxPods?: pulumi.Input<number | undefined>;
         /**
          * OS disk size in GB. Example: 128.
          */
-        osDiskSizeGb?: pulumi.Input<number>;
+        osDiskSizeGb?: pulumi.Input<number | undefined>;
         /**
          * Azure tags applied to all resources created by this node class. Example: {"environment": "production"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Azure VNet subnet resource ID where nodes will be placed. Example: '/subscriptions/sub-id/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/nodesubnet'.
          */
-        vnetSubnetId?: pulumi.Input<string>;
+        vnetSubnetId?: pulumi.Input<string | undefined>;
     }
 
     export interface BlockDeviceArgsArgs {
         /**
          * Whether to delete the EBS volume when the instance terminates. Example: true.
          */
-        deleteOnTermination?: pulumi.Input<boolean>;
+        deleteOnTermination?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to encrypt the EBS volume. Example: true.
          */
-        encrypted?: pulumi.Input<boolean>;
+        encrypted?: pulumi.Input<boolean | undefined>;
         /**
          * IOPS to provision for io1/io2 volume types. Example: 3000.
          */
-        iops?: pulumi.Input<number>;
+        iops?: pulumi.Input<number | undefined>;
         /**
          * KMS key ID or ARN used to encrypt the volume. Example: 'arn:aws:kms:us-east-1:123456789012:key/mrk-abc123'.
          */
-        kmsKeyId?: pulumi.Input<string>;
+        kmsKeyId?: pulumi.Input<string | undefined>;
         /**
          * EBS snapshot ID to restore the volume from. Example: 'snap-0a1b2c3d4e5f'.
          */
-        snapshotId?: pulumi.Input<string>;
+        snapshotId?: pulumi.Input<string | undefined>;
         /**
          * Throughput in MiB/s for gp3 volumes (125-1000). Example: 125.
          */
-        throughput?: pulumi.Input<number>;
+        throughput?: pulumi.Input<number | undefined>;
         /**
          * Rate in MiB/s for initializing volumes from snapshots. Example: 300.
          */
-        volumeInitializationRate?: pulumi.Input<number>;
+        volumeInitializationRate?: pulumi.Input<number | undefined>;
         /**
          * Volume size with unit suffix. Example: '20Gi'.
          */
-        volumeSize?: pulumi.Input<string>;
+        volumeSize?: pulumi.Input<string | undefined>;
         /**
          * EBS volume type. One of: 'gp2', 'gp3', 'io1', 'io2', 'st1', 'sc1'. Example: 'gp3'.
          */
-        volumeType?: pulumi.Input<string>;
+        volumeType?: pulumi.Input<string | undefined>;
     }
 
     export interface BlockDeviceMappingArgsArgs {
         /**
          * Device name to map the volume to. Example: '/dev/xvda' (root on AL2), '/dev/sdb' (data volume).
          */
-        deviceName?: pulumi.Input<string>;
+        deviceName?: pulumi.Input<string | undefined>;
         /**
          * EBS volume configuration for this device mapping.
          */
-        ebs?: pulumi.Input<inputs.resources.BlockDeviceArgsArgs>;
+        ebs?: pulumi.Input<inputs.resources.BlockDeviceArgsArgs | undefined>;
         /**
          * Whether this mapping is for the root (boot) volume. Example: true.
          */
-        rootVolume?: pulumi.Input<boolean>;
+        rootVolume?: pulumi.Input<boolean | undefined>;
     }
 
     export interface CapacityReservationSelectorTermArgsArgs {
         /**
          * Explicit capacity reservation ID. Example: 'cr-0a1b2c3d4e5f'.
          */
-        id?: pulumi.Input<string>;
+        id?: pulumi.Input<string | undefined>;
         /**
          * AWS account ID that owns the capacity reservation. Example: '123456789012'.
          */
-        ownerId?: pulumi.Input<string>;
+        ownerId?: pulumi.Input<string | undefined>;
         /**
          * Map of AWS tags used to select capacity reservations. Example: {"aws:ec2:fleet-id": "fleet-123"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface ContainerResourceRuleConfigArgsArgs {
@@ -254,502 +254,381 @@ export namespace resources {
         /**
          * CPU resource rule for this container.
          */
-        cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
+        cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
         /**
          * GPU resource rule for this container.
          */
-        gpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
+        gpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
         /**
          * Memory resource rule for this container.
          */
-        memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
+        memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
     }
 
     export interface DisruptionBudgetArgsArgs {
         /**
          * How long the budget window stays active after the cron fires. Example: '8h'.
          */
-        duration?: pulumi.Input<string>;
+        duration?: pulumi.Input<string | undefined>;
         /**
          * Maximum nodes that may be disrupted simultaneously, as an absolute count or percentage. Example: '10%' or '5'.
          */
-        nodes?: pulumi.Input<string>;
+        nodes?: pulumi.Input<string | undefined>;
         /**
          * Disruption reasons this budget applies to. Valid values: 'Underutilized', 'Empty', 'Drifted'. Example: ["Underutilized", "Empty"].
          */
-        reasons?: pulumi.Input<pulumi.Input<string>[]>;
+        reasons?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Cron schedule (5-field UTC) during which this budget is active. Example: '0 9 * * mon-fri' (weekday business hours).
          */
-        schedule?: pulumi.Input<string>;
+        schedule?: pulumi.Input<string | undefined>;
     }
 
     export interface DisruptionPolicyArgsArgs {
         /**
          * Disruption budgets controlling how many nodes can be disrupted simultaneously. Example: [{reasons: ["Underutilized"], nodes: "10%"}].
          */
-        budgets?: pulumi.Input<pulumi.Input<inputs.resources.DisruptionBudgetArgsArgs>[]>;
+        budgets?: pulumi.Input<pulumi.Input<inputs.resources.DisruptionBudgetArgsArgs>[] | undefined>;
         /**
          * Duration to wait after a node becomes empty before consolidating. Example: '30s'.
          */
-        consolidateAfter?: pulumi.Input<string>;
+        consolidateAfter?: pulumi.Input<string | undefined>;
         /**
          * When to consolidate nodes. One of: 'WhenEmpty', 'WhenEmptyOrUnderutilized'. Example: 'WhenEmptyOrUnderutilized'.
          */
-        consolidationPolicy?: pulumi.Input<string>;
+        consolidationPolicy?: pulumi.Input<string | undefined>;
         /**
          * Duration after which provisioned nodes are replaced regardless of load. Example: '720h' (30 days).
          */
-        expireAfter?: pulumi.Input<string>;
+        expireAfter?: pulumi.Input<string | undefined>;
         /**
          * Grace period in seconds before forcefully terminating a draining node. Example: 600.
          */
-        terminationGracePeriodSeconds?: pulumi.Input<number>;
+        terminationGracePeriodSeconds?: pulumi.Input<number | undefined>;
         /**
          * Seconds before an empty node is terminated (deprecated; prefer consolidateAfter). Example: 30.
          */
-        ttlSecondsAfterEmpty?: pulumi.Input<number>;
+        ttlSecondsAfterEmpty?: pulumi.Input<number | undefined>;
     }
 
     export interface EmergencyResponseConfigArgsArgs {
         /**
          * React to CPU throttling by increasing CPU request. Example: true.
          */
-        cpuThrottlingEnabled?: pulumi.Input<boolean>;
+        cpuThrottlingEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Multiplier applied to CPU request on throttle reaction. Example: 1.5.
          */
-        cpuThrottlingMultiplier?: pulumi.Input<number>;
+        cpuThrottlingMultiplier?: pulumi.Input<number | undefined>;
         /**
          * Throttle ratio threshold that triggers a reaction (0-1). Example: 0.8.
          */
-        cpuThrottlingThreshold?: pulumi.Input<number>;
+        cpuThrottlingThreshold?: pulumi.Input<number | undefined>;
         /**
          * Seconds to wait between OOM reactions. Example: 60.
          */
-        oomCooldownSeconds?: pulumi.Input<number>;
+        oomCooldownSeconds?: pulumi.Input<number | undefined>;
         /**
          * React to OOM kills by increasing memory. Example: true.
          */
-        oomEnabled?: pulumi.Input<boolean>;
+        oomEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Maximum number of OOM reactions before giving up. Example: 3.
          */
-        oomMaxReactions?: pulumi.Input<number>;
+        oomMaxReactions?: pulumi.Input<number | undefined>;
         /**
          * Multiplier applied to memory on OOM. Example: 2.0.
          */
-        oomMemoryMultiplier?: pulumi.Input<number>;
-    }
-
-    export interface HPABehaviorArgsArgs {
-        /**
-         * Scale-down behavior rules.
-         */
-        scaleDown?: pulumi.Input<inputs.resources.HPAScalingRulesArgsArgs>;
-        /**
-         * Scale-up behavior rules.
-         */
-        scaleUp?: pulumi.Input<inputs.resources.HPAScalingRulesArgsArgs>;
-    }
-
-    export interface HPAFallbackArgsArgs {
-        /**
-         * Fallback strategy. One of: 'static', 'currentReplicas', 'currentReplicasIfHigher', 'currentReplicasIfLower'. Example: 'currentReplicasIfHigher'.
-         */
-        behavior?: pulumi.Input<string>;
-        /**
-         * Number of consecutive metric failures before activating fallback. Example: 3.
-         */
-        failureThreshold?: pulumi.Input<number>;
-        /**
-         * Number of replicas to fall back to when metrics are unavailable. Example: 2.
-         */
-        replicas: pulumi.Input<number>;
-    }
-
-    export interface HPAMetricTriggerArgsArgs {
-        connectorId?: pulumi.Input<string>;
-        /**
-         * Free-form key-value pairs for external scalers. For Prometheus use serverAddress and query instead.
-         */
-        metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-        /**
-         * PromQL query string. Shorthand — packed into metadata by the service layer. Example: 'sum(rate(http_requests_total[2m]))'.
-         */
-        query?: pulumi.Input<string>;
-        /**
-         * Prometheus server URL. Shorthand — packed into metadata by the service layer. Example: 'http://prometheus:9090'.
-         */
-        serverAddress?: pulumi.Input<string>;
-        /**
-         * Target utilization as a decimal string (resource metrics). Example: '0.70'.
-         */
-        targetUtilization?: pulumi.Input<string>;
-        /**
-         * Absolute target value as a string (external/object metrics, e.g. bytes/sec). Example: '50000000'.
-         */
-        targetValue?: pulumi.Input<string>;
-        /**
-         * Metric source type. Built-in: 'CPU', 'Memory', 'NetworkIngress', 'NetworkEgress'. External: 'prometheus'. Example: 'prometheus'.
-         */
-        type: pulumi.Input<string>;
-        /**
-         * Weight for composite formula scaling (0-1 decimal string). Example: '0.5'.
-         */
-        weight?: pulumi.Input<string>;
-    }
-
-    export interface HPARuleConfigArgsArgs {
-        /**
-         * Fine-grained scale-up and scale-down behavior policies.
-         */
-        behavior?: pulumi.Input<inputs.resources.HPABehaviorArgsArgs>;
-        /**
-         * Formula combining multiple metric weights into a single scaling signal. Example: '0.6*cpu + 0.4*memory'.
-         */
-        compositeFormula?: pulumi.Input<string>;
-        /**
-         * Enable horizontal (replica) scaling. Example: true.
-         */
-        enabled?: pulumi.Input<boolean>;
-        /**
-         * Replica fallback configuration when metrics are unavailable.
-         */
-        fallback?: pulumi.Input<inputs.resources.HPAFallbackArgsArgs>;
-        /**
-         * Maximum percentage change in replica count per cycle. Example: 50.0.
-         */
-        maxReplicaChangePercent?: pulumi.Input<number>;
-        /**
-         * Maximum number of replicas. Example: 10.
-         */
-        maxReplicas?: pulumi.Input<number>;
-        /**
-         * HPA metric triggers (CPU, Memory, Network*, or external such as prometheus/kafka). Replaces the removed targetUtilization/primaryMetric fields.
-         */
-        metrics?: pulumi.Input<pulumi.Input<inputs.resources.HPAMetricTriggerArgsArgs>[]>;
-        /**
-         * Minimum number of replicas. Example: 2.
-         */
-        minReplicas?: pulumi.Input<number>;
-        /**
-         * Seconds to wait between scale-down events. Example: 300.
-         */
-        scaleDownCooldownSeconds?: pulumi.Input<number>;
-    }
-
-    export interface HPAScalingPolicyArgsArgs {
-        /**
-         * Period over which the policy applies in seconds. Example: 60.
-         */
-        periodSeconds: pulumi.Input<number>;
-        /**
-         * Policy type. One of: 'Pods', 'Percent'. Example: 'Percent'.
-         */
-        type: pulumi.Input<string>;
-        /**
-         * Policy value (pods count or percent). Example: 100.
-         */
-        value: pulumi.Input<number>;
-    }
-
-    export interface HPAScalingRulesArgsArgs {
-        /**
-         * List of scaling step policies applied during this direction.
-         */
-        policies?: pulumi.Input<pulumi.Input<inputs.resources.HPAScalingPolicyArgsArgs>[]>;
-        /**
-         * Which policy wins when multiple match. One of: 'Max', 'Min', 'Disabled'. Example: 'Max'.
-         */
-        selectPolicy?: pulumi.Input<string>;
-        /**
-         * Seconds to wait before acting on a scaling signal to avoid flapping. Example: 300.
-         */
-        stabilizationWindowSeconds?: pulumi.Input<number>;
+        oomMemoryMultiplier?: pulumi.Input<number | undefined>;
     }
 
     export interface HorizontalScalingArgsArgs {
-        compositeFormula?: pulumi.Input<string>;
+        compositeFormula?: pulumi.Input<string | undefined>;
         /**
          * Enable horizontal (replica) scaling. Example: true.
          */
-        enabled?: pulumi.Input<boolean>;
+        enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Maximum percentage change in replica count per recommendation cycle. Example: 50.0 allows up to 50% change.
          */
-        maxReplicaChangePercent?: pulumi.Input<number>;
+        maxReplicaChangePercent?: pulumi.Input<number | undefined>;
         /**
          * Maximum number of replicas to scale up to. Example: 10.
          */
-        maxReplicas?: pulumi.Input<number>;
+        maxReplicas?: pulumi.Input<number | undefined>;
         /**
          * Minimum data points required before a recommendation is emitted. Example: 20.
          */
-        minDataPoints?: pulumi.Input<number>;
+        minDataPoints?: pulumi.Input<number | undefined>;
         /**
          * Minimum number of replicas to maintain. Example: 2.
          */
-        minReplicas?: pulumi.Input<number>;
-        networkTargetThroughputBytesPerSec?: pulumi.Input<number>;
+        minReplicas?: pulumi.Input<number | undefined>;
+        networkTargetThroughputBytesPerSec?: pulumi.Input<number | undefined>;
         /**
          * Primary metric for HPA decisions. One of: 'cpu', 'memory', 'gpu', 'network_ingress', 'network_egress'. Example: 'cpu'.
          */
-        primaryMetric?: pulumi.Input<string>;
-        scaleDownCooldownSeconds?: pulumi.Input<number>;
-        targetMemoryUtilization?: pulumi.Input<number>;
+        primaryMetric?: pulumi.Input<string | undefined>;
+        scaleDownCooldownSeconds?: pulumi.Input<number | undefined>;
+        targetMemoryUtilization?: pulumi.Input<number | undefined>;
         /**
          * Target utilization ratio (0-1) for the primary metric. Example: 0.7 targets 70% utilization.
          */
-        targetUtilization?: pulumi.Input<number>;
+        targetUtilization?: pulumi.Input<number | undefined>;
     }
 
     export interface JVMHeapRuleConfigArgsArgs {
         /**
          * Whether JVM heap optimization is enabled.
          */
-        enabled?: pulumi.Input<boolean>;
+        enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Multiplier applied on top of the target percentile for safety headroom.
          */
-        headroomMultiplier?: pulumi.Input<number>;
+        headroomMultiplier?: pulumi.Input<number | undefined>;
         /**
          * Maximum heap size in bytes.
          */
-        maxHeapBytes?: pulumi.Input<number>;
+        maxHeapBytes?: pulumi.Input<number | undefined>;
         /**
          * Minimum heap size in bytes.
          */
-        minHeapBytes?: pulumi.Input<number>;
+        minHeapBytes?: pulumi.Input<number | undefined>;
         /**
          * Non-heap overhead in bytes (alternative to percent).
          */
-        nonHeapOverheadBytes?: pulumi.Input<number>;
+        nonHeapOverheadBytes?: pulumi.Input<number | undefined>;
         /**
          * Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
          */
-        nonHeapOverheadPercent?: pulumi.Input<number>;
+        nonHeapOverheadPercent?: pulumi.Input<number | undefined>;
         /**
          * Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
          */
-        preferContainerSupport?: pulumi.Input<boolean>;
+        preferContainerSupport?: pulumi.Input<boolean | undefined>;
         /**
          * Target percentile for heap sizing (0.0–1.0).
          */
-        targetPercentile?: pulumi.Input<number>;
+        targetPercentile?: pulumi.Input<number | undefined>;
     }
 
     export interface KubeletConfigurationArgsArgs {
         /**
          * DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
          */
-        clusterDns?: pulumi.Input<pulumi.Input<string>[]>;
+        clusterDns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Whether to enforce CPU CFS quota limits for containers. Example: true.
          */
-        cpuCfsQuota?: pulumi.Input<boolean>;
+        cpuCfsQuota?: pulumi.Input<boolean | undefined>;
         /**
          * Hard eviction thresholds — pods are evicted immediately when crossed. Example: {"memory.available": "100Mi", "nodefs.available": "10%"}.
          */
-        evictionHard?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        evictionHard?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Maximum pod termination grace period (seconds) during eviction. Example: 90.
          */
-        evictionMaxPodGracePeriod?: pulumi.Input<number>;
+        evictionMaxPodGracePeriod?: pulumi.Input<number | undefined>;
         /**
          * Soft eviction thresholds — eviction begins after the grace period expires. Example: {"memory.available": "200Mi"}.
          */
-        evictionSoft?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        evictionSoft?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Grace period before acting on a soft eviction threshold. Example: {"memory.available": "90s"}.
          */
-        evictionSoftGracePeriod?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        evictionSoftGracePeriod?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Disk usage % that triggers image garbage collection. Example: 85.
          */
-        imageGcHighThresholdPercent?: pulumi.Input<number>;
+        imageGcHighThresholdPercent?: pulumi.Input<number | undefined>;
         /**
          * Disk usage % at which image GC stops freeing space. Example: 70.
          */
-        imageGcLowThresholdPercent?: pulumi.Input<number>;
+        imageGcLowThresholdPercent?: pulumi.Input<number | undefined>;
         /**
          * Resources reserved for Kubernetes system components (kubelet, kube-proxy). Example: {"cpu": "100m", "memory": "100Mi"}.
          */
-        kubeReserved?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        kubeReserved?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
          * Maximum number of pods allowed per node. Example: 110.
          */
-        maxPods?: pulumi.Input<number>;
+        maxPods?: pulumi.Input<number | undefined>;
         /**
          * Maximum pods per CPU core; multiplied by node core count for effective max. Example: 10.
          */
-        podsPerCore?: pulumi.Input<number>;
+        podsPerCore?: pulumi.Input<number | undefined>;
         /**
          * Resources reserved for OS system daemons (not Kubernetes). Example: {"cpu": "100m", "memory": "100Mi"}.
          */
-        systemReserved?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        systemReserved?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface LabelSelectorArgsArgs {
         /**
          * List of label selector requirements joined by AND.
          */
-        matchExpressions?: pulumi.Input<pulumi.Input<inputs.resources.LabelSelectorRequirementArgsArgs>[]>;
+        matchExpressions?: pulumi.Input<pulumi.Input<inputs.resources.LabelSelectorRequirementArgsArgs>[] | undefined>;
         /**
          * Map of label key-value pairs that must all match exactly.
          */
-        matchLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        matchLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface LabelSelectorRequirementArgsArgs {
         /**
          * The label key that the selector applies to.
          */
-        key?: pulumi.Input<string>;
+        key?: pulumi.Input<string | undefined>;
         /**
          * Operator relating the key and values. One of: 'In', 'NotIn', 'Exists', 'DoesNotExist'.
          */
-        operator?: pulumi.Input<string>;
+        operator?: pulumi.Input<string | undefined>;
         /**
          * Array of string values. Required for 'In' and 'NotIn' operators.
          */
-        values?: pulumi.Input<pulumi.Input<string>[]>;
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface MetadataOptionsArgsArgs {
         /**
          * Enable or disable the EC2 instance metadata endpoint. One of: 'enabled', 'disabled'. Example: 'enabled'.
          */
-        httpEndpoint?: pulumi.Input<string>;
+        httpEndpoint?: pulumi.Input<string | undefined>;
         /**
          * Enable IPv6 for the metadata endpoint. One of: 'enabled', 'disabled'. Example: 'disabled'.
          */
-        httpProtocolIpv6?: pulumi.Input<string>;
+        httpProtocolIpv6?: pulumi.Input<string | undefined>;
         /**
          * HTTP PUT response hop limit for metadata requests (1-64). Set to 1 to block pod-level IMDS access. Example: 1.
          */
-        httpPutResponseHopLimit?: pulumi.Input<number>;
+        httpPutResponseHopLimit?: pulumi.Input<number | undefined>;
         /**
          * Whether to require IMDSv2 session tokens (recommended). One of: 'optional', 'required'. Example: 'required'.
          */
-        httpTokens?: pulumi.Input<string>;
+        httpTokens?: pulumi.Input<string | undefined>;
     }
 
     export interface NamePatternArgsArgs {
         /**
          * Optional regex flags (e.g. 'i' for case-insensitive).
          */
-        flags?: pulumi.Input<string>;
+        flags?: pulumi.Input<string | undefined>;
         /**
          * Regular expression pattern to match workload names.
          */
-        pattern?: pulumi.Input<string>;
+        pattern?: pulumi.Input<string | undefined>;
     }
 
     export interface RawKarpenterSpecArgsArgs {
         /**
          * Raw YAML for a complete Karpenter NodeClass resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.k8s.aws/v1\nkind: EC2NodeClass\nmetadata:\n  name: default\n...'.
          */
-        nodeclassYaml?: pulumi.Input<string>;
+        nodeclassYaml?: pulumi.Input<string | undefined>;
         /**
          * Raw YAML for a complete Karpenter NodePool resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.sh/v1\nkind: NodePool\nmetadata:\n  name: default\n...'.
          */
-        nodepoolYaml?: pulumi.Input<string>;
+        nodepoolYaml?: pulumi.Input<string | undefined>;
     }
 
     export interface ResourceLimitsArgsArgs {
         /**
          * Maximum total vCPUs that may be provisioned across all nodes in this pool. Example: '1000'.
          */
-        cpu?: pulumi.Input<string>;
+        cpu?: pulumi.Input<string | undefined>;
         /**
          * Maximum total memory that may be provisioned across all nodes. Example: '1000Gi'.
          */
-        memory?: pulumi.Input<string>;
+        memory?: pulumi.Input<string | undefined>;
     }
 
     export interface ResourceRuleConfigArgsArgs {
-        ceilingPercent?: pulumi.Input<number>;
+        ceilingPercent?: pulumi.Input<number | undefined>;
         /**
          * Enable this resource axis rule. Example: true.
          */
-        enabled?: pulumi.Input<boolean>;
-        floorPercent?: pulumi.Input<number>;
-        initialLimit?: pulumi.Input<number>;
-        initialRequest?: pulumi.Input<number>;
-        limitCeilingPercent?: pulumi.Input<number>;
-        limitFloorPercent?: pulumi.Input<number>;
+        enabled?: pulumi.Input<boolean | undefined>;
+        floorPercent?: pulumi.Input<number | undefined>;
+        /**
+         * Removed: no longer accepted by the API. Setting this field returns an error.
+         */
+        initialLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Removed: no longer accepted by the API. Setting this field returns an error.
+         */
+        initialRequest?: pulumi.Input<number | undefined>;
+        limitCeilingPercent?: pulumi.Input<number | undefined>;
+        limitFloorPercent?: pulumi.Input<number | undefined>;
         /**
          * Multiplier applied to the request to derive the resource limit. Example: 1.5.
          */
-        limitMultiplier?: pulumi.Input<number>;
-        limitUseRss?: pulumi.Input<boolean>;
+        limitMultiplier?: pulumi.Input<number | undefined>;
+        limitUseRss?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to also adjust resource limits alongside requests. Example: true.
          */
-        limitsAdjustmentEnabled?: pulumi.Input<boolean>;
+        limitsAdjustmentEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Actively remove limits from workloads. Example: false.
          */
-        limitsRemovalEnabled?: pulumi.Input<boolean>;
+        limitsRemovalEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Maximum resource request (millicores for CPU, bytes for memory/GPU). Example: 4000.
          */
-        maxRequest?: pulumi.Input<number>;
+        maxRequest?: pulumi.Input<number | undefined>;
         /**
-         * Maximum percentage decrease allowed in a single cycle. Example: 20.0.
+         * Removed: no longer accepted by the API. Setting this field returns an error.
          */
-        maxScaleDownPercent?: pulumi.Input<number>;
+        maxScaleDownPercent?: pulumi.Input<number | undefined>;
         /**
-         * Maximum percentage increase allowed in a single cycle. Example: 50.0.
+         * Removed: no longer accepted by the API. Setting this field returns an error.
          */
-        maxScaleUpPercent?: pulumi.Input<number>;
+        maxScaleUpPercent?: pulumi.Input<number | undefined>;
         /**
          * Minimum resource request (millicores for CPU, bytes for memory/GPU). Example: 100.
          */
-        minRequest?: pulumi.Input<number>;
-        requestUseRss?: pulumi.Input<boolean>;
+        minRequest?: pulumi.Input<number | undefined>;
+        requestUseRss?: pulumi.Input<boolean | undefined>;
         /**
          * Percentile of usage data used as the recommendation target (0-1). Example: 0.95.
          */
-        targetPercentile?: pulumi.Input<number>;
+        targetPercentile?: pulumi.Input<number | undefined>;
     }
 
     export interface SecurityGroupSelectorTermArgsArgs {
         /**
          * Explicit AWS security group ID. Example: 'sg-0a1b2c3d4e5f'.
          */
-        id?: pulumi.Input<string>;
+        id?: pulumi.Input<string | undefined>;
         /**
          * Security group name filter (exact match). Example: 'my-cluster-node-sg'.
          */
-        name?: pulumi.Input<string>;
+        name?: pulumi.Input<string | undefined>;
         /**
          * Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface StringSetSelectorArgsArgs {
         /**
          * Values to include. If non-empty, the value must match one entry.
          */
-        in?: pulumi.Input<pulumi.Input<string>[]>;
+        in?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Values to exclude. Always excluded regardless of In.
          */
-        notIn?: pulumi.Input<pulumi.Input<string>[]>;
+        notIn?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface SubnetSelectorTermArgsArgs {
         /**
          * Explicit AWS subnet ID (use instead of tags for a fixed subnet). Example: 'subnet-0a1b2c3d4e5f'.
          */
-        id?: pulumi.Input<string>;
+        id?: pulumi.Input<string | undefined>;
         /**
          * Map of AWS tags used to select subnets. Example: {"karpenter.sh/discovery": "my-cluster"}.
          */
-        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
     export interface TaintArgsArgs {
@@ -764,60 +643,60 @@ export namespace resources {
         /**
          * Taint value associated with the key. Example: 'gpu'.
          */
-        value?: pulumi.Input<string>;
+        value?: pulumi.Input<string | undefined>;
     }
 
     export interface VerticalScalingArgsArgs {
         /**
          * Recommend requests even when the workload has no existing requests set. Default: false.
          */
-        adjustReqEvenIfNotSet?: pulumi.Input<boolean>;
+        adjustReqEvenIfNotSet?: pulumi.Input<boolean | undefined>;
         /**
          * Enable vertical scaling for this resource type. Example: true
          */
-        enabled?: pulumi.Input<boolean>;
+        enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Multiplier applied to the request to derive the resource limit. Example: 1.5 sets limit to 150% of request.
          */
-        limitMultiplier?: pulumi.Input<number>;
-        limitUseRss?: pulumi.Input<boolean>;
+        limitMultiplier?: pulumi.Input<number | undefined>;
+        limitUseRss?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to also adjust resource limits alongside requests. Example: true.
          */
-        limitsAdjustmentEnabled?: pulumi.Input<boolean>;
+        limitsAdjustmentEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Actively remove limits from workloads (CPU axis only — memory limits removal is not supported). Takes precedence over limitsAdjustmentEnabled when set. Default: false.
          */
-        limitsRemovalEnabled?: pulumi.Input<boolean>;
+        limitsRemovalEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Maximum resource request in millicores (CPU) or bytes (memory/GPU). Example: 4000 (= 4 CPU cores), 1073741824 (= 1Gi memory).
          */
-        maxRequest?: pulumi.Input<number>;
+        maxRequest?: pulumi.Input<number | undefined>;
         /**
          * Maximum percentage decrease allowed in a single recommendation cycle. Example: 20.0 allows up to 20% decrease. Default: 1.0.
          */
-        maxScaleDownPercent?: pulumi.Input<number>;
+        maxScaleDownPercent?: pulumi.Input<number | undefined>;
         /**
          * Maximum percentage increase allowed in a single recommendation cycle. Example: 50.0 allows up to 50% increase. Default: 1000.0.
          */
-        maxScaleUpPercent?: pulumi.Input<number>;
+        maxScaleUpPercent?: pulumi.Input<number | undefined>;
         /**
          * Minimum number of data points required before a recommendation is emitted. Example: 20 (default).
          */
-        minDataPoints?: pulumi.Input<number>;
+        minDataPoints?: pulumi.Input<number | undefined>;
         /**
          * Minimum resource request in millicores (CPU) or bytes (memory/GPU). Example: 100 (= 100m CPU), 134217728 (= 128Mi memory).
          */
-        minRequest?: pulumi.Input<number>;
+        minRequest?: pulumi.Input<number | undefined>;
         /**
          * Multiplier applied on top of the recommendation to add headroom. Example: 1.15 adds 15% overhead.
          */
-        overheadMultiplier?: pulumi.Input<number>;
-        requestUseRss?: pulumi.Input<boolean>;
+        overheadMultiplier?: pulumi.Input<number | undefined>;
+        requestUseRss?: pulumi.Input<boolean | undefined>;
         /**
          * Percentile of usage data used as the recommendation target (0-1). Example: 0.95 targets the 95th percentile.
          */
-        targetPercentile?: pulumi.Input<number>;
+        targetPercentile?: pulumi.Input<number | undefined>;
     }
     /**
      * verticalScalingArgsArgsProvideDefaults sets the appropriate defaults for VerticalScalingArgsArgs
@@ -832,8 +711,8 @@ export namespace resources {
     }
 
     export interface ZonalShiftConfigArgsArgs {
-        allowZoneFallback?: pulumi.Input<boolean>;
-        evictImpactedNodes?: pulumi.Input<boolean>;
-        respectZonalShift?: pulumi.Input<boolean>;
+        allowZoneFallback?: pulumi.Input<boolean | undefined>;
+        evictImpactedNodes?: pulumi.Input<boolean | undefined>;
+        respectZonalShift?: pulumi.Input<boolean | undefined>;
     }
 }

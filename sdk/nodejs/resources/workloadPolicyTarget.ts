@@ -19,6 +19,16 @@ export class WorkloadPolicyTarget extends pulumi.CustomResource {
         return new WorkloadPolicyTarget(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing WorkloadPolicyTarget resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("devzero:resources:WorkloadPolicyTarget", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:WorkloadPolicyTarget';
 
@@ -163,20 +173,20 @@ export class WorkloadPolicyTarget extends pulumi.CustomResource {
  * The set of arguments for constructing a WorkloadPolicyTarget resource.
  */
 export interface WorkloadPolicyTargetArgs {
-    annotationSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
+    annotationSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
     clusterIds: pulumi.Input<pulumi.Input<string>[]>;
-    description?: pulumi.Input<string>;
-    enabled?: pulumi.Input<boolean>;
-    kindFilter?: pulumi.Input<pulumi.Input<string>[]>;
-    kindFilterNotIn?: pulumi.Input<pulumi.Input<string>[]>;
+    description?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    kindFilter?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    kindFilterNotIn?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     name: pulumi.Input<string>;
-    namePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs>;
-    namespacePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs>;
-    namespaceSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    nodeGroupNames?: pulumi.Input<pulumi.Input<string>[]>;
+    namePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs | undefined>;
+    namespacePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs | undefined>;
+    namespaceSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    nodeGroupNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     policyId: pulumi.Input<string>;
-    priority?: pulumi.Input<number>;
-    workloadNames?: pulumi.Input<pulumi.Input<string>[]>;
-    workloadNamesNotIn?: pulumi.Input<pulumi.Input<string>[]>;
-    workloadSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
+    priority?: pulumi.Input<number | undefined>;
+    workloadNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    workloadNamesNotIn?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    workloadSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
 }

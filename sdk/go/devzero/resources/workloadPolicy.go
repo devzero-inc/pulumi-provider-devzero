@@ -154,6 +154,12 @@ func (WorkloadPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadPolicyState)(nil)).Elem()
 }
 
+// WorkloadPolicyExists checks whether an existing WorkloadPolicy resource with the given ID exists.
+func WorkloadPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkloadPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:WorkloadPolicy", id, state, "", opts...)
+}
+
 type workloadPolicyArgs struct {
 	// When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
 	ActionTriggers                  []string `pulumi:"actionTriggers"`

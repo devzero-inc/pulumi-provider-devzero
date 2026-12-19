@@ -22,32 +22,40 @@ __all__ = ['WorkloadOptimizationPolicyArgs', 'WorkloadOptimizationPolicy']
 class WorkloadOptimizationPolicyArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
-                 cluster_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
-                 cpu_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
-                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 emergency_response: Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']] = None,
-                 gpu_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
-                 hpa_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hpa_rule: Optional[pulumi.Input['HPARuleConfigArgsArgs']] = None,
-                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
-                 jvm_heap_rule: Optional[pulumi.Input['JVMHeapRuleConfigArgsArgs']] = None,
-                 kind_selector: Optional[pulumi.Input['StringSetSelectorArgsArgs']] = None,
-                 label_selector: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 memory_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
-                 name_pattern: Optional[pulumi.Input['NamePatternArgsArgs']] = None,
-                 namespace_pattern: Optional[pulumi.Input['NamePatternArgsArgs']] = None,
-                 namespace_selector: Optional[pulumi.Input['StringSetSelectorArgsArgs']] = None,
-                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None):
+                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 config_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 cpu_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
+                 cpu_startup_boost_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cpu_startup_max_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_startup_settle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 emergency_response: pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']] = None,
+                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_handling: pulumi.Input[Optional[_builtins.str]] = None,
+                 hpa_target_headroom_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
+                 jvm_heap_rule: pulumi.Input[Optional['JVMHeapRuleConfigArgsArgs']] = None,
+                 kind_selector: pulumi.Input[Optional['StringSetSelectorArgsArgs']] = None,
+                 label_selector: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 memory_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
+                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 name_pattern: pulumi.Input[Optional['NamePatternArgsArgs']] = None,
+                 namespace_pattern: pulumi.Input[Optional['NamePatternArgsArgs']] = None,
+                 namespace_selector: pulumi.Input[Optional['StringSetSelectorArgsArgs']] = None,
+                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 take_over_external: pulumi.Input[Optional[_builtins.bool]] = None,
+                 take_over_owned: pulumi.Input[Optional[_builtins.bool]] = None,
+                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a WorkloadOptimizationPolicy resource.
 
@@ -55,17 +63,22 @@ class WorkloadOptimizationPolicyArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] action_triggers: Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
         :param pulumi.Input[_builtins.bool] allow_in_place_memory_limit_decrease: Allow in-place memory limit decrease (requires useInPlaceVerticalScaling).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of cluster IDs this policy applies to.
+        :param pulumi.Input[_builtins.str] config_mode: Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
         :param pulumi.Input[_builtins.int] cooldown_minutes: Minimum minutes between successive actions. Default: 360.
+        :param pulumi.Input[_builtins.float] cpu_pmax_ratio_threshold: CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
         :param pulumi.Input['ResourceRuleConfigArgsArgs'] cpu_rule: CPU vertical scaling configuration.
+        :param pulumi.Input[_builtins.bool] cpu_startup_boost_enabled: Enable CPU startup boost to allow temporary higher CPU on pod start.
+        :param pulumi.Input[_builtins.int] cpu_startup_max_seconds: Maximum seconds startup boost is allowed to run.
+        :param pulumi.Input[_builtins.int] cpu_startup_settle_seconds: Seconds after pod start before startup boost expires.
         :param pulumi.Input[_builtins.str] cron_schedule: Cron expression for scheduled actions (e.g. '0 2 * * *').
-        :param pulumi.Input[_builtins.str] defragmentation_schedule: Cron expression for defragmentation runs.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] detection_triggers: Events that trigger workload detection.
         :param pulumi.Input[_builtins.bool] disabled: When true, the policy is disabled and no recommendations are generated.
         :param pulumi.Input['EmergencyResponseConfigArgsArgs'] emergency_response: Emergency response configuration for resource pressure events.
-        :param pulumi.Input['ResourceRuleConfigArgsArgs'] gpu_rule: GPU vertical scaling configuration.
+        :param pulumi.Input[_builtins.bool] enable_pmax_protection: Enable pmax (peak-max) protection to avoid OOM from burst load.
         :param pulumi.Input[_builtins.bool] hpa_enabled: When true, HPA management is enabled for matching workloads.
-        :param pulumi.Input['HPARuleConfigArgsArgs'] hpa_rule: HPA (Horizontal Pod Autoscaler) configuration.
+        :param pulumi.Input[_builtins.str] hpa_handling: How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+        :param pulumi.Input[_builtins.float] hpa_target_headroom_percent: Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
         :param pulumi.Input[_builtins.int] jvm_cpu_startup_floor_millicores: Minimum CPU millicores during JVM startup.
         :param pulumi.Input['JVMHeapRuleConfigArgsArgs'] jvm_heap_rule: JVM heap optimization configuration.
         :param pulumi.Input['StringSetSelectorArgsArgs'] kind_selector: Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet').
@@ -73,10 +86,13 @@ class WorkloadOptimizationPolicyArgs:
         :param pulumi.Input[_builtins.bool] live_migration_enabled: When true, use CRIU live migration instead of pod eviction.
         :param pulumi.Input[_builtins.int] lookback_period_seconds: Metrics lookback window in seconds. Default: 7 days.
         :param pulumi.Input['ResourceRuleConfigArgsArgs'] memory_rule: Memory vertical scaling configuration.
+        :param pulumi.Input[_builtins.float] min_change_percent: Minimum percent change required before a new recommendation is applied.
         :param pulumi.Input['NamePatternArgsArgs'] name_pattern: Regular expression pattern to match workload names.
         :param pulumi.Input['NamePatternArgsArgs'] namespace_pattern: Regular expression pattern to match namespace names.
         :param pulumi.Input['StringSetSelectorArgsArgs'] namespace_selector: Include/exclude selector for namespaces.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scheduler_plugins: Scheduler plugin names to enable.
+        :param pulumi.Input[_builtins.float] pmax_ratio_threshold: Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+        :param pulumi.Input[_builtins.bool] take_over_external: When true, claim workloads owned by an external/CRD provider.
+        :param pulumi.Input[_builtins.bool] take_over_owned: When true, claim workloads already owned by another policy.
         :param pulumi.Input[_builtins.bool] use_in_place_vertical_scaling: When true, use in-place vertical scaling (IPVS) where supported.
         """
         pulumi.set(__self__, "name", name)
@@ -86,14 +102,22 @@ class WorkloadOptimizationPolicyArgs:
             pulumi.set(__self__, "allow_in_place_memory_limit_decrease", allow_in_place_memory_limit_decrease)
         if cluster_ids is not None:
             pulumi.set(__self__, "cluster_ids", cluster_ids)
+        if config_mode is not None:
+            pulumi.set(__self__, "config_mode", config_mode)
         if cooldown_minutes is not None:
             pulumi.set(__self__, "cooldown_minutes", cooldown_minutes)
+        if cpu_pmax_ratio_threshold is not None:
+            pulumi.set(__self__, "cpu_pmax_ratio_threshold", cpu_pmax_ratio_threshold)
         if cpu_rule is not None:
             pulumi.set(__self__, "cpu_rule", cpu_rule)
+        if cpu_startup_boost_enabled is not None:
+            pulumi.set(__self__, "cpu_startup_boost_enabled", cpu_startup_boost_enabled)
+        if cpu_startup_max_seconds is not None:
+            pulumi.set(__self__, "cpu_startup_max_seconds", cpu_startup_max_seconds)
+        if cpu_startup_settle_seconds is not None:
+            pulumi.set(__self__, "cpu_startup_settle_seconds", cpu_startup_settle_seconds)
         if cron_schedule is not None:
             pulumi.set(__self__, "cron_schedule", cron_schedule)
-        if defragmentation_schedule is not None:
-            pulumi.set(__self__, "defragmentation_schedule", defragmentation_schedule)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if detection_triggers is not None:
@@ -102,12 +126,14 @@ class WorkloadOptimizationPolicyArgs:
             pulumi.set(__self__, "disabled", disabled)
         if emergency_response is not None:
             pulumi.set(__self__, "emergency_response", emergency_response)
-        if gpu_rule is not None:
-            pulumi.set(__self__, "gpu_rule", gpu_rule)
+        if enable_pmax_protection is not None:
+            pulumi.set(__self__, "enable_pmax_protection", enable_pmax_protection)
         if hpa_enabled is not None:
             pulumi.set(__self__, "hpa_enabled", hpa_enabled)
-        if hpa_rule is not None:
-            pulumi.set(__self__, "hpa_rule", hpa_rule)
+        if hpa_handling is not None:
+            pulumi.set(__self__, "hpa_handling", hpa_handling)
+        if hpa_target_headroom_percent is not None:
+            pulumi.set(__self__, "hpa_target_headroom_percent", hpa_target_headroom_percent)
         if jvm_cpu_startup_floor_millicores is not None:
             pulumi.set(__self__, "jvm_cpu_startup_floor_millicores", jvm_cpu_startup_floor_millicores)
         if jvm_heap_rule is not None:
@@ -122,14 +148,20 @@ class WorkloadOptimizationPolicyArgs:
             pulumi.set(__self__, "lookback_period_seconds", lookback_period_seconds)
         if memory_rule is not None:
             pulumi.set(__self__, "memory_rule", memory_rule)
+        if min_change_percent is not None:
+            pulumi.set(__self__, "min_change_percent", min_change_percent)
         if name_pattern is not None:
             pulumi.set(__self__, "name_pattern", name_pattern)
         if namespace_pattern is not None:
             pulumi.set(__self__, "namespace_pattern", namespace_pattern)
         if namespace_selector is not None:
             pulumi.set(__self__, "namespace_selector", namespace_selector)
-        if scheduler_plugins is not None:
-            pulumi.set(__self__, "scheduler_plugins", scheduler_plugins)
+        if pmax_ratio_threshold is not None:
+            pulumi.set(__self__, "pmax_ratio_threshold", pmax_ratio_threshold)
+        if take_over_external is not None:
+            pulumi.set(__self__, "take_over_external", take_over_external)
+        if take_over_owned is not None:
+            pulumi.set(__self__, "take_over_owned", take_over_owned)
         if use_in_place_vertical_scaling is not None:
             pulumi.set(__self__, "use_in_place_vertical_scaling", use_in_place_vertical_scaling)
 
@@ -147,314 +179,410 @@ class WorkloadOptimizationPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")
-    def action_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def action_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
         """
         return pulumi.get(self, "action_triggers")
 
     @action_triggers.setter
-    def action_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def action_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "action_triggers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowInPlaceMemoryLimitDecrease")
-    def allow_in_place_memory_limit_decrease(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def allow_in_place_memory_limit_decrease(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow in-place memory limit decrease (requires useInPlaceVerticalScaling).
         """
         return pulumi.get(self, "allow_in_place_memory_limit_decrease")
 
     @allow_in_place_memory_limit_decrease.setter
-    def allow_in_place_memory_limit_decrease(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def allow_in_place_memory_limit_decrease(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_in_place_memory_limit_decrease", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterIds")
-    def cluster_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def cluster_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of cluster IDs this policy applies to.
         """
         return pulumi.get(self, "cluster_ids")
 
     @cluster_ids.setter
-    def cluster_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def cluster_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "cluster_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="configMode")
+    def config_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+        """
+        return pulumi.get(self, "config_mode")
+
+    @config_mode.setter
+    def config_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "config_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="cooldownMinutes")
-    def cooldown_minutes(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def cooldown_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minimum minutes between successive actions. Default: 360.
         """
         return pulumi.get(self, "cooldown_minutes")
 
     @cooldown_minutes.setter
-    def cooldown_minutes(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def cooldown_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "cooldown_minutes", value)
 
     @_builtins.property
+    @pulumi.getter(name="cpuPmaxRatioThreshold")
+    def cpu_pmax_ratio_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+        """
+        return pulumi.get(self, "cpu_pmax_ratio_threshold")
+
+    @cpu_pmax_ratio_threshold.setter
+    def cpu_pmax_ratio_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cpu_pmax_ratio_threshold", value)
+
+    @_builtins.property
     @pulumi.getter(name="cpuRule")
-    def cpu_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
+    def cpu_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
         """
         CPU vertical scaling configuration.
         """
         return pulumi.get(self, "cpu_rule")
 
     @cpu_rule.setter
-    def cpu_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
+    def cpu_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "cpu_rule", value)
 
     @_builtins.property
+    @pulumi.getter(name="cpuStartupBoostEnabled")
+    def cpu_startup_boost_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable CPU startup boost to allow temporary higher CPU on pod start.
+        """
+        return pulumi.get(self, "cpu_startup_boost_enabled")
+
+    @cpu_startup_boost_enabled.setter
+    def cpu_startup_boost_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cpu_startup_boost_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuStartupMaxSeconds")
+    def cpu_startup_max_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum seconds startup boost is allowed to run.
+        """
+        return pulumi.get(self, "cpu_startup_max_seconds")
+
+    @cpu_startup_max_seconds.setter
+    def cpu_startup_max_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cpu_startup_max_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuStartupSettleSeconds")
+    def cpu_startup_settle_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Seconds after pod start before startup boost expires.
+        """
+        return pulumi.get(self, "cpu_startup_settle_seconds")
+
+    @cpu_startup_settle_seconds.setter
+    def cpu_startup_settle_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cpu_startup_settle_seconds", value)
+
+    @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cron_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cron expression for scheduled actions (e.g. '0 2 * * *').
         """
         return pulumi.get(self, "cron_schedule")
 
     @cron_schedule.setter
-    def cron_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cron_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cron_schedule", value)
 
     @_builtins.property
-    @pulumi.getter(name="defragmentationSchedule")
-    def defragmentation_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
-        """
-        Cron expression for defragmentation runs.
-        """
-        return pulumi.get(self, "defragmentation_schedule")
-
-    @defragmentation_schedule.setter
-    def defragmentation_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
-        pulumi.set(self, "defragmentation_schedule", value)
-
-    @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="detectionTriggers")
-    def detection_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def detection_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Events that trigger workload detection.
         """
         return pulumi.get(self, "detection_triggers")
 
     @detection_triggers.setter
-    def detection_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def detection_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "detection_triggers", value)
 
     @_builtins.property
     @pulumi.getter
-    def disabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, the policy is disabled and no recommendations are generated.
         """
         return pulumi.get(self, "disabled")
 
     @disabled.setter
-    def disabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="emergencyResponse")
-    def emergency_response(self) -> Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']]:
+    def emergency_response(self) -> pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']]:
         """
         Emergency response configuration for resource pressure events.
         """
         return pulumi.get(self, "emergency_response")
 
     @emergency_response.setter
-    def emergency_response(self, value: Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']]):
+    def emergency_response(self, value: pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']]):
         pulumi.set(self, "emergency_response", value)
 
     @_builtins.property
-    @pulumi.getter(name="gpuRule")
-    def gpu_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
+    @pulumi.getter(name="enablePmaxProtection")
+    def enable_pmax_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        GPU vertical scaling configuration.
+        Enable pmax (peak-max) protection to avoid OOM from burst load.
         """
-        return pulumi.get(self, "gpu_rule")
+        return pulumi.get(self, "enable_pmax_protection")
 
-    @gpu_rule.setter
-    def gpu_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
-        pulumi.set(self, "gpu_rule", value)
+    @enable_pmax_protection.setter
+    def enable_pmax_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_pmax_protection", value)
 
     @_builtins.property
     @pulumi.getter(name="hpaEnabled")
-    def hpa_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def hpa_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, HPA management is enabled for matching workloads.
         """
         return pulumi.get(self, "hpa_enabled")
 
     @hpa_enabled.setter
-    def hpa_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def hpa_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "hpa_enabled", value)
 
     @_builtins.property
-    @pulumi.getter(name="hpaRule")
-    def hpa_rule(self) -> Optional[pulumi.Input['HPARuleConfigArgsArgs']]:
+    @pulumi.getter(name="hpaHandling")
+    def hpa_handling(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        HPA (Horizontal Pod Autoscaler) configuration.
+        How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
         """
-        return pulumi.get(self, "hpa_rule")
+        return pulumi.get(self, "hpa_handling")
 
-    @hpa_rule.setter
-    def hpa_rule(self, value: Optional[pulumi.Input['HPARuleConfigArgsArgs']]):
-        pulumi.set(self, "hpa_rule", value)
+    @hpa_handling.setter
+    def hpa_handling(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hpa_handling", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hpaTargetHeadroomPercent")
+    def hpa_target_headroom_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+        """
+        return pulumi.get(self, "hpa_target_headroom_percent")
+
+    @hpa_target_headroom_percent.setter
+    def hpa_target_headroom_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "hpa_target_headroom_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmCpuStartupFloorMillicores")
-    def jvm_cpu_startup_floor_millicores(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def jvm_cpu_startup_floor_millicores(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minimum CPU millicores during JVM startup.
         """
         return pulumi.get(self, "jvm_cpu_startup_floor_millicores")
 
     @jvm_cpu_startup_floor_millicores.setter
-    def jvm_cpu_startup_floor_millicores(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def jvm_cpu_startup_floor_millicores(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "jvm_cpu_startup_floor_millicores", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmHeapRule")
-    def jvm_heap_rule(self) -> Optional[pulumi.Input['JVMHeapRuleConfigArgsArgs']]:
+    def jvm_heap_rule(self) -> pulumi.Input[Optional['JVMHeapRuleConfigArgsArgs']]:
         """
         JVM heap optimization configuration.
         """
         return pulumi.get(self, "jvm_heap_rule")
 
     @jvm_heap_rule.setter
-    def jvm_heap_rule(self, value: Optional[pulumi.Input['JVMHeapRuleConfigArgsArgs']]):
+    def jvm_heap_rule(self, value: pulumi.Input[Optional['JVMHeapRuleConfigArgsArgs']]):
         pulumi.set(self, "jvm_heap_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="kindSelector")
-    def kind_selector(self) -> Optional[pulumi.Input['StringSetSelectorArgsArgs']]:
+    def kind_selector(self) -> pulumi.Input[Optional['StringSetSelectorArgsArgs']]:
         """
         Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet').
         """
         return pulumi.get(self, "kind_selector")
 
     @kind_selector.setter
-    def kind_selector(self, value: Optional[pulumi.Input['StringSetSelectorArgsArgs']]):
+    def kind_selector(self, value: pulumi.Input[Optional['StringSetSelectorArgsArgs']]):
         pulumi.set(self, "kind_selector", value)
 
     @_builtins.property
     @pulumi.getter(name="labelSelector")
-    def label_selector(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def label_selector(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         """
         Label selector for workloads.
         """
         return pulumi.get(self, "label_selector")
 
     @label_selector.setter
-    def label_selector(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def label_selector(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "label_selector", value)
 
     @_builtins.property
     @pulumi.getter(name="liveMigrationEnabled")
-    def live_migration_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def live_migration_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, use CRIU live migration instead of pod eviction.
         """
         return pulumi.get(self, "live_migration_enabled")
 
     @live_migration_enabled.setter
-    def live_migration_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def live_migration_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "live_migration_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="lookbackPeriodSeconds")
-    def lookback_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def lookback_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Metrics lookback window in seconds. Default: 7 days.
         """
         return pulumi.get(self, "lookback_period_seconds")
 
     @lookback_period_seconds.setter
-    def lookback_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def lookback_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "lookback_period_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryRule")
-    def memory_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
+    def memory_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
         """
         Memory vertical scaling configuration.
         """
         return pulumi.get(self, "memory_rule")
 
     @memory_rule.setter
-    def memory_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
+    def memory_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "memory_rule", value)
 
     @_builtins.property
+    @pulumi.getter(name="minChangePercent")
+    def min_change_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Minimum percent change required before a new recommendation is applied.
+        """
+        return pulumi.get(self, "min_change_percent")
+
+    @min_change_percent.setter
+    def min_change_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "min_change_percent", value)
+
+    @_builtins.property
     @pulumi.getter(name="namePattern")
-    def name_pattern(self) -> Optional[pulumi.Input['NamePatternArgsArgs']]:
+    def name_pattern(self) -> pulumi.Input[Optional['NamePatternArgsArgs']]:
         """
         Regular expression pattern to match workload names.
         """
         return pulumi.get(self, "name_pattern")
 
     @name_pattern.setter
-    def name_pattern(self, value: Optional[pulumi.Input['NamePatternArgsArgs']]):
+    def name_pattern(self, value: pulumi.Input[Optional['NamePatternArgsArgs']]):
         pulumi.set(self, "name_pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="namespacePattern")
-    def namespace_pattern(self) -> Optional[pulumi.Input['NamePatternArgsArgs']]:
+    def namespace_pattern(self) -> pulumi.Input[Optional['NamePatternArgsArgs']]:
         """
         Regular expression pattern to match namespace names.
         """
         return pulumi.get(self, "namespace_pattern")
 
     @namespace_pattern.setter
-    def namespace_pattern(self, value: Optional[pulumi.Input['NamePatternArgsArgs']]):
+    def namespace_pattern(self, value: pulumi.Input[Optional['NamePatternArgsArgs']]):
         pulumi.set(self, "namespace_pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="namespaceSelector")
-    def namespace_selector(self) -> Optional[pulumi.Input['StringSetSelectorArgsArgs']]:
+    def namespace_selector(self) -> pulumi.Input[Optional['StringSetSelectorArgsArgs']]:
         """
         Include/exclude selector for namespaces.
         """
         return pulumi.get(self, "namespace_selector")
 
     @namespace_selector.setter
-    def namespace_selector(self, value: Optional[pulumi.Input['StringSetSelectorArgsArgs']]):
+    def namespace_selector(self, value: pulumi.Input[Optional['StringSetSelectorArgsArgs']]):
         pulumi.set(self, "namespace_selector", value)
 
     @_builtins.property
-    @pulumi.getter(name="schedulerPlugins")
-    def scheduler_plugins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="pmaxRatioThreshold")
+    def pmax_ratio_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Scheduler plugin names to enable.
+        Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
         """
-        return pulumi.get(self, "scheduler_plugins")
+        return pulumi.get(self, "pmax_ratio_threshold")
 
-    @scheduler_plugins.setter
-    def scheduler_plugins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "scheduler_plugins", value)
+    @pmax_ratio_threshold.setter
+    def pmax_ratio_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "pmax_ratio_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="takeOverExternal")
+    def take_over_external(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, claim workloads owned by an external/CRD provider.
+        """
+        return pulumi.get(self, "take_over_external")
+
+    @take_over_external.setter
+    def take_over_external(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "take_over_external", value)
+
+    @_builtins.property
+    @pulumi.getter(name="takeOverOwned")
+    def take_over_owned(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, claim workloads already owned by another policy.
+        """
+        return pulumi.get(self, "take_over_owned")
+
+    @take_over_owned.setter
+    def take_over_owned(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "take_over_owned", value)
 
     @_builtins.property
     @pulumi.getter(name="useInPlaceVerticalScaling")
-    def use_in_place_vertical_scaling(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def use_in_place_vertical_scaling(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, use in-place vertical scaling (IPVS) where supported.
         """
         return pulumi.get(self, "use_in_place_vertical_scaling")
 
     @use_in_place_vertical_scaling.setter
-    def use_in_place_vertical_scaling(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def use_in_place_vertical_scaling(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "use_in_place_vertical_scaling", value)
 
 
@@ -464,33 +592,41 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
-                 cluster_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
-                 cpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 emergency_response: Optional[pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']]] = None,
-                 gpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 hpa_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hpa_rule: Optional[pulumi.Input[Union['HPARuleConfigArgsArgs', 'HPARuleConfigArgsArgsDict']]] = None,
-                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
-                 jvm_heap_rule: Optional[pulumi.Input[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict']]] = None,
-                 kind_selector: Optional[pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']]] = None,
-                 label_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 memory_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_selector: Optional[pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']]] = None,
-                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
+                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 config_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 cpu_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
+                 cpu_startup_boost_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cpu_startup_max_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_startup_settle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 emergency_response: pulumi.Input[Optional[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']]] = None,
+                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_handling: pulumi.Input[Optional[_builtins.str]] = None,
+                 hpa_target_headroom_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
+                 jvm_heap_rule: pulumi.Input[Optional[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict', 'outputs.JVMHeapRuleConfigArgs']]] = None,
+                 kind_selector: pulumi.Input[Optional[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']]] = None,
+                 label_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 memory_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
+                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_selector: pulumi.Input[Optional[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']]] = None,
+                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 take_over_external: pulumi.Input[Optional[_builtins.bool]] = None,
+                 take_over_owned: pulumi.Input[Optional[_builtins.bool]] = None,
+                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Create a WorkloadOptimizationPolicy resource with the given unique name, props, and options.
@@ -500,29 +636,37 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] action_triggers: Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
         :param pulumi.Input[_builtins.bool] allow_in_place_memory_limit_decrease: Allow in-place memory limit decrease (requires useInPlaceVerticalScaling).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of cluster IDs this policy applies to.
+        :param pulumi.Input[_builtins.str] config_mode: Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
         :param pulumi.Input[_builtins.int] cooldown_minutes: Minimum minutes between successive actions. Default: 360.
-        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']] cpu_rule: CPU vertical scaling configuration.
+        :param pulumi.Input[_builtins.float] cpu_pmax_ratio_threshold: CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']] cpu_rule: CPU vertical scaling configuration.
+        :param pulumi.Input[_builtins.bool] cpu_startup_boost_enabled: Enable CPU startup boost to allow temporary higher CPU on pod start.
+        :param pulumi.Input[_builtins.int] cpu_startup_max_seconds: Maximum seconds startup boost is allowed to run.
+        :param pulumi.Input[_builtins.int] cpu_startup_settle_seconds: Seconds after pod start before startup boost expires.
         :param pulumi.Input[_builtins.str] cron_schedule: Cron expression for scheduled actions (e.g. '0 2 * * *').
-        :param pulumi.Input[_builtins.str] defragmentation_schedule: Cron expression for defragmentation runs.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] detection_triggers: Events that trigger workload detection.
         :param pulumi.Input[_builtins.bool] disabled: When true, the policy is disabled and no recommendations are generated.
-        :param pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']] emergency_response: Emergency response configuration for resource pressure events.
-        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']] gpu_rule: GPU vertical scaling configuration.
+        :param pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']] emergency_response: Emergency response configuration for resource pressure events.
+        :param pulumi.Input[_builtins.bool] enable_pmax_protection: Enable pmax (peak-max) protection to avoid OOM from burst load.
         :param pulumi.Input[_builtins.bool] hpa_enabled: When true, HPA management is enabled for matching workloads.
-        :param pulumi.Input[Union['HPARuleConfigArgsArgs', 'HPARuleConfigArgsArgsDict']] hpa_rule: HPA (Horizontal Pod Autoscaler) configuration.
+        :param pulumi.Input[_builtins.str] hpa_handling: How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+        :param pulumi.Input[_builtins.float] hpa_target_headroom_percent: Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
         :param pulumi.Input[_builtins.int] jvm_cpu_startup_floor_millicores: Minimum CPU millicores during JVM startup.
-        :param pulumi.Input[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict']] jvm_heap_rule: JVM heap optimization configuration.
-        :param pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']] kind_selector: Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet').
-        :param pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']] label_selector: Label selector for workloads.
+        :param pulumi.Input[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict', 'outputs.JVMHeapRuleConfigArgs']] jvm_heap_rule: JVM heap optimization configuration.
+        :param pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']] kind_selector: Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet').
+        :param pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']] label_selector: Label selector for workloads.
         :param pulumi.Input[_builtins.bool] live_migration_enabled: When true, use CRIU live migration instead of pod eviction.
         :param pulumi.Input[_builtins.int] lookback_period_seconds: Metrics lookback window in seconds. Default: 7 days.
-        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']] memory_rule: Memory vertical scaling configuration.
+        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']] memory_rule: Memory vertical scaling configuration.
+        :param pulumi.Input[_builtins.float] min_change_percent: Minimum percent change required before a new recommendation is applied.
         :param pulumi.Input[_builtins.str] name: Human-friendly name for this optimization policy.
-        :param pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']] name_pattern: Regular expression pattern to match workload names.
-        :param pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']] namespace_pattern: Regular expression pattern to match namespace names.
-        :param pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']] namespace_selector: Include/exclude selector for namespaces.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scheduler_plugins: Scheduler plugin names to enable.
+        :param pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']] name_pattern: Regular expression pattern to match workload names.
+        :param pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']] namespace_pattern: Regular expression pattern to match namespace names.
+        :param pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']] namespace_selector: Include/exclude selector for namespaces.
+        :param pulumi.Input[_builtins.float] pmax_ratio_threshold: Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+        :param pulumi.Input[_builtins.bool] take_over_external: When true, claim workloads owned by an external/CRD provider.
+        :param pulumi.Input[_builtins.bool] take_over_owned: When true, claim workloads already owned by another policy.
         :param pulumi.Input[_builtins.bool] use_in_place_vertical_scaling: When true, use in-place vertical scaling (IPVS) where supported.
         """
         ...
@@ -549,33 +693,41 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
-                 cluster_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
-                 cpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 emergency_response: Optional[pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']]] = None,
-                 gpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 hpa_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hpa_rule: Optional[pulumi.Input[Union['HPARuleConfigArgsArgs', 'HPARuleConfigArgsArgsDict']]] = None,
-                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
-                 jvm_heap_rule: Optional[pulumi.Input[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict']]] = None,
-                 kind_selector: Optional[pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']]] = None,
-                 label_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 memory_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_selector: Optional[pulumi.Input[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict']]] = None,
-                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
+                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 config_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 cpu_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
+                 cpu_startup_boost_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cpu_startup_max_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cpu_startup_settle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 emergency_response: pulumi.Input[Optional[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']]] = None,
+                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hpa_handling: pulumi.Input[Optional[_builtins.str]] = None,
+                 hpa_target_headroom_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
+                 jvm_heap_rule: pulumi.Input[Optional[Union['JVMHeapRuleConfigArgsArgs', 'JVMHeapRuleConfigArgsArgsDict', 'outputs.JVMHeapRuleConfigArgs']]] = None,
+                 kind_selector: pulumi.Input[Optional[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']]] = None,
+                 label_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 memory_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
+                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_selector: pulumi.Input[Optional[Union['StringSetSelectorArgsArgs', 'StringSetSelectorArgsArgsDict', 'outputs.StringSetSelectorArgs']]] = None,
+                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 take_over_external: pulumi.Input[Optional[_builtins.bool]] = None,
+                 take_over_owned: pulumi.Input[Optional[_builtins.bool]] = None,
+                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -588,17 +740,22 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
             __props__.__dict__["action_triggers"] = action_triggers
             __props__.__dict__["allow_in_place_memory_limit_decrease"] = allow_in_place_memory_limit_decrease
             __props__.__dict__["cluster_ids"] = cluster_ids
+            __props__.__dict__["config_mode"] = config_mode
             __props__.__dict__["cooldown_minutes"] = cooldown_minutes
+            __props__.__dict__["cpu_pmax_ratio_threshold"] = cpu_pmax_ratio_threshold
             __props__.__dict__["cpu_rule"] = cpu_rule
+            __props__.__dict__["cpu_startup_boost_enabled"] = cpu_startup_boost_enabled
+            __props__.__dict__["cpu_startup_max_seconds"] = cpu_startup_max_seconds
+            __props__.__dict__["cpu_startup_settle_seconds"] = cpu_startup_settle_seconds
             __props__.__dict__["cron_schedule"] = cron_schedule
-            __props__.__dict__["defragmentation_schedule"] = defragmentation_schedule
             __props__.__dict__["description"] = description
             __props__.__dict__["detection_triggers"] = detection_triggers
             __props__.__dict__["disabled"] = disabled
             __props__.__dict__["emergency_response"] = emergency_response
-            __props__.__dict__["gpu_rule"] = gpu_rule
+            __props__.__dict__["enable_pmax_protection"] = enable_pmax_protection
             __props__.__dict__["hpa_enabled"] = hpa_enabled
-            __props__.__dict__["hpa_rule"] = hpa_rule
+            __props__.__dict__["hpa_handling"] = hpa_handling
+            __props__.__dict__["hpa_target_headroom_percent"] = hpa_target_headroom_percent
             __props__.__dict__["jvm_cpu_startup_floor_millicores"] = jvm_cpu_startup_floor_millicores
             __props__.__dict__["jvm_heap_rule"] = jvm_heap_rule
             __props__.__dict__["kind_selector"] = kind_selector
@@ -606,13 +763,16 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
             __props__.__dict__["live_migration_enabled"] = live_migration_enabled
             __props__.__dict__["lookback_period_seconds"] = lookback_period_seconds
             __props__.__dict__["memory_rule"] = memory_rule
+            __props__.__dict__["min_change_percent"] = min_change_percent
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["name_pattern"] = name_pattern
             __props__.__dict__["namespace_pattern"] = namespace_pattern
             __props__.__dict__["namespace_selector"] = namespace_selector
-            __props__.__dict__["scheduler_plugins"] = scheduler_plugins
+            __props__.__dict__["pmax_ratio_threshold"] = pmax_ratio_threshold
+            __props__.__dict__["take_over_external"] = take_over_external
+            __props__.__dict__["take_over_owned"] = take_over_owned
             __props__.__dict__["use_in_place_vertical_scaling"] = use_in_place_vertical_scaling
         super(WorkloadOptimizationPolicy, __self__).__init__(
             'devzero:resources:WorkloadOptimizationPolicy',
@@ -639,17 +799,22 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         __props__.__dict__["action_triggers"] = None
         __props__.__dict__["allow_in_place_memory_limit_decrease"] = None
         __props__.__dict__["cluster_ids"] = None
+        __props__.__dict__["config_mode"] = None
         __props__.__dict__["cooldown_minutes"] = None
+        __props__.__dict__["cpu_pmax_ratio_threshold"] = None
         __props__.__dict__["cpu_rule"] = None
+        __props__.__dict__["cpu_startup_boost_enabled"] = None
+        __props__.__dict__["cpu_startup_max_seconds"] = None
+        __props__.__dict__["cpu_startup_settle_seconds"] = None
         __props__.__dict__["cron_schedule"] = None
-        __props__.__dict__["defragmentation_schedule"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["detection_triggers"] = None
         __props__.__dict__["disabled"] = None
         __props__.__dict__["emergency_response"] = None
-        __props__.__dict__["gpu_rule"] = None
+        __props__.__dict__["enable_pmax_protection"] = None
         __props__.__dict__["hpa_enabled"] = None
-        __props__.__dict__["hpa_rule"] = None
+        __props__.__dict__["hpa_handling"] = None
+        __props__.__dict__["hpa_target_headroom_percent"] = None
         __props__.__dict__["jvm_cpu_startup_floor_millicores"] = None
         __props__.__dict__["jvm_heap_rule"] = None
         __props__.__dict__["kind_selector"] = None
@@ -657,13 +822,22 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         __props__.__dict__["live_migration_enabled"] = None
         __props__.__dict__["lookback_period_seconds"] = None
         __props__.__dict__["memory_rule"] = None
+        __props__.__dict__["min_change_percent"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["name_pattern"] = None
         __props__.__dict__["namespace_pattern"] = None
         __props__.__dict__["namespace_selector"] = None
-        __props__.__dict__["scheduler_plugins"] = None
+        __props__.__dict__["pmax_ratio_threshold"] = None
+        __props__.__dict__["take_over_external"] = None
+        __props__.__dict__["take_over_owned"] = None
         __props__.__dict__["use_in_place_vertical_scaling"] = None
         return WorkloadOptimizationPolicy(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'devzero:resources:WorkloadOptimizationPolicy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")
@@ -690,12 +864,28 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "cluster_ids")
 
     @_builtins.property
+    @pulumi.getter(name="configMode")
+    def config_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+        """
+        return pulumi.get(self, "config_mode")
+
+    @_builtins.property
     @pulumi.getter(name="cooldownMinutes")
     def cooldown_minutes(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         Minimum minutes between successive actions. Default: 360.
         """
         return pulumi.get(self, "cooldown_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuPmaxRatioThreshold")
+    def cpu_pmax_ratio_threshold(self) -> pulumi.Output[Optional[_builtins.float]]:
+        """
+        CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+        """
+        return pulumi.get(self, "cpu_pmax_ratio_threshold")
 
     @_builtins.property
     @pulumi.getter(name="cpuRule")
@@ -706,20 +896,36 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "cpu_rule")
 
     @_builtins.property
+    @pulumi.getter(name="cpuStartupBoostEnabled")
+    def cpu_startup_boost_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Enable CPU startup boost to allow temporary higher CPU on pod start.
+        """
+        return pulumi.get(self, "cpu_startup_boost_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuStartupMaxSeconds")
+    def cpu_startup_max_seconds(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Maximum seconds startup boost is allowed to run.
+        """
+        return pulumi.get(self, "cpu_startup_max_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuStartupSettleSeconds")
+    def cpu_startup_settle_seconds(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Seconds after pod start before startup boost expires.
+        """
+        return pulumi.get(self, "cpu_startup_settle_seconds")
+
+    @_builtins.property
     @pulumi.getter(name="cronSchedule")
     def cron_schedule(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Cron expression for scheduled actions (e.g. '0 2 * * *').
         """
         return pulumi.get(self, "cron_schedule")
-
-    @_builtins.property
-    @pulumi.getter(name="defragmentationSchedule")
-    def defragmentation_schedule(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Cron expression for defragmentation runs.
-        """
-        return pulumi.get(self, "defragmentation_schedule")
 
     @_builtins.property
     @pulumi.getter
@@ -754,12 +960,12 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "emergency_response")
 
     @_builtins.property
-    @pulumi.getter(name="gpuRule")
-    def gpu_rule(self) -> pulumi.Output[Optional['outputs.ResourceRuleConfigArgs']]:
+    @pulumi.getter(name="enablePmaxProtection")
+    def enable_pmax_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        GPU vertical scaling configuration.
+        Enable pmax (peak-max) protection to avoid OOM from burst load.
         """
-        return pulumi.get(self, "gpu_rule")
+        return pulumi.get(self, "enable_pmax_protection")
 
     @_builtins.property
     @pulumi.getter(name="hpaEnabled")
@@ -770,12 +976,20 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "hpa_enabled")
 
     @_builtins.property
-    @pulumi.getter(name="hpaRule")
-    def hpa_rule(self) -> pulumi.Output[Optional['outputs.HPARuleConfigArgs']]:
+    @pulumi.getter(name="hpaHandling")
+    def hpa_handling(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        HPA (Horizontal Pod Autoscaler) configuration.
+        How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
         """
-        return pulumi.get(self, "hpa_rule")
+        return pulumi.get(self, "hpa_handling")
+
+    @_builtins.property
+    @pulumi.getter(name="hpaTargetHeadroomPercent")
+    def hpa_target_headroom_percent(self) -> pulumi.Output[Optional[_builtins.float]]:
+        """
+        Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+        """
+        return pulumi.get(self, "hpa_target_headroom_percent")
 
     @_builtins.property
     @pulumi.getter(name="jvmCpuStartupFloorMillicores")
@@ -834,6 +1048,14 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "memory_rule")
 
     @_builtins.property
+    @pulumi.getter(name="minChangePercent")
+    def min_change_percent(self) -> pulumi.Output[Optional[_builtins.float]]:
+        """
+        Minimum percent change required before a new recommendation is applied.
+        """
+        return pulumi.get(self, "min_change_percent")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -866,12 +1088,28 @@ class WorkloadOptimizationPolicy(pulumi.CustomResource):
         return pulumi.get(self, "namespace_selector")
 
     @_builtins.property
-    @pulumi.getter(name="schedulerPlugins")
-    def scheduler_plugins(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    @pulumi.getter(name="pmaxRatioThreshold")
+    def pmax_ratio_threshold(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        Scheduler plugin names to enable.
+        Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
         """
-        return pulumi.get(self, "scheduler_plugins")
+        return pulumi.get(self, "pmax_ratio_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="takeOverExternal")
+    def take_over_external(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, claim workloads owned by an external/CRD provider.
+        """
+        return pulumi.get(self, "take_over_external")
+
+    @_builtins.property
+    @pulumi.getter(name="takeOverOwned")
+    def take_over_owned(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, claim workloads already owned by another policy.
+        """
+        return pulumi.get(self, "take_over_owned")
 
     @_builtins.property
     @pulumi.getter(name="useInPlaceVerticalScaling")

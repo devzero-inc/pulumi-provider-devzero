@@ -22,33 +22,35 @@ __all__ = ['NodePolicyArgs', 'NodePolicy']
 class NodePolicyArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 architectures: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 aws: Optional[pulumi.Input['AWSNodeClassSpecArgsArgs']] = None,
-                 azure: Optional[pulumi.Input['AzureNodeClassSpecArgsArgs']] = None,
-                 capacity_types: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 cloud_provider_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disruption: Optional[pulumi.Input['DisruptionPolicyArgsArgs']] = None,
-                 instance_categories: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_cpus: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_families: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_generations: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_hypervisors: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_local_nvme: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_sizes: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 instance_types: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 limits: Optional[pulumi.Input['ResourceLimitsArgsArgs']] = None,
-                 master_override_role_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_class_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_pool_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 operating_systems: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 raw: Optional[pulumi.Input[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]] = None,
-                 startup_taints: Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]] = None,
-                 taints: Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]] = None,
-                 weight: Optional[pulumi.Input[_builtins.int]] = None,
-                 zonal_shift: Optional[pulumi.Input['ZonalShiftConfigArgsArgs']] = None,
-                 zones: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None):
+                 architectures: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 aws: pulumi.Input[Optional['AWSNodeClassSpecArgsArgs']] = None,
+                 azure: pulumi.Input[Optional['AzureNodeClassSpecArgsArgs']] = None,
+                 capacity_types: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 cloud_provider_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disruption: pulumi.Input[Optional['DisruptionPolicyArgsArgs']] = None,
+                 instance_categories: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_cpus: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_families: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_generations: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_hypervisors: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_local_nvme: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_sizes: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 instance_types: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 limits: pulumi.Input[Optional['ResourceLimitsArgsArgs']] = None,
+                 master_override_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_class_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_pool_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodeclass_specs: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodepool_spec: pulumi.Input[Optional[_builtins.str]] = None,
+                 operating_systems: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 raw: pulumi.Input[Optional[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]] = None,
+                 startup_taints: pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]] = None,
+                 taints: pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None,
+                 zonal_shift: pulumi.Input[Optional['ZonalShiftConfigArgsArgs']] = None,
+                 zones: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None):
         """
         The set of arguments for constructing a NodePolicy resource.
         """
@@ -93,6 +95,10 @@ class NodePolicyArgs:
             pulumi.set(__self__, "node_class_name", node_class_name)
         if node_pool_name is not None:
             pulumi.set(__self__, "node_pool_name", node_pool_name)
+        if nodeclass_specs is not None:
+            pulumi.set(__self__, "nodeclass_specs", nodeclass_specs)
+        if nodepool_spec is not None:
+            pulumi.set(__self__, "nodepool_spec", nodepool_spec)
         if operating_systems is not None:
             pulumi.set(__self__, "operating_systems", operating_systems)
         if raw is not None:
@@ -119,245 +125,263 @@ class NodePolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def architectures(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def architectures(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "architectures")
 
     @architectures.setter
-    def architectures(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def architectures(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "architectures", value)
 
     @_builtins.property
     @pulumi.getter
-    def aws(self) -> Optional[pulumi.Input['AWSNodeClassSpecArgsArgs']]:
+    def aws(self) -> pulumi.Input[Optional['AWSNodeClassSpecArgsArgs']]:
         return pulumi.get(self, "aws")
 
     @aws.setter
-    def aws(self, value: Optional[pulumi.Input['AWSNodeClassSpecArgsArgs']]):
+    def aws(self, value: pulumi.Input[Optional['AWSNodeClassSpecArgsArgs']]):
         pulumi.set(self, "aws", value)
 
     @_builtins.property
     @pulumi.getter
-    def azure(self) -> Optional[pulumi.Input['AzureNodeClassSpecArgsArgs']]:
+    def azure(self) -> pulumi.Input[Optional['AzureNodeClassSpecArgsArgs']]:
         return pulumi.get(self, "azure")
 
     @azure.setter
-    def azure(self, value: Optional[pulumi.Input['AzureNodeClassSpecArgsArgs']]):
+    def azure(self, value: pulumi.Input[Optional['AzureNodeClassSpecArgsArgs']]):
         pulumi.set(self, "azure", value)
 
     @_builtins.property
     @pulumi.getter(name="capacityTypes")
-    def capacity_types(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def capacity_types(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "capacity_types")
 
     @capacity_types.setter
-    def capacity_types(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def capacity_types(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "capacity_types", value)
 
     @_builtins.property
     @pulumi.getter(name="cloudProviderId")
-    def cloud_provider_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def cloud_provider_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "cloud_provider_id")
 
     @cloud_provider_id.setter
-    def cloud_provider_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def cloud_provider_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "cloud_provider_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def disruption(self) -> Optional[pulumi.Input['DisruptionPolicyArgsArgs']]:
+    def disruption(self) -> pulumi.Input[Optional['DisruptionPolicyArgsArgs']]:
         return pulumi.get(self, "disruption")
 
     @disruption.setter
-    def disruption(self, value: Optional[pulumi.Input['DisruptionPolicyArgsArgs']]):
+    def disruption(self, value: pulumi.Input[Optional['DisruptionPolicyArgsArgs']]):
         pulumi.set(self, "disruption", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCategories")
-    def instance_categories(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_categories(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_categories")
 
     @instance_categories.setter
-    def instance_categories(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_categories(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_categories", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCpus")
-    def instance_cpus(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_cpus(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_cpus")
 
     @instance_cpus.setter
-    def instance_cpus(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_cpus(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_cpus", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceFamilies")
-    def instance_families(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_families(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_families")
 
     @instance_families.setter
-    def instance_families(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_families(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_families", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceGenerations")
-    def instance_generations(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_generations(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_generations")
 
     @instance_generations.setter
-    def instance_generations(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_generations(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_generations", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceHypervisors")
-    def instance_hypervisors(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_hypervisors(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_hypervisors")
 
     @instance_hypervisors.setter
-    def instance_hypervisors(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_hypervisors(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_hypervisors", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceLocalNvme")
-    def instance_local_nvme(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_local_nvme(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_local_nvme")
 
     @instance_local_nvme.setter
-    def instance_local_nvme(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_local_nvme(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_local_nvme", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceSizes")
-    def instance_sizes(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_sizes(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_sizes")
 
     @instance_sizes.setter
-    def instance_sizes(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_sizes(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_sizes", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceTypes")
-    def instance_types(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def instance_types(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "instance_types")
 
     @instance_types.setter
-    def instance_types(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def instance_types(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "instance_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def limits(self) -> Optional[pulumi.Input['ResourceLimitsArgsArgs']]:
+    def limits(self) -> pulumi.Input[Optional['ResourceLimitsArgsArgs']]:
         return pulumi.get(self, "limits")
 
     @limits.setter
-    def limits(self, value: Optional[pulumi.Input['ResourceLimitsArgsArgs']]):
+    def limits(self, value: pulumi.Input[Optional['ResourceLimitsArgsArgs']]):
         pulumi.set(self, "limits", value)
 
     @_builtins.property
     @pulumi.getter(name="masterOverrideRoleName")
-    def master_override_role_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def master_override_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "master_override_role_name")
 
     @master_override_role_name.setter
-    def master_override_role_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def master_override_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "master_override_role_name", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeClassName")
-    def node_class_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def node_class_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "node_class_name")
 
     @node_class_name.setter
-    def node_class_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def node_class_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "node_class_name", value)
 
     @_builtins.property
     @pulumi.getter(name="nodePoolName")
-    def node_pool_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def node_pool_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "node_pool_name")
 
     @node_pool_name.setter
-    def node_pool_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def node_pool_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "node_pool_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="nodeclassSpecs")
+    def nodeclass_specs(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "nodeclass_specs")
+
+    @nodeclass_specs.setter
+    def nodeclass_specs(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "nodeclass_specs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodepoolSpec")
+    def nodepool_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "nodepool_spec")
+
+    @nodepool_spec.setter
+    def nodepool_spec(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "nodepool_spec", value)
+
+    @_builtins.property
     @pulumi.getter(name="operatingSystems")
-    def operating_systems(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def operating_systems(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "operating_systems")
 
     @operating_systems.setter
-    def operating_systems(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def operating_systems(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "operating_systems", value)
 
     @_builtins.property
     @pulumi.getter
-    def raw(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]]:
+    def raw(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]]:
         return pulumi.get(self, "raw")
 
     @raw.setter
-    def raw(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]]):
+    def raw(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RawKarpenterSpecArgsArgs']]]]):
         pulumi.set(self, "raw", value)
 
     @_builtins.property
     @pulumi.getter(name="startupTaints")
-    def startup_taints(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]]:
+    def startup_taints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]]:
         return pulumi.get(self, "startup_taints")
 
     @startup_taints.setter
-    def startup_taints(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]]):
+    def startup_taints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]]):
         pulumi.set(self, "startup_taints", value)
 
     @_builtins.property
     @pulumi.getter
-    def taints(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]]:
+    def taints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]]:
         return pulumi.get(self, "taints")
 
     @taints.setter
-    def taints(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TaintArgsArgs']]]]):
+    def taints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TaintArgsArgs']]]]):
         pulumi.set(self, "taints", value)
 
     @_builtins.property
     @pulumi.getter
-    def weight(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "weight")
 
     @weight.setter
-    def weight(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "weight", value)
 
     @_builtins.property
     @pulumi.getter(name="zonalShift")
-    def zonal_shift(self) -> Optional[pulumi.Input['ZonalShiftConfigArgsArgs']]:
+    def zonal_shift(self) -> pulumi.Input[Optional['ZonalShiftConfigArgsArgs']]:
         return pulumi.get(self, "zonal_shift")
 
     @zonal_shift.setter
-    def zonal_shift(self, value: Optional[pulumi.Input['ZonalShiftConfigArgsArgs']]):
+    def zonal_shift(self, value: pulumi.Input[Optional['ZonalShiftConfigArgsArgs']]):
         pulumi.set(self, "zonal_shift", value)
 
     @_builtins.property
     @pulumi.getter
-    def zones(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def zones(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "zones")
 
     @zones.setter
-    def zones(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def zones(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "zones", value)
 
 
@@ -367,34 +391,36 @@ class NodePolicy(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 architectures: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 aws: Optional[pulumi.Input[Union['AWSNodeClassSpecArgsArgs', 'AWSNodeClassSpecArgsArgsDict']]] = None,
-                 azure: Optional[pulumi.Input[Union['AzureNodeClassSpecArgsArgs', 'AzureNodeClassSpecArgsArgsDict']]] = None,
-                 capacity_types: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 cloud_provider_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disruption: Optional[pulumi.Input[Union['DisruptionPolicyArgsArgs', 'DisruptionPolicyArgsArgsDict']]] = None,
-                 instance_categories: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_cpus: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_families: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_generations: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_hypervisors: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_local_nvme: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_sizes: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_types: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 limits: Optional[pulumi.Input[Union['ResourceLimitsArgsArgs', 'ResourceLimitsArgsArgsDict']]] = None,
-                 master_override_role_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_class_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_pool_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 operating_systems: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 raw: Optional[pulumi.Input[Sequence[pulumi.Input[Union['RawKarpenterSpecArgsArgs', 'RawKarpenterSpecArgsArgsDict']]]]] = None,
-                 startup_taints: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict']]]]] = None,
-                 taints: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict']]]]] = None,
-                 weight: Optional[pulumi.Input[_builtins.int]] = None,
-                 zonal_shift: Optional[pulumi.Input[Union['ZonalShiftConfigArgsArgs', 'ZonalShiftConfigArgsArgsDict']]] = None,
-                 zones: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
+                 architectures: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 aws: pulumi.Input[Optional[Union['AWSNodeClassSpecArgsArgs', 'AWSNodeClassSpecArgsArgsDict', 'outputs.AWSNodeClassSpecArgs']]] = None,
+                 azure: pulumi.Input[Optional[Union['AzureNodeClassSpecArgsArgs', 'AzureNodeClassSpecArgsArgsDict', 'outputs.AzureNodeClassSpecArgs']]] = None,
+                 capacity_types: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 cloud_provider_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disruption: pulumi.Input[Optional[Union['DisruptionPolicyArgsArgs', 'DisruptionPolicyArgsArgsDict', 'outputs.DisruptionPolicyArgs']]] = None,
+                 instance_categories: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_cpus: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_families: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_generations: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_hypervisors: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_local_nvme: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_sizes: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_types: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 limits: pulumi.Input[Optional[Union['ResourceLimitsArgsArgs', 'ResourceLimitsArgsArgsDict', 'outputs.ResourceLimitsArgs']]] = None,
+                 master_override_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_class_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_pool_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodeclass_specs: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodepool_spec: pulumi.Input[Optional[_builtins.str]] = None,
+                 operating_systems: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 raw: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RawKarpenterSpecArgsArgs', 'RawKarpenterSpecArgsArgsDict', 'outputs.RawKarpenterSpecArgs']]]]] = None,
+                 startup_taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict', 'outputs.TaintArgs']]]]] = None,
+                 taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict', 'outputs.TaintArgs']]]]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None,
+                 zonal_shift: pulumi.Input[Optional[Union['ZonalShiftConfigArgsArgs', 'ZonalShiftConfigArgsArgsDict', 'outputs.ZonalShiftConfigArgs']]] = None,
+                 zones: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
                  __props__=None):
         """
         Create a NodePolicy resource with the given unique name, props, and options.
@@ -426,34 +452,36 @@ class NodePolicy(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 architectures: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 aws: Optional[pulumi.Input[Union['AWSNodeClassSpecArgsArgs', 'AWSNodeClassSpecArgsArgsDict']]] = None,
-                 azure: Optional[pulumi.Input[Union['AzureNodeClassSpecArgsArgs', 'AzureNodeClassSpecArgsArgsDict']]] = None,
-                 capacity_types: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 cloud_provider_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disruption: Optional[pulumi.Input[Union['DisruptionPolicyArgsArgs', 'DisruptionPolicyArgsArgsDict']]] = None,
-                 instance_categories: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_cpus: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_families: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_generations: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_hypervisors: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_local_nvme: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_sizes: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 instance_types: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 limits: Optional[pulumi.Input[Union['ResourceLimitsArgsArgs', 'ResourceLimitsArgsArgsDict']]] = None,
-                 master_override_role_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_class_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 node_pool_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 operating_systems: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 raw: Optional[pulumi.Input[Sequence[pulumi.Input[Union['RawKarpenterSpecArgsArgs', 'RawKarpenterSpecArgsArgsDict']]]]] = None,
-                 startup_taints: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict']]]]] = None,
-                 taints: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict']]]]] = None,
-                 weight: Optional[pulumi.Input[_builtins.int]] = None,
-                 zonal_shift: Optional[pulumi.Input[Union['ZonalShiftConfigArgsArgs', 'ZonalShiftConfigArgsArgsDict']]] = None,
-                 zones: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
+                 architectures: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 aws: pulumi.Input[Optional[Union['AWSNodeClassSpecArgsArgs', 'AWSNodeClassSpecArgsArgsDict', 'outputs.AWSNodeClassSpecArgs']]] = None,
+                 azure: pulumi.Input[Optional[Union['AzureNodeClassSpecArgsArgs', 'AzureNodeClassSpecArgsArgsDict', 'outputs.AzureNodeClassSpecArgs']]] = None,
+                 capacity_types: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 cloud_provider_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disruption: pulumi.Input[Optional[Union['DisruptionPolicyArgsArgs', 'DisruptionPolicyArgsArgsDict', 'outputs.DisruptionPolicyArgs']]] = None,
+                 instance_categories: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_cpus: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_families: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_generations: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_hypervisors: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_local_nvme: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_sizes: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 instance_types: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 limits: pulumi.Input[Optional[Union['ResourceLimitsArgsArgs', 'ResourceLimitsArgsArgsDict', 'outputs.ResourceLimitsArgs']]] = None,
+                 master_override_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_class_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_pool_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodeclass_specs: pulumi.Input[Optional[_builtins.str]] = None,
+                 nodepool_spec: pulumi.Input[Optional[_builtins.str]] = None,
+                 operating_systems: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 raw: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RawKarpenterSpecArgsArgs', 'RawKarpenterSpecArgsArgsDict', 'outputs.RawKarpenterSpecArgs']]]]] = None,
+                 startup_taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict', 'outputs.TaintArgs']]]]] = None,
+                 taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TaintArgsArgs', 'TaintArgsArgsDict', 'outputs.TaintArgs']]]]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None,
+                 zonal_shift: pulumi.Input[Optional[Union['ZonalShiftConfigArgsArgs', 'ZonalShiftConfigArgsArgsDict', 'outputs.ZonalShiftConfigArgs']]] = None,
+                 zones: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -486,6 +514,8 @@ class NodePolicy(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["node_class_name"] = node_class_name
             __props__.__dict__["node_pool_name"] = node_pool_name
+            __props__.__dict__["nodeclass_specs"] = nodeclass_specs
+            __props__.__dict__["nodepool_spec"] = nodepool_spec
             __props__.__dict__["operating_systems"] = operating_systems
             __props__.__dict__["raw"] = raw
             __props__.__dict__["startup_taints"] = startup_taints
@@ -536,6 +566,8 @@ class NodePolicy(pulumi.CustomResource):
         __props__.__dict__["name"] = None
         __props__.__dict__["node_class_name"] = None
         __props__.__dict__["node_pool_name"] = None
+        __props__.__dict__["nodeclass_specs"] = None
+        __props__.__dict__["nodepool_spec"] = None
         __props__.__dict__["operating_systems"] = None
         __props__.__dict__["raw"] = None
         __props__.__dict__["startup_taints"] = None
@@ -544,6 +576,12 @@ class NodePolicy(pulumi.CustomResource):
         __props__.__dict__["zonal_shift"] = None
         __props__.__dict__["zones"] = None
         return NodePolicy(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'devzero:resources:NodePolicy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
@@ -703,6 +741,22 @@ class NodePolicy(pulumi.CustomResource):
         Override name for the generated Karpenter NodePool resource. Example: 'prod-spot-nodepool'.
         """
         return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeclassSpecs")
+    def nodeclass_specs(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Native NodeClass.spec Kubernetes JSON objects keyed by cloud provider (aws, azure, gcp, oci). When set, this document is authoritative over typed provider fields; omitting it preserves legacy typed-field merge behavior.
+        """
+        return pulumi.get(self, "nodeclass_specs")
+
+    @_builtins.property
+    @pulumi.getter(name="nodepoolSpec")
+    def nodepool_spec(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Native Kubernetes NodePool.spec JSON document (excluding DevZero-owned paths). When set, this document is authoritative over typed compatibility fields; omitting it preserves legacy typed-field merge behavior.
+        """
+        return pulumi.get(self, "nodepool_spec")
 
     @_builtins.property
     @pulumi.getter(name="operatingSystems")

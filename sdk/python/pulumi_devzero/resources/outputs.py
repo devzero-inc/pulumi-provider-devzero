@@ -27,12 +27,6 @@ __all__ = [
     'DisruptionBudgetArgs',
     'DisruptionPolicyArgs',
     'EmergencyResponseConfigArgs',
-    'HPABehaviorArgs',
-    'HPAFallbackArgs',
-    'HPAMetricTriggerArgs',
-    'HPARuleConfigArgs',
-    'HPAScalingPolicyArgs',
-    'HPAScalingRulesArgs',
     'HorizontalScalingArgs',
     'JVMHeapRuleConfigArgs',
     'KubeletConfigurationArgs',
@@ -1294,495 +1288,6 @@ class EmergencyResponseConfigArgs(dict):
 
 
 @pulumi.output_type
-class HPABehaviorArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "scaleDown":
-            suggest = "scale_down"
-        elif key == "scaleUp":
-            suggest = "scale_up"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPABehaviorArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPABehaviorArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPABehaviorArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 scale_down: Optional['outputs.HPAScalingRulesArgs'] = None,
-                 scale_up: Optional['outputs.HPAScalingRulesArgs'] = None):
-        """
-        :param 'HPAScalingRulesArgs' scale_down: Scale-down behavior rules.
-        :param 'HPAScalingRulesArgs' scale_up: Scale-up behavior rules.
-        """
-        if scale_down is not None:
-            pulumi.set(__self__, "scale_down", scale_down)
-        if scale_up is not None:
-            pulumi.set(__self__, "scale_up", scale_up)
-
-    @_builtins.property
-    @pulumi.getter(name="scaleDown")
-    def scale_down(self) -> Optional['outputs.HPAScalingRulesArgs']:
-        """
-        Scale-down behavior rules.
-        """
-        return pulumi.get(self, "scale_down")
-
-    @_builtins.property
-    @pulumi.getter(name="scaleUp")
-    def scale_up(self) -> Optional['outputs.HPAScalingRulesArgs']:
-        """
-        Scale-up behavior rules.
-        """
-        return pulumi.get(self, "scale_up")
-
-
-@pulumi.output_type
-class HPAFallbackArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "failureThreshold":
-            suggest = "failure_threshold"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPAFallbackArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPAFallbackArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPAFallbackArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 replicas: _builtins.int,
-                 behavior: Optional[_builtins.str] = None,
-                 failure_threshold: Optional[_builtins.int] = None):
-        """
-        :param _builtins.int replicas: Number of replicas to fall back to when metrics are unavailable. Example: 2.
-        :param _builtins.str behavior: Fallback strategy. One of: 'static', 'currentReplicas', 'currentReplicasIfHigher', 'currentReplicasIfLower'. Example: 'currentReplicasIfHigher'.
-        :param _builtins.int failure_threshold: Number of consecutive metric failures before activating fallback. Example: 3.
-        """
-        pulumi.set(__self__, "replicas", replicas)
-        if behavior is not None:
-            pulumi.set(__self__, "behavior", behavior)
-        if failure_threshold is not None:
-            pulumi.set(__self__, "failure_threshold", failure_threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def replicas(self) -> _builtins.int:
-        """
-        Number of replicas to fall back to when metrics are unavailable. Example: 2.
-        """
-        return pulumi.get(self, "replicas")
-
-    @_builtins.property
-    @pulumi.getter
-    def behavior(self) -> Optional[_builtins.str]:
-        """
-        Fallback strategy. One of: 'static', 'currentReplicas', 'currentReplicasIfHigher', 'currentReplicasIfLower'. Example: 'currentReplicasIfHigher'.
-        """
-        return pulumi.get(self, "behavior")
-
-    @_builtins.property
-    @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> Optional[_builtins.int]:
-        """
-        Number of consecutive metric failures before activating fallback. Example: 3.
-        """
-        return pulumi.get(self, "failure_threshold")
-
-
-@pulumi.output_type
-class HPAMetricTriggerArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "connectorId":
-            suggest = "connector_id"
-        elif key == "serverAddress":
-            suggest = "server_address"
-        elif key == "targetUtilization":
-            suggest = "target_utilization"
-        elif key == "targetValue":
-            suggest = "target_value"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPAMetricTriggerArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPAMetricTriggerArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPAMetricTriggerArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 type: _builtins.str,
-                 connector_id: Optional[_builtins.str] = None,
-                 metadata: Optional[Mapping[str, _builtins.str]] = None,
-                 query: Optional[_builtins.str] = None,
-                 server_address: Optional[_builtins.str] = None,
-                 target_utilization: Optional[_builtins.str] = None,
-                 target_value: Optional[_builtins.str] = None,
-                 weight: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str type: Metric source type. Built-in: 'CPU', 'Memory', 'NetworkIngress', 'NetworkEgress'. External: 'prometheus'. Example: 'prometheus'.
-        :param Mapping[str, _builtins.str] metadata: Free-form key-value pairs for external scalers. For Prometheus use serverAddress and query instead.
-        :param _builtins.str query: PromQL query string. Shorthand — packed into metadata by the service layer. Example: 'sum(rate(http_requests_total[2m]))'.
-        :param _builtins.str server_address: Prometheus server URL. Shorthand — packed into metadata by the service layer. Example: 'http://prometheus:9090'.
-        :param _builtins.str target_utilization: Target utilization as a decimal string (resource metrics). Example: '0.70'.
-        :param _builtins.str target_value: Absolute target value as a string (external/object metrics, e.g. bytes/sec). Example: '50000000'.
-        :param _builtins.str weight: Weight for composite formula scaling (0-1 decimal string). Example: '0.5'.
-        """
-        pulumi.set(__self__, "type", type)
-        if connector_id is not None:
-            pulumi.set(__self__, "connector_id", connector_id)
-        if metadata is not None:
-            pulumi.set(__self__, "metadata", metadata)
-        if query is not None:
-            pulumi.set(__self__, "query", query)
-        if server_address is not None:
-            pulumi.set(__self__, "server_address", server_address)
-        if target_utilization is not None:
-            pulumi.set(__self__, "target_utilization", target_utilization)
-        if target_value is not None:
-            pulumi.set(__self__, "target_value", target_value)
-        if weight is not None:
-            pulumi.set(__self__, "weight", weight)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        """
-        Metric source type. Built-in: 'CPU', 'Memory', 'NetworkIngress', 'NetworkEgress'. External: 'prometheus'. Example: 'prometheus'.
-        """
-        return pulumi.get(self, "type")
-
-    @_builtins.property
-    @pulumi.getter(name="connectorId")
-    def connector_id(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "connector_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def metadata(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Free-form key-value pairs for external scalers. For Prometheus use serverAddress and query instead.
-        """
-        return pulumi.get(self, "metadata")
-
-    @_builtins.property
-    @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
-        """
-        PromQL query string. Shorthand — packed into metadata by the service layer. Example: 'sum(rate(http_requests_total[2m]))'.
-        """
-        return pulumi.get(self, "query")
-
-    @_builtins.property
-    @pulumi.getter(name="serverAddress")
-    def server_address(self) -> Optional[_builtins.str]:
-        """
-        Prometheus server URL. Shorthand — packed into metadata by the service layer. Example: 'http://prometheus:9090'.
-        """
-        return pulumi.get(self, "server_address")
-
-    @_builtins.property
-    @pulumi.getter(name="targetUtilization")
-    def target_utilization(self) -> Optional[_builtins.str]:
-        """
-        Target utilization as a decimal string (resource metrics). Example: '0.70'.
-        """
-        return pulumi.get(self, "target_utilization")
-
-    @_builtins.property
-    @pulumi.getter(name="targetValue")
-    def target_value(self) -> Optional[_builtins.str]:
-        """
-        Absolute target value as a string (external/object metrics, e.g. bytes/sec). Example: '50000000'.
-        """
-        return pulumi.get(self, "target_value")
-
-    @_builtins.property
-    @pulumi.getter
-    def weight(self) -> Optional[_builtins.str]:
-        """
-        Weight for composite formula scaling (0-1 decimal string). Example: '0.5'.
-        """
-        return pulumi.get(self, "weight")
-
-
-@pulumi.output_type
-class HPARuleConfigArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "compositeFormula":
-            suggest = "composite_formula"
-        elif key == "maxReplicaChangePercent":
-            suggest = "max_replica_change_percent"
-        elif key == "maxReplicas":
-            suggest = "max_replicas"
-        elif key == "minReplicas":
-            suggest = "min_replicas"
-        elif key == "scaleDownCooldownSeconds":
-            suggest = "scale_down_cooldown_seconds"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPARuleConfigArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPARuleConfigArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPARuleConfigArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 behavior: Optional['outputs.HPABehaviorArgs'] = None,
-                 composite_formula: Optional[_builtins.str] = None,
-                 enabled: Optional[_builtins.bool] = None,
-                 fallback: Optional['outputs.HPAFallbackArgs'] = None,
-                 max_replica_change_percent: Optional[_builtins.float] = None,
-                 max_replicas: Optional[_builtins.int] = None,
-                 metrics: Optional[Sequence['outputs.HPAMetricTriggerArgs']] = None,
-                 min_replicas: Optional[_builtins.int] = None,
-                 scale_down_cooldown_seconds: Optional[_builtins.int] = None):
-        """
-        :param 'HPABehaviorArgs' behavior: Fine-grained scale-up and scale-down behavior policies.
-        :param _builtins.str composite_formula: Formula combining multiple metric weights into a single scaling signal. Example: '0.6*cpu + 0.4*memory'.
-        :param _builtins.bool enabled: Enable horizontal (replica) scaling. Example: true.
-        :param 'HPAFallbackArgs' fallback: Replica fallback configuration when metrics are unavailable.
-        :param _builtins.float max_replica_change_percent: Maximum percentage change in replica count per cycle. Example: 50.0.
-        :param _builtins.int max_replicas: Maximum number of replicas. Example: 10.
-        :param Sequence['HPAMetricTriggerArgs'] metrics: HPA metric triggers (CPU, Memory, Network*, or external such as prometheus/kafka). Replaces the removed targetUtilization/primaryMetric fields.
-        :param _builtins.int min_replicas: Minimum number of replicas. Example: 2.
-        :param _builtins.int scale_down_cooldown_seconds: Seconds to wait between scale-down events. Example: 300.
-        """
-        if behavior is not None:
-            pulumi.set(__self__, "behavior", behavior)
-        if composite_formula is not None:
-            pulumi.set(__self__, "composite_formula", composite_formula)
-        if enabled is not None:
-            pulumi.set(__self__, "enabled", enabled)
-        if fallback is not None:
-            pulumi.set(__self__, "fallback", fallback)
-        if max_replica_change_percent is not None:
-            pulumi.set(__self__, "max_replica_change_percent", max_replica_change_percent)
-        if max_replicas is not None:
-            pulumi.set(__self__, "max_replicas", max_replicas)
-        if metrics is not None:
-            pulumi.set(__self__, "metrics", metrics)
-        if min_replicas is not None:
-            pulumi.set(__self__, "min_replicas", min_replicas)
-        if scale_down_cooldown_seconds is not None:
-            pulumi.set(__self__, "scale_down_cooldown_seconds", scale_down_cooldown_seconds)
-
-    @_builtins.property
-    @pulumi.getter
-    def behavior(self) -> Optional['outputs.HPABehaviorArgs']:
-        """
-        Fine-grained scale-up and scale-down behavior policies.
-        """
-        return pulumi.get(self, "behavior")
-
-    @_builtins.property
-    @pulumi.getter(name="compositeFormula")
-    def composite_formula(self) -> Optional[_builtins.str]:
-        """
-        Formula combining multiple metric weights into a single scaling signal. Example: '0.6*cpu + 0.4*memory'.
-        """
-        return pulumi.get(self, "composite_formula")
-
-    @_builtins.property
-    @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
-        """
-        Enable horizontal (replica) scaling. Example: true.
-        """
-        return pulumi.get(self, "enabled")
-
-    @_builtins.property
-    @pulumi.getter
-    def fallback(self) -> Optional['outputs.HPAFallbackArgs']:
-        """
-        Replica fallback configuration when metrics are unavailable.
-        """
-        return pulumi.get(self, "fallback")
-
-    @_builtins.property
-    @pulumi.getter(name="maxReplicaChangePercent")
-    def max_replica_change_percent(self) -> Optional[_builtins.float]:
-        """
-        Maximum percentage change in replica count per cycle. Example: 50.0.
-        """
-        return pulumi.get(self, "max_replica_change_percent")
-
-    @_builtins.property
-    @pulumi.getter(name="maxReplicas")
-    def max_replicas(self) -> Optional[_builtins.int]:
-        """
-        Maximum number of replicas. Example: 10.
-        """
-        return pulumi.get(self, "max_replicas")
-
-    @_builtins.property
-    @pulumi.getter
-    def metrics(self) -> Optional[Sequence['outputs.HPAMetricTriggerArgs']]:
-        """
-        HPA metric triggers (CPU, Memory, Network*, or external such as prometheus/kafka). Replaces the removed targetUtilization/primaryMetric fields.
-        """
-        return pulumi.get(self, "metrics")
-
-    @_builtins.property
-    @pulumi.getter(name="minReplicas")
-    def min_replicas(self) -> Optional[_builtins.int]:
-        """
-        Minimum number of replicas. Example: 2.
-        """
-        return pulumi.get(self, "min_replicas")
-
-    @_builtins.property
-    @pulumi.getter(name="scaleDownCooldownSeconds")
-    def scale_down_cooldown_seconds(self) -> Optional[_builtins.int]:
-        """
-        Seconds to wait between scale-down events. Example: 300.
-        """
-        return pulumi.get(self, "scale_down_cooldown_seconds")
-
-
-@pulumi.output_type
-class HPAScalingPolicyArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "periodSeconds":
-            suggest = "period_seconds"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPAScalingPolicyArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPAScalingPolicyArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPAScalingPolicyArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 period_seconds: _builtins.int,
-                 type: _builtins.str,
-                 value: _builtins.int):
-        """
-        :param _builtins.int period_seconds: Period over which the policy applies in seconds. Example: 60.
-        :param _builtins.str type: Policy type. One of: 'Pods', 'Percent'. Example: 'Percent'.
-        :param _builtins.int value: Policy value (pods count or percent). Example: 100.
-        """
-        pulumi.set(__self__, "period_seconds", period_seconds)
-        pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> _builtins.int:
-        """
-        Period over which the policy applies in seconds. Example: 60.
-        """
-        return pulumi.get(self, "period_seconds")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        """
-        Policy type. One of: 'Pods', 'Percent'. Example: 'Percent'.
-        """
-        return pulumi.get(self, "type")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> _builtins.int:
-        """
-        Policy value (pods count or percent). Example: 100.
-        """
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
-class HPAScalingRulesArgs(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "selectPolicy":
-            suggest = "select_policy"
-        elif key == "stabilizationWindowSeconds":
-            suggest = "stabilization_window_seconds"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in HPAScalingRulesArgs. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        HPAScalingRulesArgs.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        HPAScalingRulesArgs.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 policies: Optional[Sequence['outputs.HPAScalingPolicyArgs']] = None,
-                 select_policy: Optional[_builtins.str] = None,
-                 stabilization_window_seconds: Optional[_builtins.int] = None):
-        """
-        :param Sequence['HPAScalingPolicyArgs'] policies: List of scaling step policies applied during this direction.
-        :param _builtins.str select_policy: Which policy wins when multiple match. One of: 'Max', 'Min', 'Disabled'. Example: 'Max'.
-        :param _builtins.int stabilization_window_seconds: Seconds to wait before acting on a scaling signal to avoid flapping. Example: 300.
-        """
-        if policies is not None:
-            pulumi.set(__self__, "policies", policies)
-        if select_policy is not None:
-            pulumi.set(__self__, "select_policy", select_policy)
-        if stabilization_window_seconds is not None:
-            pulumi.set(__self__, "stabilization_window_seconds", stabilization_window_seconds)
-
-    @_builtins.property
-    @pulumi.getter
-    def policies(self) -> Optional[Sequence['outputs.HPAScalingPolicyArgs']]:
-        """
-        List of scaling step policies applied during this direction.
-        """
-        return pulumi.get(self, "policies")
-
-    @_builtins.property
-    @pulumi.getter(name="selectPolicy")
-    def select_policy(self) -> Optional[_builtins.str]:
-        """
-        Which policy wins when multiple match. One of: 'Max', 'Min', 'Disabled'. Example: 'Max'.
-        """
-        return pulumi.get(self, "select_policy")
-
-    @_builtins.property
-    @pulumi.getter(name="stabilizationWindowSeconds")
-    def stabilization_window_seconds(self) -> Optional[_builtins.int]:
-        """
-        Seconds to wait before acting on a scaling signal to avoid flapping. Example: 300.
-        """
-        return pulumi.get(self, "stabilization_window_seconds")
-
-
-@pulumi.output_type
 class HorizontalScalingArgs(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2614,12 +2119,14 @@ class ResourceRuleConfigArgs(dict):
                  target_percentile: Optional[_builtins.float] = None):
         """
         :param _builtins.bool enabled: Enable this resource axis rule. Example: true.
+        :param _builtins.int initial_limit: Removed: no longer accepted by the API. Setting this field returns an error.
+        :param _builtins.int initial_request: Removed: no longer accepted by the API. Setting this field returns an error.
         :param _builtins.float limit_multiplier: Multiplier applied to the request to derive the resource limit. Example: 1.5.
         :param _builtins.bool limits_adjustment_enabled: Whether to also adjust resource limits alongside requests. Example: true.
         :param _builtins.bool limits_removal_enabled: Actively remove limits from workloads. Example: false.
         :param _builtins.int max_request: Maximum resource request (millicores for CPU, bytes for memory/GPU). Example: 4000.
-        :param _builtins.float max_scale_down_percent: Maximum percentage decrease allowed in a single cycle. Example: 20.0.
-        :param _builtins.float max_scale_up_percent: Maximum percentage increase allowed in a single cycle. Example: 50.0.
+        :param _builtins.float max_scale_down_percent: Removed: no longer accepted by the API. Setting this field returns an error.
+        :param _builtins.float max_scale_up_percent: Removed: no longer accepted by the API. Setting this field returns an error.
         :param _builtins.int min_request: Minimum resource request (millicores for CPU, bytes for memory/GPU). Example: 100.
         :param _builtins.float target_percentile: Percentile of usage data used as the recommendation target (0-1). Example: 0.95.
         """
@@ -2679,11 +2186,17 @@ class ResourceRuleConfigArgs(dict):
     @_builtins.property
     @pulumi.getter(name="initialLimit")
     def initial_limit(self) -> Optional[_builtins.int]:
+        """
+        Removed: no longer accepted by the API. Setting this field returns an error.
+        """
         return pulumi.get(self, "initial_limit")
 
     @_builtins.property
     @pulumi.getter(name="initialRequest")
     def initial_request(self) -> Optional[_builtins.int]:
+        """
+        Removed: no longer accepted by the API. Setting this field returns an error.
+        """
         return pulumi.get(self, "initial_request")
 
     @_builtins.property
@@ -2737,7 +2250,7 @@ class ResourceRuleConfigArgs(dict):
     @pulumi.getter(name="maxScaleDownPercent")
     def max_scale_down_percent(self) -> Optional[_builtins.float]:
         """
-        Maximum percentage decrease allowed in a single cycle. Example: 20.0.
+        Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "max_scale_down_percent")
 
@@ -2745,7 +2258,7 @@ class ResourceRuleConfigArgs(dict):
     @pulumi.getter(name="maxScaleUpPercent")
     def max_scale_up_percent(self) -> Optional[_builtins.float]:
         """
-        Maximum percentage increase allowed in a single cycle. Example: 50.0.
+        Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "max_scale_up_percent")
 

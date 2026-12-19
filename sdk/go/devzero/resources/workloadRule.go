@@ -29,17 +29,11 @@ type WorkloadRule struct {
 	CpuRule ResourceRuleConfigArgsPtrOutput `pulumi:"cpuRule"`
 	// Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
 	CronSchedule pulumi.StringPtrOutput `pulumi:"cronSchedule"`
-	// Cron expression for node defragmentation. Example: '0 3 * * 0'.
-	DefragmentationSchedule pulumi.StringPtrOutput `pulumi:"defragmentationSchedule"`
 	// Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
 	DetectionTriggers pulumi.StringArrayOutput `pulumi:"detectionTriggers"`
 	Disabled          pulumi.BoolPtrOutput     `pulumi:"disabled"`
 	// Emergency response configuration for OOM and CPU throttle events.
 	EmergencyResponse EmergencyResponseConfigArgsPtrOutput `pulumi:"emergencyResponse"`
-	// GPU vertical scaling rule configuration.
-	GpuRule ResourceRuleConfigArgsPtrOutput `pulumi:"gpuRule"`
-	// Horizontal (replica) scaling rule configuration.
-	HpaRule HPARuleConfigArgsPtrOutput `pulumi:"hpaRule"`
 	// Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
 	Kind pulumi.StringOutput `pulumi:"kind"`
 	// Allow live pod migration when applying recommendations. Example: false.
@@ -51,9 +45,7 @@ type WorkloadRule struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Kubernetes namespace of the workload. Example: 'production'.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// Kubernetes scheduler plugins to activate. Example: ["binpacking"].
-	SchedulerPlugins pulumi.StringArrayOutput `pulumi:"schedulerPlugins"`
-	// Seconds after workload start to exclude from usage data. Example: 300.
+	// Removed: no longer accepted by the API. Setting this field returns an error.
 	StartupPeriodSeconds pulumi.IntPtrOutput `pulumi:"startupPeriodSeconds"`
 	// Use in-place pod vertical scaling instead of pod restarts. Example: false.
 	UseInPlaceVerticalScaling pulumi.BoolPtrOutput `pulumi:"useInPlaceVerticalScaling"`
@@ -110,6 +102,12 @@ func (WorkloadRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadRuleState)(nil)).Elem()
 }
 
+// WorkloadRuleExists checks whether an existing WorkloadRule resource with the given ID exists.
+func WorkloadRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkloadRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:WorkloadRule", id, state, "", opts...)
+}
+
 type workloadRuleArgs struct {
 	// When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
 	ActionTriggers []string `pulumi:"actionTriggers"`
@@ -125,17 +123,11 @@ type workloadRuleArgs struct {
 	CpuRule *ResourceRuleConfigArgs `pulumi:"cpuRule"`
 	// Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
 	CronSchedule *string `pulumi:"cronSchedule"`
-	// Cron expression for node defragmentation. Example: '0 3 * * 0'.
-	DefragmentationSchedule *string `pulumi:"defragmentationSchedule"`
 	// Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
 	DetectionTriggers []string `pulumi:"detectionTriggers"`
 	Disabled          *bool    `pulumi:"disabled"`
 	// Emergency response configuration for OOM and CPU throttle events.
 	EmergencyResponse *EmergencyResponseConfigArgs `pulumi:"emergencyResponse"`
-	// GPU vertical scaling rule configuration.
-	GpuRule *ResourceRuleConfigArgs `pulumi:"gpuRule"`
-	// Horizontal (replica) scaling rule configuration.
-	HpaRule *HPARuleConfigArgs `pulumi:"hpaRule"`
 	// Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
 	Kind string `pulumi:"kind"`
 	// Allow live pod migration when applying recommendations. Example: false.
@@ -147,9 +139,7 @@ type workloadRuleArgs struct {
 	Name string `pulumi:"name"`
 	// Kubernetes namespace of the workload. Example: 'production'.
 	Namespace string `pulumi:"namespace"`
-	// Kubernetes scheduler plugins to activate. Example: ["binpacking"].
-	SchedulerPlugins []string `pulumi:"schedulerPlugins"`
-	// Seconds after workload start to exclude from usage data. Example: 300.
+	// Removed: no longer accepted by the API. Setting this field returns an error.
 	StartupPeriodSeconds *int `pulumi:"startupPeriodSeconds"`
 	// Use in-place pod vertical scaling instead of pod restarts. Example: false.
 	UseInPlaceVerticalScaling *bool `pulumi:"useInPlaceVerticalScaling"`
@@ -171,17 +161,11 @@ type WorkloadRuleArgs struct {
 	CpuRule ResourceRuleConfigArgsPtrInput
 	// Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
 	CronSchedule pulumi.StringPtrInput
-	// Cron expression for node defragmentation. Example: '0 3 * * 0'.
-	DefragmentationSchedule pulumi.StringPtrInput
 	// Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
 	DetectionTriggers pulumi.StringArrayInput
 	Disabled          pulumi.BoolPtrInput
 	// Emergency response configuration for OOM and CPU throttle events.
 	EmergencyResponse EmergencyResponseConfigArgsPtrInput
-	// GPU vertical scaling rule configuration.
-	GpuRule ResourceRuleConfigArgsPtrInput
-	// Horizontal (replica) scaling rule configuration.
-	HpaRule HPARuleConfigArgsPtrInput
 	// Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
 	Kind pulumi.StringInput
 	// Allow live pod migration when applying recommendations. Example: false.
@@ -193,9 +177,7 @@ type WorkloadRuleArgs struct {
 	Name pulumi.StringInput
 	// Kubernetes namespace of the workload. Example: 'production'.
 	Namespace pulumi.StringInput
-	// Kubernetes scheduler plugins to activate. Example: ["binpacking"].
-	SchedulerPlugins pulumi.StringArrayInput
-	// Seconds after workload start to exclude from usage data. Example: 300.
+	// Removed: no longer accepted by the API. Setting this field returns an error.
 	StartupPeriodSeconds pulumi.IntPtrInput
 	// Use in-place pod vertical scaling instead of pod restarts. Example: false.
 	UseInPlaceVerticalScaling pulumi.BoolPtrInput
@@ -323,11 +305,6 @@ func (o WorkloadRuleOutput) CronSchedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkloadRule) pulumi.StringPtrOutput { return v.CronSchedule }).(pulumi.StringPtrOutput)
 }
 
-// Cron expression for node defragmentation. Example: '0 3 * * 0'.
-func (o WorkloadRuleOutput) DefragmentationSchedule() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *WorkloadRule) pulumi.StringPtrOutput { return v.DefragmentationSchedule }).(pulumi.StringPtrOutput)
-}
-
 // Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
 func (o WorkloadRuleOutput) DetectionTriggers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkloadRule) pulumi.StringArrayOutput { return v.DetectionTriggers }).(pulumi.StringArrayOutput)
@@ -340,16 +317,6 @@ func (o WorkloadRuleOutput) Disabled() pulumi.BoolPtrOutput {
 // Emergency response configuration for OOM and CPU throttle events.
 func (o WorkloadRuleOutput) EmergencyResponse() EmergencyResponseConfigArgsPtrOutput {
 	return o.ApplyT(func(v *WorkloadRule) EmergencyResponseConfigArgsPtrOutput { return v.EmergencyResponse }).(EmergencyResponseConfigArgsPtrOutput)
-}
-
-// GPU vertical scaling rule configuration.
-func (o WorkloadRuleOutput) GpuRule() ResourceRuleConfigArgsPtrOutput {
-	return o.ApplyT(func(v *WorkloadRule) ResourceRuleConfigArgsPtrOutput { return v.GpuRule }).(ResourceRuleConfigArgsPtrOutput)
-}
-
-// Horizontal (replica) scaling rule configuration.
-func (o WorkloadRuleOutput) HpaRule() HPARuleConfigArgsPtrOutput {
-	return o.ApplyT(func(v *WorkloadRule) HPARuleConfigArgsPtrOutput { return v.HpaRule }).(HPARuleConfigArgsPtrOutput)
 }
 
 // Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
@@ -381,12 +348,7 @@ func (o WorkloadRuleOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkloadRule) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// Kubernetes scheduler plugins to activate. Example: ["binpacking"].
-func (o WorkloadRuleOutput) SchedulerPlugins() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *WorkloadRule) pulumi.StringArrayOutput { return v.SchedulerPlugins }).(pulumi.StringArrayOutput)
-}
-
-// Seconds after workload start to exclude from usage data. Example: 300.
+// Removed: no longer accepted by the API. Setting this field returns an error.
 func (o WorkloadRuleOutput) StartupPeriodSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkloadRule) pulumi.IntPtrOutput { return v.StartupPeriodSeconds }).(pulumi.IntPtrOutput)
 }

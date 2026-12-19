@@ -54,6 +54,10 @@ type NodePolicy struct {
 	NodeClassName pulumi.StringPtrOutput `pulumi:"nodeClassName"`
 	// Override name for the generated Karpenter NodePool resource. Example: 'prod-spot-nodepool'.
 	NodePoolName pulumi.StringPtrOutput `pulumi:"nodePoolName"`
+	// Native NodeClass.spec Kubernetes JSON objects keyed by cloud provider (aws, azure, gcp, oci). When set, this document is authoritative over typed provider fields; omitting it preserves legacy typed-field merge behavior.
+	NodeclassSpecs pulumi.StringPtrOutput `pulumi:"nodeclassSpecs"`
+	// Native Kubernetes NodePool.spec JSON document (excluding DevZero-owned paths). When set, this document is authoritative over typed compatibility fields; omitting it preserves legacy typed-field merge behavior.
+	NodepoolSpec pulumi.StringPtrOutput `pulumi:"nodepoolSpec"`
 	// Operating systems for nodes. Example: {in: ["linux"]}.
 	OperatingSystems LabelSelectorArgsPtrOutput `pulumi:"operatingSystems"`
 	// Raw Karpenter YAML for full NodePool/NodeClass customization — use only when structured fields are insufficient.
@@ -110,6 +114,12 @@ func (NodePolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*nodePolicyState)(nil)).Elem()
 }
 
+// NodePolicyExists checks whether an existing NodePolicy resource with the given ID exists.
+func NodePolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NodePolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:NodePolicy", id, state, "", opts...)
+}
+
 type nodePolicyArgs struct {
 	Architectures          *LabelSelectorArgs      `pulumi:"architectures"`
 	Aws                    *AWSNodeClassSpecArgs   `pulumi:"aws"`
@@ -132,6 +142,8 @@ type nodePolicyArgs struct {
 	Name                   string                  `pulumi:"name"`
 	NodeClassName          *string                 `pulumi:"nodeClassName"`
 	NodePoolName           *string                 `pulumi:"nodePoolName"`
+	NodeclassSpecs         *string                 `pulumi:"nodeclassSpecs"`
+	NodepoolSpec           *string                 `pulumi:"nodepoolSpec"`
 	OperatingSystems       *LabelSelectorArgs      `pulumi:"operatingSystems"`
 	Raw                    []RawKarpenterSpecArgs  `pulumi:"raw"`
 	StartupTaints          []TaintArgs             `pulumi:"startupTaints"`
@@ -164,6 +176,8 @@ type NodePolicyArgs struct {
 	Name                   pulumi.StringInput
 	NodeClassName          pulumi.StringPtrInput
 	NodePoolName           pulumi.StringPtrInput
+	NodeclassSpecs         pulumi.StringPtrInput
+	NodepoolSpec           pulumi.StringPtrInput
 	OperatingSystems       LabelSelectorArgsPtrInput
 	Raw                    RawKarpenterSpecArgsArrayInput
 	StartupTaints          TaintArgsArrayInput
@@ -360,6 +374,16 @@ func (o NodePolicyOutput) NodeClassName() pulumi.StringPtrOutput {
 // Override name for the generated Karpenter NodePool resource. Example: 'prod-spot-nodepool'.
 func (o NodePolicyOutput) NodePoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodePolicy) pulumi.StringPtrOutput { return v.NodePoolName }).(pulumi.StringPtrOutput)
+}
+
+// Native NodeClass.spec Kubernetes JSON objects keyed by cloud provider (aws, azure, gcp, oci). When set, this document is authoritative over typed provider fields; omitting it preserves legacy typed-field merge behavior.
+func (o NodePolicyOutput) NodeclassSpecs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NodePolicy) pulumi.StringPtrOutput { return v.NodeclassSpecs }).(pulumi.StringPtrOutput)
+}
+
+// Native Kubernetes NodePool.spec JSON document (excluding DevZero-owned paths). When set, this document is authoritative over typed compatibility fields; omitting it preserves legacy typed-field merge behavior.
+func (o NodePolicyOutput) NodepoolSpec() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NodePolicy) pulumi.StringPtrOutput { return v.NodepoolSpec }).(pulumi.StringPtrOutput)
 }
 
 // Operating systems for nodes. Example: {in: ["linux"]}.

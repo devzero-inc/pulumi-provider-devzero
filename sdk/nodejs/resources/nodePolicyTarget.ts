@@ -17,6 +17,16 @@ export class NodePolicyTarget extends pulumi.CustomResource {
         return new NodePolicyTarget(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NodePolicyTarget resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("devzero:resources:NodePolicyTarget", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:NodePolicyTarget';
 
@@ -94,8 +104,8 @@ export class NodePolicyTarget extends pulumi.CustomResource {
  */
 export interface NodePolicyTargetArgs {
     clusterIds: pulumi.Input<pulumi.Input<string>[]>;
-    description?: pulumi.Input<string>;
-    enabled?: pulumi.Input<boolean>;
+    description?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
     name: pulumi.Input<string>;
     policyId: pulumi.Input<string>;
 }

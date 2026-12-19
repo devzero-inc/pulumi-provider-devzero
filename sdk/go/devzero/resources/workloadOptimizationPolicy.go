@@ -21,14 +21,22 @@ type WorkloadOptimizationPolicy struct {
 	AllowInPlaceMemoryLimitDecrease pulumi.BoolPtrOutput `pulumi:"allowInPlaceMemoryLimitDecrease"`
 	// List of cluster IDs this policy applies to.
 	ClusterIds pulumi.StringArrayOutput `pulumi:"clusterIds"`
+	// Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+	ConfigMode pulumi.StringPtrOutput `pulumi:"configMode"`
 	// Minimum minutes between successive actions. Default: 360.
 	CooldownMinutes pulumi.IntPtrOutput `pulumi:"cooldownMinutes"`
+	// CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+	CpuPmaxRatioThreshold pulumi.Float64PtrOutput `pulumi:"cpuPmaxRatioThreshold"`
 	// CPU vertical scaling configuration.
 	CpuRule ResourceRuleConfigArgsPtrOutput `pulumi:"cpuRule"`
+	// Enable CPU startup boost to allow temporary higher CPU on pod start.
+	CpuStartupBoostEnabled pulumi.BoolPtrOutput `pulumi:"cpuStartupBoostEnabled"`
+	// Maximum seconds startup boost is allowed to run.
+	CpuStartupMaxSeconds pulumi.IntPtrOutput `pulumi:"cpuStartupMaxSeconds"`
+	// Seconds after pod start before startup boost expires.
+	CpuStartupSettleSeconds pulumi.IntPtrOutput `pulumi:"cpuStartupSettleSeconds"`
 	// Cron expression for scheduled actions (e.g. '0 2 * * *').
 	CronSchedule pulumi.StringPtrOutput `pulumi:"cronSchedule"`
-	// Cron expression for defragmentation runs.
-	DefragmentationSchedule pulumi.StringPtrOutput `pulumi:"defragmentationSchedule"`
 	// Optional description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Events that trigger workload detection.
@@ -37,12 +45,14 @@ type WorkloadOptimizationPolicy struct {
 	Disabled pulumi.BoolPtrOutput `pulumi:"disabled"`
 	// Emergency response configuration for resource pressure events.
 	EmergencyResponse EmergencyResponseConfigArgsPtrOutput `pulumi:"emergencyResponse"`
-	// GPU vertical scaling configuration.
-	GpuRule ResourceRuleConfigArgsPtrOutput `pulumi:"gpuRule"`
+	// Enable pmax (peak-max) protection to avoid OOM from burst load.
+	EnablePmaxProtection pulumi.BoolPtrOutput `pulumi:"enablePmaxProtection"`
 	// When true, HPA management is enabled for matching workloads.
 	HpaEnabled pulumi.BoolPtrOutput `pulumi:"hpaEnabled"`
-	// HPA (Horizontal Pod Autoscaler) configuration.
-	HpaRule HPARuleConfigArgsPtrOutput `pulumi:"hpaRule"`
+	// How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+	HpaHandling pulumi.StringPtrOutput `pulumi:"hpaHandling"`
+	// Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+	HpaTargetHeadroomPercent pulumi.Float64PtrOutput `pulumi:"hpaTargetHeadroomPercent"`
 	// Minimum CPU millicores during JVM startup.
 	JvmCpuStartupFloorMillicores pulumi.IntPtrOutput `pulumi:"jvmCpuStartupFloorMillicores"`
 	// JVM heap optimization configuration.
@@ -57,6 +67,8 @@ type WorkloadOptimizationPolicy struct {
 	LookbackPeriodSeconds pulumi.IntPtrOutput `pulumi:"lookbackPeriodSeconds"`
 	// Memory vertical scaling configuration.
 	MemoryRule ResourceRuleConfigArgsPtrOutput `pulumi:"memoryRule"`
+	// Minimum percent change required before a new recommendation is applied.
+	MinChangePercent pulumi.Float64PtrOutput `pulumi:"minChangePercent"`
 	// Human-friendly name for this optimization policy.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Regular expression pattern to match workload names.
@@ -65,8 +77,12 @@ type WorkloadOptimizationPolicy struct {
 	NamespacePattern NamePatternArgsPtrOutput `pulumi:"namespacePattern"`
 	// Include/exclude selector for namespaces.
 	NamespaceSelector StringSetSelectorArgsPtrOutput `pulumi:"namespaceSelector"`
-	// Scheduler plugin names to enable.
-	SchedulerPlugins pulumi.StringArrayOutput `pulumi:"schedulerPlugins"`
+	// Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+	PmaxRatioThreshold pulumi.Float64PtrOutput `pulumi:"pmaxRatioThreshold"`
+	// When true, claim workloads owned by an external/CRD provider.
+	TakeOverExternal pulumi.BoolPtrOutput `pulumi:"takeOverExternal"`
+	// When true, claim workloads already owned by another policy.
+	TakeOverOwned pulumi.BoolPtrOutput `pulumi:"takeOverOwned"`
 	// When true, use in-place vertical scaling (IPVS) where supported.
 	UseInPlaceVerticalScaling pulumi.BoolPtrOutput `pulumi:"useInPlaceVerticalScaling"`
 }
@@ -113,6 +129,12 @@ func (WorkloadOptimizationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadOptimizationPolicyState)(nil)).Elem()
 }
 
+// WorkloadOptimizationPolicyExists checks whether an existing WorkloadOptimizationPolicy resource with the given ID exists.
+func WorkloadOptimizationPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkloadOptimizationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:WorkloadOptimizationPolicy", id, state, "", opts...)
+}
+
 type workloadOptimizationPolicyArgs struct {
 	// Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
 	ActionTriggers []string `pulumi:"actionTriggers"`
@@ -120,14 +142,22 @@ type workloadOptimizationPolicyArgs struct {
 	AllowInPlaceMemoryLimitDecrease *bool `pulumi:"allowInPlaceMemoryLimitDecrease"`
 	// List of cluster IDs this policy applies to.
 	ClusterIds []string `pulumi:"clusterIds"`
+	// Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+	ConfigMode *string `pulumi:"configMode"`
 	// Minimum minutes between successive actions. Default: 360.
 	CooldownMinutes *int `pulumi:"cooldownMinutes"`
+	// CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+	CpuPmaxRatioThreshold *float64 `pulumi:"cpuPmaxRatioThreshold"`
 	// CPU vertical scaling configuration.
 	CpuRule *ResourceRuleConfigArgs `pulumi:"cpuRule"`
+	// Enable CPU startup boost to allow temporary higher CPU on pod start.
+	CpuStartupBoostEnabled *bool `pulumi:"cpuStartupBoostEnabled"`
+	// Maximum seconds startup boost is allowed to run.
+	CpuStartupMaxSeconds *int `pulumi:"cpuStartupMaxSeconds"`
+	// Seconds after pod start before startup boost expires.
+	CpuStartupSettleSeconds *int `pulumi:"cpuStartupSettleSeconds"`
 	// Cron expression for scheduled actions (e.g. '0 2 * * *').
 	CronSchedule *string `pulumi:"cronSchedule"`
-	// Cron expression for defragmentation runs.
-	DefragmentationSchedule *string `pulumi:"defragmentationSchedule"`
 	// Optional description.
 	Description *string `pulumi:"description"`
 	// Events that trigger workload detection.
@@ -136,12 +166,14 @@ type workloadOptimizationPolicyArgs struct {
 	Disabled *bool `pulumi:"disabled"`
 	// Emergency response configuration for resource pressure events.
 	EmergencyResponse *EmergencyResponseConfigArgs `pulumi:"emergencyResponse"`
-	// GPU vertical scaling configuration.
-	GpuRule *ResourceRuleConfigArgs `pulumi:"gpuRule"`
+	// Enable pmax (peak-max) protection to avoid OOM from burst load.
+	EnablePmaxProtection *bool `pulumi:"enablePmaxProtection"`
 	// When true, HPA management is enabled for matching workloads.
 	HpaEnabled *bool `pulumi:"hpaEnabled"`
-	// HPA (Horizontal Pod Autoscaler) configuration.
-	HpaRule *HPARuleConfigArgs `pulumi:"hpaRule"`
+	// How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+	HpaHandling *string `pulumi:"hpaHandling"`
+	// Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+	HpaTargetHeadroomPercent *float64 `pulumi:"hpaTargetHeadroomPercent"`
 	// Minimum CPU millicores during JVM startup.
 	JvmCpuStartupFloorMillicores *int `pulumi:"jvmCpuStartupFloorMillicores"`
 	// JVM heap optimization configuration.
@@ -156,6 +188,8 @@ type workloadOptimizationPolicyArgs struct {
 	LookbackPeriodSeconds *int `pulumi:"lookbackPeriodSeconds"`
 	// Memory vertical scaling configuration.
 	MemoryRule *ResourceRuleConfigArgs `pulumi:"memoryRule"`
+	// Minimum percent change required before a new recommendation is applied.
+	MinChangePercent *float64 `pulumi:"minChangePercent"`
 	// Human-friendly name for this optimization policy.
 	Name string `pulumi:"name"`
 	// Regular expression pattern to match workload names.
@@ -164,8 +198,12 @@ type workloadOptimizationPolicyArgs struct {
 	NamespacePattern *NamePatternArgs `pulumi:"namespacePattern"`
 	// Include/exclude selector for namespaces.
 	NamespaceSelector *StringSetSelectorArgs `pulumi:"namespaceSelector"`
-	// Scheduler plugin names to enable.
-	SchedulerPlugins []string `pulumi:"schedulerPlugins"`
+	// Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+	PmaxRatioThreshold *float64 `pulumi:"pmaxRatioThreshold"`
+	// When true, claim workloads owned by an external/CRD provider.
+	TakeOverExternal *bool `pulumi:"takeOverExternal"`
+	// When true, claim workloads already owned by another policy.
+	TakeOverOwned *bool `pulumi:"takeOverOwned"`
 	// When true, use in-place vertical scaling (IPVS) where supported.
 	UseInPlaceVerticalScaling *bool `pulumi:"useInPlaceVerticalScaling"`
 }
@@ -178,14 +216,22 @@ type WorkloadOptimizationPolicyArgs struct {
 	AllowInPlaceMemoryLimitDecrease pulumi.BoolPtrInput
 	// List of cluster IDs this policy applies to.
 	ClusterIds pulumi.StringArrayInput
+	// Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+	ConfigMode pulumi.StringPtrInput
 	// Minimum minutes between successive actions. Default: 360.
 	CooldownMinutes pulumi.IntPtrInput
+	// CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+	CpuPmaxRatioThreshold pulumi.Float64PtrInput
 	// CPU vertical scaling configuration.
 	CpuRule ResourceRuleConfigArgsPtrInput
+	// Enable CPU startup boost to allow temporary higher CPU on pod start.
+	CpuStartupBoostEnabled pulumi.BoolPtrInput
+	// Maximum seconds startup boost is allowed to run.
+	CpuStartupMaxSeconds pulumi.IntPtrInput
+	// Seconds after pod start before startup boost expires.
+	CpuStartupSettleSeconds pulumi.IntPtrInput
 	// Cron expression for scheduled actions (e.g. '0 2 * * *').
 	CronSchedule pulumi.StringPtrInput
-	// Cron expression for defragmentation runs.
-	DefragmentationSchedule pulumi.StringPtrInput
 	// Optional description.
 	Description pulumi.StringPtrInput
 	// Events that trigger workload detection.
@@ -194,12 +240,14 @@ type WorkloadOptimizationPolicyArgs struct {
 	Disabled pulumi.BoolPtrInput
 	// Emergency response configuration for resource pressure events.
 	EmergencyResponse EmergencyResponseConfigArgsPtrInput
-	// GPU vertical scaling configuration.
-	GpuRule ResourceRuleConfigArgsPtrInput
+	// Enable pmax (peak-max) protection to avoid OOM from burst load.
+	EnablePmaxProtection pulumi.BoolPtrInput
 	// When true, HPA management is enabled for matching workloads.
 	HpaEnabled pulumi.BoolPtrInput
-	// HPA (Horizontal Pod Autoscaler) configuration.
-	HpaRule HPARuleConfigArgsPtrInput
+	// How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+	HpaHandling pulumi.StringPtrInput
+	// Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+	HpaTargetHeadroomPercent pulumi.Float64PtrInput
 	// Minimum CPU millicores during JVM startup.
 	JvmCpuStartupFloorMillicores pulumi.IntPtrInput
 	// JVM heap optimization configuration.
@@ -214,6 +262,8 @@ type WorkloadOptimizationPolicyArgs struct {
 	LookbackPeriodSeconds pulumi.IntPtrInput
 	// Memory vertical scaling configuration.
 	MemoryRule ResourceRuleConfigArgsPtrInput
+	// Minimum percent change required before a new recommendation is applied.
+	MinChangePercent pulumi.Float64PtrInput
 	// Human-friendly name for this optimization policy.
 	Name pulumi.StringInput
 	// Regular expression pattern to match workload names.
@@ -222,8 +272,12 @@ type WorkloadOptimizationPolicyArgs struct {
 	NamespacePattern NamePatternArgsPtrInput
 	// Include/exclude selector for namespaces.
 	NamespaceSelector StringSetSelectorArgsPtrInput
-	// Scheduler plugin names to enable.
-	SchedulerPlugins pulumi.StringArrayInput
+	// Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+	PmaxRatioThreshold pulumi.Float64PtrInput
+	// When true, claim workloads owned by an external/CRD provider.
+	TakeOverExternal pulumi.BoolPtrInput
+	// When true, claim workloads already owned by another policy.
+	TakeOverOwned pulumi.BoolPtrInput
 	// When true, use in-place vertical scaling (IPVS) where supported.
 	UseInPlaceVerticalScaling pulumi.BoolPtrInput
 }
@@ -330,9 +384,19 @@ func (o WorkloadOptimizationPolicyOutput) ClusterIds() pulumi.StringArrayOutput 
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringArrayOutput { return v.ClusterIds }).(pulumi.StringArrayOutput)
 }
 
+// Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
+func (o WorkloadOptimizationPolicyOutput) ConfigMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringPtrOutput { return v.ConfigMode }).(pulumi.StringPtrOutput)
+}
+
 // Minimum minutes between successive actions. Default: 360.
 func (o WorkloadOptimizationPolicyOutput) CooldownMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.IntPtrOutput { return v.CooldownMinutes }).(pulumi.IntPtrOutput)
+}
+
+// CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
+func (o WorkloadOptimizationPolicyOutput) CpuPmaxRatioThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.Float64PtrOutput { return v.CpuPmaxRatioThreshold }).(pulumi.Float64PtrOutput)
 }
 
 // CPU vertical scaling configuration.
@@ -340,14 +404,24 @@ func (o WorkloadOptimizationPolicyOutput) CpuRule() ResourceRuleConfigArgsPtrOut
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) ResourceRuleConfigArgsPtrOutput { return v.CpuRule }).(ResourceRuleConfigArgsPtrOutput)
 }
 
+// Enable CPU startup boost to allow temporary higher CPU on pod start.
+func (o WorkloadOptimizationPolicyOutput) CpuStartupBoostEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.BoolPtrOutput { return v.CpuStartupBoostEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Maximum seconds startup boost is allowed to run.
+func (o WorkloadOptimizationPolicyOutput) CpuStartupMaxSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.IntPtrOutput { return v.CpuStartupMaxSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Seconds after pod start before startup boost expires.
+func (o WorkloadOptimizationPolicyOutput) CpuStartupSettleSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.IntPtrOutput { return v.CpuStartupSettleSeconds }).(pulumi.IntPtrOutput)
+}
+
 // Cron expression for scheduled actions (e.g. '0 2 * * *').
 func (o WorkloadOptimizationPolicyOutput) CronSchedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringPtrOutput { return v.CronSchedule }).(pulumi.StringPtrOutput)
-}
-
-// Cron expression for defragmentation runs.
-func (o WorkloadOptimizationPolicyOutput) DefragmentationSchedule() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringPtrOutput { return v.DefragmentationSchedule }).(pulumi.StringPtrOutput)
 }
 
 // Optional description.
@@ -370,9 +444,9 @@ func (o WorkloadOptimizationPolicyOutput) EmergencyResponse() EmergencyResponseC
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) EmergencyResponseConfigArgsPtrOutput { return v.EmergencyResponse }).(EmergencyResponseConfigArgsPtrOutput)
 }
 
-// GPU vertical scaling configuration.
-func (o WorkloadOptimizationPolicyOutput) GpuRule() ResourceRuleConfigArgsPtrOutput {
-	return o.ApplyT(func(v *WorkloadOptimizationPolicy) ResourceRuleConfigArgsPtrOutput { return v.GpuRule }).(ResourceRuleConfigArgsPtrOutput)
+// Enable pmax (peak-max) protection to avoid OOM from burst load.
+func (o WorkloadOptimizationPolicyOutput) EnablePmaxProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.BoolPtrOutput { return v.EnablePmaxProtection }).(pulumi.BoolPtrOutput)
 }
 
 // When true, HPA management is enabled for matching workloads.
@@ -380,9 +454,14 @@ func (o WorkloadOptimizationPolicyOutput) HpaEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.BoolPtrOutput { return v.HpaEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// HPA (Horizontal Pod Autoscaler) configuration.
-func (o WorkloadOptimizationPolicyOutput) HpaRule() HPARuleConfigArgsPtrOutput {
-	return o.ApplyT(func(v *WorkloadOptimizationPolicy) HPARuleConfigArgsPtrOutput { return v.HpaRule }).(HPARuleConfigArgsPtrOutput)
+// How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
+func (o WorkloadOptimizationPolicyOutput) HpaHandling() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringPtrOutput { return v.HpaHandling }).(pulumi.StringPtrOutput)
+}
+
+// Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
+func (o WorkloadOptimizationPolicyOutput) HpaTargetHeadroomPercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.Float64PtrOutput { return v.HpaTargetHeadroomPercent }).(pulumi.Float64PtrOutput)
 }
 
 // Minimum CPU millicores during JVM startup.
@@ -420,6 +499,11 @@ func (o WorkloadOptimizationPolicyOutput) MemoryRule() ResourceRuleConfigArgsPtr
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) ResourceRuleConfigArgsPtrOutput { return v.MemoryRule }).(ResourceRuleConfigArgsPtrOutput)
 }
 
+// Minimum percent change required before a new recommendation is applied.
+func (o WorkloadOptimizationPolicyOutput) MinChangePercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.Float64PtrOutput { return v.MinChangePercent }).(pulumi.Float64PtrOutput)
+}
+
 // Human-friendly name for this optimization policy.
 func (o WorkloadOptimizationPolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -440,9 +524,19 @@ func (o WorkloadOptimizationPolicyOutput) NamespaceSelector() StringSetSelectorA
 	return o.ApplyT(func(v *WorkloadOptimizationPolicy) StringSetSelectorArgsPtrOutput { return v.NamespaceSelector }).(StringSetSelectorArgsPtrOutput)
 }
 
-// Scheduler plugin names to enable.
-func (o WorkloadOptimizationPolicyOutput) SchedulerPlugins() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.StringArrayOutput { return v.SchedulerPlugins }).(pulumi.StringArrayOutput)
+// Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
+func (o WorkloadOptimizationPolicyOutput) PmaxRatioThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.Float64PtrOutput { return v.PmaxRatioThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// When true, claim workloads owned by an external/CRD provider.
+func (o WorkloadOptimizationPolicyOutput) TakeOverExternal() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.BoolPtrOutput { return v.TakeOverExternal }).(pulumi.BoolPtrOutput)
+}
+
+// When true, claim workloads already owned by another policy.
+func (o WorkloadOptimizationPolicyOutput) TakeOverOwned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkloadOptimizationPolicy) pulumi.BoolPtrOutput { return v.TakeOverOwned }).(pulumi.BoolPtrOutput)
 }
 
 // When true, use in-place vertical scaling (IPVS) where supported.

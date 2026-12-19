@@ -75,6 +75,12 @@ func (NodePolicyTargetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*nodePolicyTargetState)(nil)).Elem()
 }
 
+// NodePolicyTargetExists checks whether an existing NodePolicyTarget resource with the given ID exists.
+func NodePolicyTargetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NodePolicyTargetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:NodePolicyTarget", id, state, "", opts...)
+}
+
 type nodePolicyTargetArgs struct {
 	ClusterIds  []string `pulumi:"clusterIds"`
 	Description *string  `pulumi:"description"`

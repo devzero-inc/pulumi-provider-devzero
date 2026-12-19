@@ -99,6 +99,12 @@ func (WorkloadPolicyTargetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadPolicyTargetState)(nil)).Elem()
 }
 
+// WorkloadPolicyTargetExists checks whether an existing WorkloadPolicyTarget resource with the given ID exists.
+func WorkloadPolicyTargetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkloadPolicyTargetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("devzero:resources:WorkloadPolicyTarget", id, state, "", opts...)
+}
+
 type workloadPolicyTargetArgs struct {
 	AnnotationSelector *LabelSelectorArgs `pulumi:"annotationSelector"`
 	ClusterIds         []string           `pulumi:"clusterIds"`

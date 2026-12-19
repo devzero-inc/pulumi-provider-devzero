@@ -64,5 +64,5 @@ export interface ProviderArgs {
     /**
      * The DevZero API base URL.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
 }

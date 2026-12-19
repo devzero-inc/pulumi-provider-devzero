@@ -24,19 +24,19 @@ class WorkloadPolicyTargetArgs:
                  cluster_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  name: pulumi.Input[_builtins.str],
                  policy_id: pulumi.Input[_builtins.str],
-                 annotation_selector: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 kind_filter: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 kind_filter_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name_pattern: Optional[pulumi.Input['NamePatternArgsArgs']] = None,
-                 namespace_pattern: Optional[pulumi.Input['NamePatternArgsArgs']] = None,
-                 namespace_selector: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None,
-                 node_group_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 workload_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_names_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_selector: Optional[pulumi.Input['LabelSelectorArgsArgs']] = None):
+                 annotation_selector: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kind_filter: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kind_filter_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name_pattern: pulumi.Input[Optional['NamePatternArgsArgs']] = None,
+                 namespace_pattern: pulumi.Input[Optional['NamePatternArgsArgs']] = None,
+                 namespace_selector: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None,
+                 node_group_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 workload_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_names_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_selector: pulumi.Input[Optional['LabelSelectorArgsArgs']] = None):
         """
         The set of arguments for constructing a WorkloadPolicyTarget resource.
         """
@@ -99,119 +99,119 @@ class WorkloadPolicyTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="annotationSelector")
-    def annotation_selector(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def annotation_selector(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "annotation_selector")
 
     @annotation_selector.setter
-    def annotation_selector(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def annotation_selector(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "annotation_selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="kindFilter")
-    def kind_filter(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def kind_filter(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "kind_filter")
 
     @kind_filter.setter
-    def kind_filter(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def kind_filter(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "kind_filter", value)
 
     @_builtins.property
     @pulumi.getter(name="kindFilterNotIn")
-    def kind_filter_not_in(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def kind_filter_not_in(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "kind_filter_not_in")
 
     @kind_filter_not_in.setter
-    def kind_filter_not_in(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def kind_filter_not_in(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "kind_filter_not_in", value)
 
     @_builtins.property
     @pulumi.getter(name="namePattern")
-    def name_pattern(self) -> Optional[pulumi.Input['NamePatternArgsArgs']]:
+    def name_pattern(self) -> pulumi.Input[Optional['NamePatternArgsArgs']]:
         return pulumi.get(self, "name_pattern")
 
     @name_pattern.setter
-    def name_pattern(self, value: Optional[pulumi.Input['NamePatternArgsArgs']]):
+    def name_pattern(self, value: pulumi.Input[Optional['NamePatternArgsArgs']]):
         pulumi.set(self, "name_pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="namespacePattern")
-    def namespace_pattern(self) -> Optional[pulumi.Input['NamePatternArgsArgs']]:
+    def namespace_pattern(self) -> pulumi.Input[Optional['NamePatternArgsArgs']]:
         return pulumi.get(self, "namespace_pattern")
 
     @namespace_pattern.setter
-    def namespace_pattern(self, value: Optional[pulumi.Input['NamePatternArgsArgs']]):
+    def namespace_pattern(self, value: pulumi.Input[Optional['NamePatternArgsArgs']]):
         pulumi.set(self, "namespace_pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="namespaceSelector")
-    def namespace_selector(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def namespace_selector(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "namespace_selector")
 
     @namespace_selector.setter
-    def namespace_selector(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def namespace_selector(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "namespace_selector", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeGroupNames")
-    def node_group_names(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def node_group_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_group_names")
 
     @node_group_names.setter
-    def node_group_names(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def node_group_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_group_names", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter(name="workloadNames")
-    def workload_names(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def workload_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "workload_names")
 
     @workload_names.setter
-    def workload_names(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def workload_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "workload_names", value)
 
     @_builtins.property
     @pulumi.getter(name="workloadNamesNotIn")
-    def workload_names_not_in(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def workload_names_not_in(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "workload_names_not_in")
 
     @workload_names_not_in.setter
-    def workload_names_not_in(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def workload_names_not_in(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "workload_names_not_in", value)
 
     @_builtins.property
     @pulumi.getter(name="workloadSelector")
-    def workload_selector(self) -> Optional[pulumi.Input['LabelSelectorArgsArgs']]:
+    def workload_selector(self) -> pulumi.Input[Optional['LabelSelectorArgsArgs']]:
         return pulumi.get(self, "workload_selector")
 
     @workload_selector.setter
-    def workload_selector(self, value: Optional[pulumi.Input['LabelSelectorArgsArgs']]):
+    def workload_selector(self, value: pulumi.Input[Optional['LabelSelectorArgsArgs']]):
         pulumi.set(self, "workload_selector", value)
 
 
@@ -221,22 +221,22 @@ class WorkloadPolicyTarget(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 annotation_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 cluster_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 kind_filter: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 kind_filter_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 node_group_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 workload_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_names_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
+                 annotation_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kind_filter: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kind_filter_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 node_group_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 workload_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_names_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
                  __props__=None):
         """
         Create a WorkloadPolicyTarget resource with the given unique name, props, and options.
@@ -268,22 +268,22 @@ class WorkloadPolicyTarget(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 annotation_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 cluster_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 kind_filter: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 kind_filter_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_pattern: Optional[pulumi.Input[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict']]] = None,
-                 namespace_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
-                 node_group_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 workload_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_names_not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 workload_selector: Optional[pulumi.Input[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict']]] = None,
+                 annotation_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kind_filter: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kind_filter_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_pattern: pulumi.Input[Optional[Union['NamePatternArgsArgs', 'NamePatternArgsArgsDict', 'outputs.NamePatternArgs']]] = None,
+                 namespace_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
+                 node_group_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 workload_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_names_not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workload_selector: pulumi.Input[Optional[Union['LabelSelectorArgsArgs', 'LabelSelectorArgsArgsDict', 'outputs.LabelSelectorArgs']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -354,6 +354,12 @@ class WorkloadPolicyTarget(pulumi.CustomResource):
         __props__.__dict__["workload_names_not_in"] = None
         __props__.__dict__["workload_selector"] = None
         return WorkloadPolicyTarget(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'devzero:resources:WorkloadPolicyTarget', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="annotationSelector")

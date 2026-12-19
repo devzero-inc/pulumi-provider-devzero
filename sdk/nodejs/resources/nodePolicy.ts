@@ -19,6 +19,16 @@ export class NodePolicy extends pulumi.CustomResource {
         return new NodePolicy(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NodePolicy resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("devzero:resources:NodePolicy", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:NodePolicy';
 
@@ -109,6 +119,14 @@ export class NodePolicy extends pulumi.CustomResource {
      */
     declare public readonly nodePoolName: pulumi.Output<string | undefined>;
     /**
+     * Native NodeClass.spec Kubernetes JSON objects keyed by cloud provider (aws, azure, gcp, oci). When set, this document is authoritative over typed provider fields; omitting it preserves legacy typed-field merge behavior.
+     */
+    declare public readonly nodeclassSpecs: pulumi.Output<string | undefined>;
+    /**
+     * Native Kubernetes NodePool.spec JSON document (excluding DevZero-owned paths). When set, this document is authoritative over typed compatibility fields; omitting it preserves legacy typed-field merge behavior.
+     */
+    declare public readonly nodepoolSpec: pulumi.Output<string | undefined>;
+    /**
      * Operating systems for nodes. Example: {in: ["linux"]}.
      */
     declare public readonly operatingSystems: pulumi.Output<outputs.resources.LabelSelectorArgs | undefined>;
@@ -166,6 +184,8 @@ export class NodePolicy extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["nodeClassName"] = args?.nodeClassName;
             resourceInputs["nodePoolName"] = args?.nodePoolName;
+            resourceInputs["nodeclassSpecs"] = args?.nodeclassSpecs;
+            resourceInputs["nodepoolSpec"] = args?.nodepoolSpec;
             resourceInputs["operatingSystems"] = args?.operatingSystems;
             resourceInputs["raw"] = args?.raw;
             resourceInputs["startupTaints"] = args?.startupTaints;
@@ -195,6 +215,8 @@ export class NodePolicy extends pulumi.CustomResource {
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["nodeClassName"] = undefined /*out*/;
             resourceInputs["nodePoolName"] = undefined /*out*/;
+            resourceInputs["nodeclassSpecs"] = undefined /*out*/;
+            resourceInputs["nodepoolSpec"] = undefined /*out*/;
             resourceInputs["operatingSystems"] = undefined /*out*/;
             resourceInputs["raw"] = undefined /*out*/;
             resourceInputs["startupTaints"] = undefined /*out*/;
@@ -212,32 +234,34 @@ export class NodePolicy extends pulumi.CustomResource {
  * The set of arguments for constructing a NodePolicy resource.
  */
 export interface NodePolicyArgs {
-    architectures?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    aws?: pulumi.Input<inputs.resources.AWSNodeClassSpecArgsArgs>;
-    azure?: pulumi.Input<inputs.resources.AzureNodeClassSpecArgsArgs>;
-    capacityTypes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    cloudProviderId?: pulumi.Input<number>;
-    description?: pulumi.Input<string>;
-    disruption?: pulumi.Input<inputs.resources.DisruptionPolicyArgsArgs>;
-    instanceCategories?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceCpus?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceFamilies?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceGenerations?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceHypervisors?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceLocalNvme?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceSizes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    instanceTypes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-    limits?: pulumi.Input<inputs.resources.ResourceLimitsArgsArgs>;
-    masterOverrideRoleName?: pulumi.Input<string>;
+    architectures?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    aws?: pulumi.Input<inputs.resources.AWSNodeClassSpecArgsArgs | undefined>;
+    azure?: pulumi.Input<inputs.resources.AzureNodeClassSpecArgsArgs | undefined>;
+    capacityTypes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    cloudProviderId?: pulumi.Input<number | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    disruption?: pulumi.Input<inputs.resources.DisruptionPolicyArgsArgs | undefined>;
+    instanceCategories?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceCpus?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceFamilies?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceGenerations?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceHypervisors?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceLocalNvme?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceSizes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    instanceTypes?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    limits?: pulumi.Input<inputs.resources.ResourceLimitsArgsArgs | undefined>;
+    masterOverrideRoleName?: pulumi.Input<string | undefined>;
     name: pulumi.Input<string>;
-    nodeClassName?: pulumi.Input<string>;
-    nodePoolName?: pulumi.Input<string>;
-    operatingSystems?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
-    raw?: pulumi.Input<pulumi.Input<inputs.resources.RawKarpenterSpecArgsArgs>[]>;
-    startupTaints?: pulumi.Input<pulumi.Input<inputs.resources.TaintArgsArgs>[]>;
-    taints?: pulumi.Input<pulumi.Input<inputs.resources.TaintArgsArgs>[]>;
-    weight?: pulumi.Input<number>;
-    zonalShift?: pulumi.Input<inputs.resources.ZonalShiftConfigArgsArgs>;
-    zones?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
+    nodeClassName?: pulumi.Input<string | undefined>;
+    nodePoolName?: pulumi.Input<string | undefined>;
+    nodeclassSpecs?: pulumi.Input<string | undefined>;
+    nodepoolSpec?: pulumi.Input<string | undefined>;
+    operatingSystems?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    raw?: pulumi.Input<pulumi.Input<inputs.resources.RawKarpenterSpecArgsArgs>[] | undefined>;
+    startupTaints?: pulumi.Input<pulumi.Input<inputs.resources.TaintArgsArgs>[] | undefined>;
+    taints?: pulumi.Input<pulumi.Input<inputs.resources.TaintArgsArgs>[] | undefined>;
+    weight?: pulumi.Input<number | undefined>;
+    zonalShift?: pulumi.Input<inputs.resources.ZonalShiftConfigArgsArgs | undefined>;
+    zones?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
 }

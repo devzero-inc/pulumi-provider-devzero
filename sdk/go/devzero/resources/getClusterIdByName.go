@@ -40,12 +40,8 @@ type GetClusterIdByNameResult struct {
 }
 
 func GetClusterIdByNameOutput(ctx *pulumi.Context, args GetClusterIdByNameOutputArgs, opts ...pulumi.InvokeOption) GetClusterIdByNameResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetClusterIdByNameResultOutput, error) {
-			args := v.(GetClusterIdByNameArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("devzero:resources:getClusterIdByName", args, GetClusterIdByNameResultOutput{}, options).(GetClusterIdByNameResultOutput), nil
-		}).(GetClusterIdByNameResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("devzero:resources:getClusterIdByName", args, GetClusterIdByNameResultOutput{}, options).(GetClusterIdByNameResultOutput)
 }
 
 type GetClusterIdByNameOutputArgs struct {

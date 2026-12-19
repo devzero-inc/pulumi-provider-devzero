@@ -59,11 +59,11 @@ export interface GetClusterIdByNameOutputArgs {
     /**
      * Optional cloud provider filter. One of: 'AWS', 'GCP', 'AKS', 'OCI'.
      */
-    cloudProvider?: pulumi.Input<string>;
+    cloudProvider?: pulumi.Input<string | undefined>;
     /**
      * Controls liveness filtering: IGNORE, PREFER_LIVE, or REQUIRE_LIVE.
      */
-    liveness?: pulumi.Input<string>;
+    liveness?: pulumi.Input<string | undefined>;
     /**
      * The cluster name to look up.
      */
@@ -71,7 +71,7 @@ export interface GetClusterIdByNameOutputArgs {
     /**
      * Optional region filter, e.g. "us-east-1".
      */
-    region?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
     /**
      * The team ID to search within.
      */
