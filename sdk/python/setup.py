@@ -38,7 +38,7 @@ setup(name='pulumi_devzero',
           ]
       },
       install_requires=[
-          'packaging>=24.0',
+          'parver>=0.2.1',
           'pulumi>=3.0.0,<4.0.0',
           'semver>=2.8.1',
           'typing-extensions>=4.11,<5; python_version < "3.11"'

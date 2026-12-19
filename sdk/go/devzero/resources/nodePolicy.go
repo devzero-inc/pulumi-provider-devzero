@@ -114,12 +114,6 @@ func (NodePolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*nodePolicyState)(nil)).Elem()
 }
 
-// NodePolicyExists checks whether an existing NodePolicy resource with the given ID exists.
-func NodePolicyExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *NodePolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("devzero:resources:NodePolicy", id, state, "", opts...)
-}
-
 type nodePolicyArgs struct {
 	Architectures          *LabelSelectorArgs      `pulumi:"architectures"`
 	Aws                    *AWSNodeClassSpecArgs   `pulumi:"aws"`

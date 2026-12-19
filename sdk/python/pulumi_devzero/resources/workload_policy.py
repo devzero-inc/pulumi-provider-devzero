@@ -22,49 +22,49 @@ __all__ = ['WorkloadPolicyArgs', 'WorkloadPolicy']
 class WorkloadPolicyArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_vertical_scaling: pulumi.Input[Optional['VerticalScalingArgsArgs']] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 defragmentation_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 drift_delta_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 enable_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
-                 gpu_vertical_scaling: pulumi.Input[Optional['VerticalScalingArgsArgs']] = None,
-                 gpu_vram_vertical_scaling: pulumi.Input[Optional['VerticalScalingArgsArgs']] = None,
-                 horizontal_scaling: pulumi.Input[Optional['HorizontalScalingArgsArgs']] = None,
-                 hysteresis_vs_target: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_heap_headroom_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_heap_optimization_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 jvm_heap_target_percentile: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_max_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_min_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_prefer_container_support: pulumi.Input[Optional[_builtins.bool]] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 loopback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_vertical_scaling: pulumi.Input[Optional['VerticalScalingArgsArgs']] = None,
-                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 min_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_vpa_window_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 pdb_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
-                 scheduler_plugins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stability_cv_max: pulumi.Input[Optional[_builtins.float]] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None):
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_vertical_scaling: Optional[pulumi.Input['VerticalScalingArgsArgs']] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 drift_delta_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 enable_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enable_pmax_protection: Optional[pulumi.Input[_builtins.bool]] = None,
+                 gpu_vertical_scaling: Optional[pulumi.Input['VerticalScalingArgsArgs']] = None,
+                 gpu_vram_vertical_scaling: Optional[pulumi.Input['VerticalScalingArgsArgs']] = None,
+                 horizontal_scaling: Optional[pulumi.Input['HorizontalScalingArgsArgs']] = None,
+                 hysteresis_vs_target: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_heap_headroom_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_heap_optimization_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 jvm_heap_target_percentile: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_max_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_min_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_prefer_container_support: Optional[pulumi.Input[_builtins.bool]] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 loopback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_vertical_scaling: Optional[pulumi.Input['VerticalScalingArgsArgs']] = None,
+                 min_change_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 min_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_vpa_window_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 pdb_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 pmax_ratio_threshold: Optional[pulumi.Input[_builtins.float]] = None,
+                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stability_cv_max: Optional[pulumi.Input[_builtins.float]] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None):
         """
         The set of arguments for constructing a WorkloadPolicy resource.
 
@@ -204,449 +204,449 @@ class WorkloadPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")
-    def action_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def action_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
         """
         return pulumi.get(self, "action_triggers")
 
     @action_triggers.setter
-    def action_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def action_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "action_triggers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowInPlaceMemoryLimitDecrease")
-    def allow_in_place_memory_limit_decrease(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def allow_in_place_memory_limit_decrease(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "allow_in_place_memory_limit_decrease")
 
     @allow_in_place_memory_limit_decrease.setter
-    def allow_in_place_memory_limit_decrease(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def allow_in_place_memory_limit_decrease(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "allow_in_place_memory_limit_decrease", value)
 
     @_builtins.property
     @pulumi.getter(name="cooldownMinutes")
-    def cooldown_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cooldown_minutes(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum minutes to wait between consecutive recommendation applications. Example: 300 (5 h, default).
         """
         return pulumi.get(self, "cooldown_minutes")
 
     @cooldown_minutes.setter
-    def cooldown_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cooldown_minutes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cooldown_minutes", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuCeilingPercent")
-    def cpu_ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpu_ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "cpu_ceiling_percent")
 
     @cpu_ceiling_percent.setter
-    def cpu_ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpu_ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cpu_ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuFloorPercent")
-    def cpu_floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpu_floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "cpu_floor_percent")
 
     @cpu_floor_percent.setter
-    def cpu_floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpu_floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cpu_floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuLimitCeilingPercent")
-    def cpu_limit_ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpu_limit_ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "cpu_limit_ceiling_percent")
 
     @cpu_limit_ceiling_percent.setter
-    def cpu_limit_ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpu_limit_ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cpu_limit_ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuLimitFloorPercent")
-    def cpu_limit_floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpu_limit_floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "cpu_limit_floor_percent")
 
     @cpu_limit_floor_percent.setter
-    def cpu_limit_floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpu_limit_floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cpu_limit_floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuVerticalScaling")
-    def cpu_vertical_scaling(self) -> pulumi.Input[Optional['VerticalScalingArgsArgs']]:
+    def cpu_vertical_scaling(self) -> Optional[pulumi.Input['VerticalScalingArgsArgs']]:
         return pulumi.get(self, "cpu_vertical_scaling")
 
     @cpu_vertical_scaling.setter
-    def cpu_vertical_scaling(self, value: pulumi.Input[Optional['VerticalScalingArgsArgs']]):
+    def cpu_vertical_scaling(self, value: Optional[pulumi.Input['VerticalScalingArgsArgs']]):
         pulumi.set(self, "cpu_vertical_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cron_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Cron expression for scheduled application (5-field UTC format). Required when actionTriggers includes 'on_schedule'. Example: '0 2 * * *' (daily at 2 am UTC).
         """
         return pulumi.get(self, "cron_schedule")
 
     @cron_schedule.setter
-    def cron_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cron_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "cron_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="defragmentationSchedule")
-    def defragmentation_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def defragmentation_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Cron expression for background node defragmentation. Example: '0 3 * * 0' (weekly Sunday at 3 am).
         """
         return pulumi.get(self, "defragmentation_schedule")
 
     @defragmentation_schedule.setter
-    def defragmentation_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def defragmentation_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "defragmentation_schedule", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Free-form description of the policy. Example: 'VPA policy for production workloads'.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="detectionTriggers")
-    def detection_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def detection_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Events that trigger a new recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation", "pod_reschedule"].
         """
         return pulumi.get(self, "detection_triggers")
 
     @detection_triggers.setter
-    def detection_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def detection_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "detection_triggers", value)
 
     @_builtins.property
     @pulumi.getter(name="driftDeltaPercent")
-    def drift_delta_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def drift_delta_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Percentage change from the baseline recommendation that triggers a VPA refresh. Example: 20.0.
         """
         return pulumi.get(self, "drift_delta_percent")
 
     @drift_delta_percent.setter
-    def drift_delta_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def drift_delta_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "drift_delta_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="enableInPlaceVerticalScaling")
-    def enable_in_place_vertical_scaling(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enable_in_place_vertical_scaling(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "enable_in_place_vertical_scaling")
 
     @enable_in_place_vertical_scaling.setter
-    def enable_in_place_vertical_scaling(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enable_in_place_vertical_scaling(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enable_in_place_vertical_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="enablePmaxProtection")
-    def enable_pmax_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enable_pmax_protection(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Raise requests to cover observed peak usage when the peak/recommendation ratio exceeds pmaxRatioThreshold. Default: false.
         """
         return pulumi.get(self, "enable_pmax_protection")
 
     @enable_pmax_protection.setter
-    def enable_pmax_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enable_pmax_protection(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enable_pmax_protection", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuVerticalScaling")
-    def gpu_vertical_scaling(self) -> pulumi.Input[Optional['VerticalScalingArgsArgs']]:
+    def gpu_vertical_scaling(self) -> Optional[pulumi.Input['VerticalScalingArgsArgs']]:
         """
         Vertical scaling configuration for GPU cores. Uses the same fields as cpuVerticalScaling; units are GPU cores (millicores).
         """
         return pulumi.get(self, "gpu_vertical_scaling")
 
     @gpu_vertical_scaling.setter
-    def gpu_vertical_scaling(self, value: pulumi.Input[Optional['VerticalScalingArgsArgs']]):
+    def gpu_vertical_scaling(self, value: Optional[pulumi.Input['VerticalScalingArgsArgs']]):
         pulumi.set(self, "gpu_vertical_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuVramVerticalScaling")
-    def gpu_vram_vertical_scaling(self) -> pulumi.Input[Optional['VerticalScalingArgsArgs']]:
+    def gpu_vram_vertical_scaling(self) -> Optional[pulumi.Input['VerticalScalingArgsArgs']]:
         """
         Vertical scaling configuration for GPU VRAM. Uses the same fields as cpuVerticalScaling; units are bytes.
         """
         return pulumi.get(self, "gpu_vram_vertical_scaling")
 
     @gpu_vram_vertical_scaling.setter
-    def gpu_vram_vertical_scaling(self, value: pulumi.Input[Optional['VerticalScalingArgsArgs']]):
+    def gpu_vram_vertical_scaling(self, value: Optional[pulumi.Input['VerticalScalingArgsArgs']]):
         pulumi.set(self, "gpu_vram_vertical_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="horizontalScaling")
-    def horizontal_scaling(self) -> pulumi.Input[Optional['HorizontalScalingArgsArgs']]:
+    def horizontal_scaling(self) -> Optional[pulumi.Input['HorizontalScalingArgsArgs']]:
         return pulumi.get(self, "horizontal_scaling")
 
     @horizontal_scaling.setter
-    def horizontal_scaling(self, value: pulumi.Input[Optional['HorizontalScalingArgsArgs']]):
+    def horizontal_scaling(self, value: Optional[pulumi.Input['HorizontalScalingArgsArgs']]):
         pulumi.set(self, "horizontal_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="hysteresisVsTarget")
-    def hysteresis_vs_target(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def hysteresis_vs_target(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Dead-band ratio around the HPA target to suppress oscillation between VPA and HPA. Example: 0.1 (10% band).
         """
         return pulumi.get(self, "hysteresis_vs_target")
 
     @hysteresis_vs_target.setter
-    def hysteresis_vs_target(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def hysteresis_vs_target(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "hysteresis_vs_target", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmCpuStartupFloorMillicores")
-    def jvm_cpu_startup_floor_millicores(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def jvm_cpu_startup_floor_millicores(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "jvm_cpu_startup_floor_millicores")
 
     @jvm_cpu_startup_floor_millicores.setter
-    def jvm_cpu_startup_floor_millicores(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def jvm_cpu_startup_floor_millicores(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "jvm_cpu_startup_floor_millicores", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmHeapHeadroomMultiplier")
-    def jvm_heap_headroom_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def jvm_heap_headroom_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         return pulumi.get(self, "jvm_heap_headroom_multiplier")
 
     @jvm_heap_headroom_multiplier.setter
-    def jvm_heap_headroom_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def jvm_heap_headroom_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "jvm_heap_headroom_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmHeapOptimizationEnabled")
-    def jvm_heap_optimization_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def jvm_heap_optimization_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "jvm_heap_optimization_enabled")
 
     @jvm_heap_optimization_enabled.setter
-    def jvm_heap_optimization_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def jvm_heap_optimization_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "jvm_heap_optimization_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmHeapTargetPercentile")
-    def jvm_heap_target_percentile(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def jvm_heap_target_percentile(self) -> Optional[pulumi.Input[_builtins.float]]:
         return pulumi.get(self, "jvm_heap_target_percentile")
 
     @jvm_heap_target_percentile.setter
-    def jvm_heap_target_percentile(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def jvm_heap_target_percentile(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "jvm_heap_target_percentile", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmMaxHeapBytes")
-    def jvm_max_heap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def jvm_max_heap_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "jvm_max_heap_bytes")
 
     @jvm_max_heap_bytes.setter
-    def jvm_max_heap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def jvm_max_heap_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "jvm_max_heap_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmMinHeapBytes")
-    def jvm_min_heap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def jvm_min_heap_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "jvm_min_heap_bytes")
 
     @jvm_min_heap_bytes.setter
-    def jvm_min_heap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def jvm_min_heap_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "jvm_min_heap_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmNonHeapOverheadBytes")
-    def jvm_non_heap_overhead_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def jvm_non_heap_overhead_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "jvm_non_heap_overhead_bytes")
 
     @jvm_non_heap_overhead_bytes.setter
-    def jvm_non_heap_overhead_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def jvm_non_heap_overhead_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "jvm_non_heap_overhead_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmNonHeapOverheadPercent")
-    def jvm_non_heap_overhead_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def jvm_non_heap_overhead_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         return pulumi.get(self, "jvm_non_heap_overhead_percent")
 
     @jvm_non_heap_overhead_percent.setter
-    def jvm_non_heap_overhead_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def jvm_non_heap_overhead_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "jvm_non_heap_overhead_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="jvmPreferContainerSupport")
-    def jvm_prefer_container_support(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def jvm_prefer_container_support(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "jvm_prefer_container_support")
 
     @jvm_prefer_container_support.setter
-    def jvm_prefer_container_support(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def jvm_prefer_container_support(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "jvm_prefer_container_support", value)
 
     @_builtins.property
     @pulumi.getter(name="liveMigrationEnabled")
-    def live_migration_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def live_migration_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Allow live pod migration when applying recommendations without restart. Example: false.
         """
         return pulumi.get(self, "live_migration_enabled")
 
     @live_migration_enabled.setter
-    def live_migration_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def live_migration_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "live_migration_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="loopbackPeriodSeconds")
-    def loopback_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def loopback_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Seconds of historical usage data considered per recommendation. Example: 86400 (24 h, default).
         """
         return pulumi.get(self, "loopback_period_seconds")
 
     @loopback_period_seconds.setter
-    def loopback_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def loopback_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "loopback_period_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryCeilingPercent")
-    def memory_ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def memory_ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "memory_ceiling_percent")
 
     @memory_ceiling_percent.setter
-    def memory_ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def memory_ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "memory_ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryFloorPercent")
-    def memory_floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def memory_floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "memory_floor_percent")
 
     @memory_floor_percent.setter
-    def memory_floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def memory_floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "memory_floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryLimitCeilingPercent")
-    def memory_limit_ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def memory_limit_ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "memory_limit_ceiling_percent")
 
     @memory_limit_ceiling_percent.setter
-    def memory_limit_ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def memory_limit_ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "memory_limit_ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryLimitFloorPercent")
-    def memory_limit_floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def memory_limit_floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "memory_limit_floor_percent")
 
     @memory_limit_floor_percent.setter
-    def memory_limit_floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def memory_limit_floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "memory_limit_floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryVerticalScaling")
-    def memory_vertical_scaling(self) -> pulumi.Input[Optional['VerticalScalingArgsArgs']]:
+    def memory_vertical_scaling(self) -> Optional[pulumi.Input['VerticalScalingArgsArgs']]:
         return pulumi.get(self, "memory_vertical_scaling")
 
     @memory_vertical_scaling.setter
-    def memory_vertical_scaling(self, value: pulumi.Input[Optional['VerticalScalingArgsArgs']]):
+    def memory_vertical_scaling(self, value: Optional[pulumi.Input['VerticalScalingArgsArgs']]):
         pulumi.set(self, "memory_vertical_scaling", value)
 
     @_builtins.property
     @pulumi.getter(name="minChangePercent")
-    def min_change_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def min_change_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Minimum relative change (0-1) required before a recommendation is applied globally. Example: 0.2 means 20% change needed (default).
         """
         return pulumi.get(self, "min_change_percent")
 
     @min_change_percent.setter
-    def min_change_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def min_change_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "min_change_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="minDataPoints")
-    def min_data_points(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_data_points(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Global minimum number of usage data points needed before any recommendation is emitted. Example: 15 (default).
         """
         return pulumi.get(self, "min_data_points")
 
     @min_data_points.setter
-    def min_data_points(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_data_points(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_data_points", value)
 
     @_builtins.property
     @pulumi.getter(name="minVpaWindowDataPoints")
-    def min_vpa_window_data_points(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_vpa_window_data_points(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum data points inside the VPA analysis window before a recommendation is generated. Example: 30 (default).
         """
         return pulumi.get(self, "min_vpa_window_data_points")
 
     @min_vpa_window_data_points.setter
-    def min_vpa_window_data_points(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_vpa_window_data_points(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_vpa_window_data_points", value)
 
     @_builtins.property
     @pulumi.getter(name="pdbEnabled")
-    def pdb_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def pdb_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "pdb_enabled")
 
     @pdb_enabled.setter
-    def pdb_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def pdb_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "pdb_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="pmaxRatioThreshold")
-    def pmax_ratio_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def pmax_ratio_threshold(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Peak-to-recommendation ratio above which pmax protection activates. Example: 3.0 (default) — triggers when peak is 3× the recommendation.
         """
         return pulumi.get(self, "pmax_ratio_threshold")
 
     @pmax_ratio_threshold.setter
-    def pmax_ratio_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def pmax_ratio_threshold(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "pmax_ratio_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="schedulerPlugins")
-    def scheduler_plugins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def scheduler_plugins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Kubernetes scheduler plugins to activate for this policy. Example: ["binpacking"].
         """
         return pulumi.get(self, "scheduler_plugins")
 
     @scheduler_plugins.setter
-    def scheduler_plugins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def scheduler_plugins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "scheduler_plugins", value)
 
     @_builtins.property
     @pulumi.getter(name="stabilityCvMax")
-    def stability_cv_max(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def stability_cv_max(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Maximum coefficient of variation (stddev/mean) for a workload to be considered stable enough for VPA. Example: 0.3.
         """
         return pulumi.get(self, "stability_cv_max")
 
     @stability_cv_max.setter
-    def stability_cv_max(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def stability_cv_max(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "stability_cv_max", value)
 
     @_builtins.property
     @pulumi.getter(name="startupPeriodSeconds")
-    def startup_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def startup_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Seconds after workload start to exclude from usage data (avoids cold-start spikes). Example: 300 (5 min).
         """
         return pulumi.get(self, "startup_period_seconds")
 
     @startup_period_seconds.setter
-    def startup_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def startup_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "startup_period_seconds", value)
 
 
@@ -656,50 +656,50 @@ class WorkloadPolicy(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 defragmentation_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 drift_delta_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 enable_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
-                 gpu_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 gpu_vram_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 horizontal_scaling: pulumi.Input[Optional[Union['HorizontalScalingArgsArgs', 'HorizontalScalingArgsArgsDict', 'outputs.HorizontalScalingArgs']]] = None,
-                 hysteresis_vs_target: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_heap_headroom_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_heap_optimization_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 jvm_heap_target_percentile: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_max_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_min_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_prefer_container_support: pulumi.Input[Optional[_builtins.bool]] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 loopback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 min_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_vpa_window_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 pdb_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
-                 scheduler_plugins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stability_cv_max: pulumi.Input[Optional[_builtins.float]] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 drift_delta_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 enable_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enable_pmax_protection: Optional[pulumi.Input[_builtins.bool]] = None,
+                 gpu_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 gpu_vram_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 horizontal_scaling: Optional[pulumi.Input[Union['HorizontalScalingArgsArgs', 'HorizontalScalingArgsArgsDict']]] = None,
+                 hysteresis_vs_target: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_heap_headroom_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_heap_optimization_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 jvm_heap_target_percentile: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_max_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_min_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_prefer_container_support: Optional[pulumi.Input[_builtins.bool]] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 loopback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 min_change_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 min_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_vpa_window_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 pdb_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 pmax_ratio_threshold: Optional[pulumi.Input[_builtins.float]] = None,
+                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stability_cv_max: Optional[pulumi.Input[_builtins.float]] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
                  __props__=None):
         """
         Create a WorkloadPolicy resource with the given unique name, props, and options.
@@ -714,8 +714,8 @@ class WorkloadPolicy(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] detection_triggers: Events that trigger a new recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation", "pod_reschedule"].
         :param pulumi.Input[_builtins.float] drift_delta_percent: Percentage change from the baseline recommendation that triggers a VPA refresh. Example: 20.0.
         :param pulumi.Input[_builtins.bool] enable_pmax_protection: Raise requests to cover observed peak usage when the peak/recommendation ratio exceeds pmaxRatioThreshold. Default: false.
-        :param pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']] gpu_vertical_scaling: Vertical scaling configuration for GPU cores. Uses the same fields as cpuVerticalScaling; units are GPU cores (millicores).
-        :param pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']] gpu_vram_vertical_scaling: Vertical scaling configuration for GPU VRAM. Uses the same fields as cpuVerticalScaling; units are bytes.
+        :param pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']] gpu_vertical_scaling: Vertical scaling configuration for GPU cores. Uses the same fields as cpuVerticalScaling; units are GPU cores (millicores).
+        :param pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']] gpu_vram_vertical_scaling: Vertical scaling configuration for GPU VRAM. Uses the same fields as cpuVerticalScaling; units are bytes.
         :param pulumi.Input[_builtins.float] hysteresis_vs_target: Dead-band ratio around the HPA target to suppress oscillation between VPA and HPA. Example: 0.1 (10% band).
         :param pulumi.Input[_builtins.bool] live_migration_enabled: Allow live pod migration when applying recommendations without restart. Example: false.
         :param pulumi.Input[_builtins.int] loopback_period_seconds: Seconds of historical usage data considered per recommendation. Example: 86400 (24 h, default).
@@ -752,50 +752,50 @@ class WorkloadPolicy(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 allow_in_place_memory_limit_decrease: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 defragmentation_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 drift_delta_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 enable_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_pmax_protection: pulumi.Input[Optional[_builtins.bool]] = None,
-                 gpu_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 gpu_vram_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 horizontal_scaling: pulumi.Input[Optional[Union['HorizontalScalingArgsArgs', 'HorizontalScalingArgsArgsDict', 'outputs.HorizontalScalingArgs']]] = None,
-                 hysteresis_vs_target: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_cpu_startup_floor_millicores: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_heap_headroom_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_heap_optimization_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 jvm_heap_target_percentile: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_max_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_min_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 jvm_non_heap_overhead_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 jvm_prefer_container_support: pulumi.Input[Optional[_builtins.bool]] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 loopback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_vertical_scaling: pulumi.Input[Optional[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict', 'outputs.VerticalScalingArgs']]] = None,
-                 min_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 min_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_vpa_window_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 pdb_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 pmax_ratio_threshold: pulumi.Input[Optional[_builtins.float]] = None,
-                 scheduler_plugins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stability_cv_max: pulumi.Input[Optional[_builtins.float]] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_in_place_memory_limit_decrease: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 defragmentation_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 description: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 drift_delta_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 enable_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enable_pmax_protection: Optional[pulumi.Input[_builtins.bool]] = None,
+                 gpu_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 gpu_vram_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 horizontal_scaling: Optional[pulumi.Input[Union['HorizontalScalingArgsArgs', 'HorizontalScalingArgsArgsDict']]] = None,
+                 hysteresis_vs_target: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_cpu_startup_floor_millicores: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_heap_headroom_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_heap_optimization_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 jvm_heap_target_percentile: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_max_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_min_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 jvm_non_heap_overhead_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 jvm_prefer_container_support: Optional[pulumi.Input[_builtins.bool]] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 loopback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_vertical_scaling: Optional[pulumi.Input[Union['VerticalScalingArgsArgs', 'VerticalScalingArgsArgsDict']]] = None,
+                 min_change_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 min_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_vpa_window_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 pdb_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 pmax_ratio_threshold: Optional[pulumi.Input[_builtins.float]] = None,
+                 scheduler_plugins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stability_cv_max: Optional[pulumi.Input[_builtins.float]] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -930,12 +930,6 @@ class WorkloadPolicy(pulumi.CustomResource):
         __props__.__dict__["stability_cv_max"] = None
         __props__.__dict__["startup_period_seconds"] = None
         return WorkloadPolicy(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        return pulumi.runtime.exists_resource(None, 'devzero:resources:WorkloadPolicy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")

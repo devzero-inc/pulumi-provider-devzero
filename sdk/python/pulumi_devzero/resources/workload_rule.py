@@ -25,20 +25,20 @@ class WorkloadRuleArgs:
                  kind: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
                  namespace: pulumi.Input[_builtins.str],
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 auto_generate: pulumi.Input[Optional[_builtins.bool]] = None,
-                 containers: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 emergency_response: pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None):
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 auto_generate: Optional[pulumi.Input[_builtins.bool]] = None,
+                 containers: Optional[pulumi.Input[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 emergency_response: Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None):
         """
         The set of arguments for constructing a WorkloadRule resource.
 
@@ -142,164 +142,164 @@ class WorkloadRuleArgs:
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")
-    def action_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def action_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
         """
         return pulumi.get(self, "action_triggers")
 
     @action_triggers.setter
-    def action_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def action_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "action_triggers", value)
 
     @_builtins.property
     @pulumi.getter(name="autoGenerate")
-    def auto_generate(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def auto_generate(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         When true the engine generates all rule fields automatically; manual field overrides are ignored. Example: false.
         """
         return pulumi.get(self, "auto_generate")
 
     @auto_generate.setter
-    def auto_generate(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def auto_generate(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "auto_generate", value)
 
     @_builtins.property
     @pulumi.getter
-    def containers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]]:
+    def containers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]]:
         """
         Per-container resource rule configurations. When empty, workload-level rules apply to all containers.
         """
         return pulumi.get(self, "containers")
 
     @containers.setter
-    def containers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]]):
+    def containers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContainerResourceRuleConfigArgsArgs']]]]):
         pulumi.set(self, "containers", value)
 
     @_builtins.property
     @pulumi.getter(name="cooldownMinutes")
-    def cooldown_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cooldown_minutes(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum minutes between consecutive recommendation applications. Example: 60.
         """
         return pulumi.get(self, "cooldown_minutes")
 
     @cooldown_minutes.setter
-    def cooldown_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cooldown_minutes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "cooldown_minutes", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuRule")
-    def cpu_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
+    def cpu_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
         """
         CPU vertical scaling rule configuration.
         """
         return pulumi.get(self, "cpu_rule")
 
     @cpu_rule.setter
-    def cpu_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
+    def cpu_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "cpu_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="cronSchedule")
-    def cron_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cron_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
         """
         return pulumi.get(self, "cron_schedule")
 
     @cron_schedule.setter
-    def cron_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cron_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "cron_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="detectionTriggers")
-    def detection_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def detection_triggers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
         """
         return pulumi.get(self, "detection_triggers")
 
     @detection_triggers.setter
-    def detection_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def detection_triggers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "detection_triggers", value)
 
     @_builtins.property
     @pulumi.getter
-    def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def disabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "disabled")
 
     @disabled.setter
-    def disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def disabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="emergencyResponse")
-    def emergency_response(self) -> pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']]:
+    def emergency_response(self) -> Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']]:
         """
         Emergency response configuration for OOM and CPU throttle events.
         """
         return pulumi.get(self, "emergency_response")
 
     @emergency_response.setter
-    def emergency_response(self, value: pulumi.Input[Optional['EmergencyResponseConfigArgsArgs']]):
+    def emergency_response(self, value: Optional[pulumi.Input['EmergencyResponseConfigArgsArgs']]):
         pulumi.set(self, "emergency_response", value)
 
     @_builtins.property
     @pulumi.getter(name="liveMigrationEnabled")
-    def live_migration_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def live_migration_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Allow live pod migration when applying recommendations. Example: false.
         """
         return pulumi.get(self, "live_migration_enabled")
 
     @live_migration_enabled.setter
-    def live_migration_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def live_migration_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "live_migration_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="lookbackPeriodSeconds")
-    def lookback_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def lookback_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "lookback_period_seconds")
 
     @lookback_period_seconds.setter
-    def lookback_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def lookback_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "lookback_period_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryRule")
-    def memory_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
+    def memory_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
         """
         Memory vertical scaling rule configuration.
         """
         return pulumi.get(self, "memory_rule")
 
     @memory_rule.setter
-    def memory_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
+    def memory_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "memory_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="startupPeriodSeconds")
-    def startup_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def startup_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "startup_period_seconds")
 
     @startup_period_seconds.setter
-    def startup_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def startup_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "startup_period_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="useInPlaceVerticalScaling")
-    def use_in_place_vertical_scaling(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def use_in_place_vertical_scaling(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Use in-place pod vertical scaling instead of pod restarts. Example: false.
         """
         return pulumi.get(self, "use_in_place_vertical_scaling")
 
     @use_in_place_vertical_scaling.setter
-    def use_in_place_vertical_scaling(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def use_in_place_vertical_scaling(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "use_in_place_vertical_scaling", value)
 
 
@@ -309,24 +309,24 @@ class WorkloadRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 auto_generate: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 containers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict', 'outputs.ContainerResourceRuleConfigArgs']]]]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 emergency_response: pulumi.Input[Optional[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']]] = None,
-                 kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 auto_generate: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 containers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict']]]]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 emergency_response: Optional[pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']]] = None,
+                 kind: Optional[pulumi.Input[_builtins.str]] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 namespace: Optional[pulumi.Input[_builtins.str]] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
                  __props__=None):
         """
         Create a WorkloadRule resource with the given unique name, props, and options.
@@ -336,15 +336,15 @@ class WorkloadRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] action_triggers: When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
         :param pulumi.Input[_builtins.bool] auto_generate: When true the engine generates all rule fields automatically; manual field overrides are ignored. Example: false.
         :param pulumi.Input[_builtins.str] cluster_id: ID of the cluster this rule targets. Example: 'cluster-abc123'.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict', 'outputs.ContainerResourceRuleConfigArgs']]]] containers: Per-container resource rule configurations. When empty, workload-level rules apply to all containers.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict']]]] containers: Per-container resource rule configurations. When empty, workload-level rules apply to all containers.
         :param pulumi.Input[_builtins.int] cooldown_minutes: Minimum minutes between consecutive recommendation applications. Example: 60.
-        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']] cpu_rule: CPU vertical scaling rule configuration.
+        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']] cpu_rule: CPU vertical scaling rule configuration.
         :param pulumi.Input[_builtins.str] cron_schedule: Cron expression for scheduled application (5-field UTC). Example: '0 2 * * *'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] detection_triggers: Events that trigger a recommendation. Valid values: 'pod_creation', 'pod_update', 'pod_reschedule'. Example: ["pod_creation"].
-        :param pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']] emergency_response: Emergency response configuration for OOM and CPU throttle events.
+        :param pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']] emergency_response: Emergency response configuration for OOM and CPU throttle events.
         :param pulumi.Input[_builtins.str] kind: Kubernetes workload kind. One of: 'Deployment', 'StatefulSet', 'DaemonSet', 'CronJob', 'Job'. Example: 'Deployment'.
         :param pulumi.Input[_builtins.bool] live_migration_enabled: Allow live pod migration when applying recommendations. Example: false.
-        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']] memory_rule: Memory vertical scaling rule configuration.
+        :param pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']] memory_rule: Memory vertical scaling rule configuration.
         :param pulumi.Input[_builtins.str] name: Name of the Kubernetes workload. Example: 'my-api'.
         :param pulumi.Input[_builtins.str] namespace: Kubernetes namespace of the workload. Example: 'production'.
         :param pulumi.Input[_builtins.int] startup_period_seconds: Removed: no longer accepted by the API. Setting this field returns an error.
@@ -374,24 +374,24 @@ class WorkloadRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 auto_generate: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 containers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict', 'outputs.ContainerResourceRuleConfigArgs']]]]] = None,
-                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 cpu_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
-                 cron_schedule: pulumi.Input[Optional[_builtins.str]] = None,
-                 detection_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 emergency_response: pulumi.Input[Optional[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict', 'outputs.EmergencyResponseConfigArgs']]] = None,
-                 kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 live_migration_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 lookback_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_rule: pulumi.Input[Optional[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict', 'outputs.ResourceRuleConfigArgs']]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                 startup_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 use_in_place_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
+                 action_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 auto_generate: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 containers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContainerResourceRuleConfigArgsArgs', 'ContainerResourceRuleConfigArgsArgsDict']]]]] = None,
+                 cooldown_minutes: Optional[pulumi.Input[_builtins.int]] = None,
+                 cpu_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
+                 cron_schedule: Optional[pulumi.Input[_builtins.str]] = None,
+                 detection_triggers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 emergency_response: Optional[pulumi.Input[Union['EmergencyResponseConfigArgsArgs', 'EmergencyResponseConfigArgsArgsDict']]] = None,
+                 kind: Optional[pulumi.Input[_builtins.str]] = None,
+                 live_migration_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 lookback_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 memory_rule: Optional[pulumi.Input[Union['ResourceRuleConfigArgsArgs', 'ResourceRuleConfigArgsArgsDict']]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 namespace: Optional[pulumi.Input[_builtins.str]] = None,
+                 startup_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 use_in_place_vertical_scaling: Optional[pulumi.Input[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -468,12 +468,6 @@ class WorkloadRule(pulumi.CustomResource):
         __props__.__dict__["startup_period_seconds"] = None
         __props__.__dict__["use_in_place_vertical_scaling"] = None
         return WorkloadRule(resource_name, opts=opts, __props__=__props__)
-
-    @staticmethod
-    def exists(id: pulumi.Input[str],
-            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
-        __props__: dict = {}
-        return pulumi.runtime.exists_resource(None, 'devzero:resources:WorkloadRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="actionTriggers")

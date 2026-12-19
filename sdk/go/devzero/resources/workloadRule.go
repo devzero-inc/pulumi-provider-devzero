@@ -102,12 +102,6 @@ func (WorkloadRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadRuleState)(nil)).Elem()
 }
 
-// WorkloadRuleExists checks whether an existing WorkloadRule resource with the given ID exists.
-func WorkloadRuleExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *WorkloadRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("devzero:resources:WorkloadRule", id, state, "", opts...)
-}
-
 type workloadRuleArgs struct {
 	// When to apply recommendations. Valid values: 'on_detection', 'on_schedule'. Example: ["on_detection"].
 	ActionTriggers []string `pulumi:"actionTriggers"`

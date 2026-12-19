@@ -129,12 +129,6 @@ func (WorkloadOptimizationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workloadOptimizationPolicyState)(nil)).Elem()
 }
 
-// WorkloadOptimizationPolicyExists checks whether an existing WorkloadOptimizationPolicy resource with the given ID exists.
-func WorkloadOptimizationPolicyExists(ctx *pulumi.Context,
-	id pulumi.StringInput, state *WorkloadOptimizationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
-	return ctx.ExistsResource("devzero:resources:WorkloadOptimizationPolicy", id, state, "", opts...)
-}
-
 type workloadOptimizationPolicyArgs struct {
 	// Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
 	ActionTriggers []string `pulumi:"actionTriggers"`

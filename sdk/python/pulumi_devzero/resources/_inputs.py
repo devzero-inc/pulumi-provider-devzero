@@ -72,27 +72,27 @@ __all__ = [
 ]
 
 class AMISelectorTermArgsArgsDict(TypedDict):
-    alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    alias: NotRequired[pulumi.Input[_builtins.str]]
     """
     Well-known alias for the AMI family. Example: 'al2@latest' or 'bottlerocket@latest'.
     """
-    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[_builtins.str]]
     """
     Explicit AMI ID. Example: 'ami-0a1b2c3d4e5f67890'.
     """
-    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[_builtins.str]]
     """
     AMI name filter (supports wildcards). Example: 'my-org-eks-node-*'.
     """
-    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[_builtins.str]]
     """
     AWS account ID or alias that owns the AMI. Example: '123456789012' or 'amazon'.
     """
-    ssm_parameter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    ssm_parameter: NotRequired[pulumi.Input[_builtins.str]]
     """
     SSM parameter path that stores the AMI ID. Example: '/aws/service/eks/optimized-ami/1.29/amazon-linux-2/recommended/image_id'.
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Map of AWS tags used to select AMIs. Example: {"my-org/ami": "approved"}.
     """
@@ -100,12 +100,12 @@ class AMISelectorTermArgsArgsDict(TypedDict):
 @pulumi.input_type
 class AMISelectorTermArgsArgs:
     def __init__(__self__, *,
-                 alias: pulumi.Input[Optional[_builtins.str]] = None,
-                 id: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 owner: pulumi.Input[Optional[_builtins.str]] = None,
-                 ssm_parameter: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 alias: Optional[pulumi.Input[_builtins.str]] = None,
+                 id: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 owner: Optional[pulumi.Input[_builtins.str]] = None,
+                 ssm_parameter: Optional[pulumi.Input[_builtins.str]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] alias: Well-known alias for the AMI family. Example: 'al2@latest' or 'bottlerocket@latest'.
         :param pulumi.Input[_builtins.str] id: Explicit AMI ID. Example: 'ami-0a1b2c3d4e5f67890'.
@@ -129,139 +129,139 @@ class AMISelectorTermArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def alias(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Well-known alias for the AMI family. Example: 'al2@latest' or 'bottlerocket@latest'.
         """
         return pulumi.get(self, "alias")
 
     @alias.setter
-    def alias(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def alias(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "alias", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Explicit AMI ID. Example: 'ami-0a1b2c3d4e5f67890'.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         AMI name filter (supports wildcards). Example: 'my-org-eks-node-*'.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def owner(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         AWS account ID or alias that owns the AMI. Example: '123456789012' or 'amazon'.
         """
         return pulumi.get(self, "owner")
 
     @owner.setter
-    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def owner(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "owner", value)
 
     @_builtins.property
     @pulumi.getter(name="ssmParameter")
-    def ssm_parameter(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def ssm_parameter(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         SSM parameter path that stores the AMI ID. Example: '/aws/service/eks/optimized-ami/1.29/amazon-linux-2/recommended/image_id'.
         """
         return pulumi.get(self, "ssm_parameter")
 
     @ssm_parameter.setter
-    def ssm_parameter(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def ssm_parameter(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "ssm_parameter", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of AWS tags used to select AMIs. Example: {"my-org/ami": "approved"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
 
 class AWSNodeClassSpecArgsArgsDict(TypedDict):
-    ami_family: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    ami_family: NotRequired[pulumi.Input[_builtins.str]]
     """
     AMI family shorthand used when no amiSelectorTerms are specified. One of: 'AL2', 'AL2023', 'Bottlerocket', 'Windows2019', 'Windows2022'. Example: 'AL2'.
     """
-    ami_selector_terms: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AMISelectorTermArgsArgsDict']]]]]
+    ami_selector_terms: NotRequired[pulumi.Input[Sequence[pulumi.Input['AMISelectorTermArgsArgsDict']]]]
     """
     Selectors for the AMIs used to launch nodes. Example: [{alias: "al2@latest"}].
     """
-    associate_public_ip_address: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    associate_public_ip_address: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to assign a public IP address to provisioned nodes. Example: false.
     """
-    block_device_mappings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BlockDeviceMappingArgsArgsDict']]]]]
+    block_device_mappings: NotRequired[pulumi.Input[Sequence[pulumi.Input['BlockDeviceMappingArgsArgsDict']]]]
     """
     EBS block device mappings for nodes. Example: [{deviceName: "/dev/xvda", rootVolume: true, ebs: {volumeSize: "50Gi", volumeType: "gp3"}}].
     """
-    capacity_reservation_selector_terms: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgsDict']]]]]
+    capacity_reservation_selector_terms: NotRequired[pulumi.Input[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgsDict']]]]
     """
     Selectors for EC2 capacity reservations to prioritize. Example: [{tags: {"aws:ec2:fleet-id": "fleet-123"}}].
     """
-    context: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    context: NotRequired[pulumi.Input[_builtins.str]]
     """
     Additional EC2 launch template context ARN for advanced customization. Example: 'arn:aws:ec2:us-east-1:123456789012:launch-template/lt-0abc123'.
     """
-    detailed_monitoring: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    detailed_monitoring: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Enable detailed (1-minute interval) CloudWatch monitoring for instances. Example: false.
     """
-    instance_profile: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    instance_profile: NotRequired[pulumi.Input[_builtins.str]]
     """
     IAM instance profile name to use directly (alternative to Role). Example: 'KarpenterNodeInstanceProfile-my-cluster'.
     """
-    instance_store_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    instance_store_policy: NotRequired[pulumi.Input[_builtins.str]]
     """
     Policy for handling NVMe instance store volumes. One of: 'INSTANCE_STORE_POLICY_RAID0'. Example: 'INSTANCE_STORE_POLICY_RAID0'.
     """
-    kubelet: NotRequired[pulumi.Input[Optional['KubeletConfigurationArgsArgsDict']]]
+    kubelet: NotRequired[pulumi.Input['KubeletConfigurationArgsArgsDict']]
     """
     Kubelet configuration overrides applied to all nodes in this class.
     """
-    metadata_options: NotRequired[pulumi.Input[Optional['MetadataOptionsArgsArgsDict']]]
+    metadata_options: NotRequired[pulumi.Input['MetadataOptionsArgsArgsDict']]
     """
     EC2 instance metadata service (IMDS) configuration.
     """
-    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    role: NotRequired[pulumi.Input[_builtins.str]]
     """
     IAM role name assigned to nodes (Karpenter creates the instance profile). Example: 'KarpenterNodeRole-my-cluster'.
     """
-    security_group_selector_terms: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgsDict']]]]]
+    security_group_selector_terms: NotRequired[pulumi.Input[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgsDict']]]]
     """
     Selectors for security groups attached to provisioned nodes. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
     """
-    subnet_selector_terms: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SubnetSelectorTermArgsArgsDict']]]]]
+    subnet_selector_terms: NotRequired[pulumi.Input[Sequence[pulumi.Input['SubnetSelectorTermArgsArgsDict']]]]
     """
     Selectors for the subnets nodes will be launched into. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     AWS tags applied to all resources (instances, volumes, ENIs) created by this node class. Example: {"environment": "production", "team": "platform"}.
     """
-    user_data: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    user_data: NotRequired[pulumi.Input[_builtins.str]]
     """
     Custom user data script merged into the node launch template (base64 or plain text). Example: '#!/bin/bash\\necho hello'.
     """
@@ -269,22 +269,22 @@ class AWSNodeClassSpecArgsArgsDict(TypedDict):
 @pulumi.input_type
 class AWSNodeClassSpecArgsArgs:
     def __init__(__self__, *,
-                 ami_family: pulumi.Input[Optional[_builtins.str]] = None,
-                 ami_selector_terms: pulumi.Input[Optional[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]] = None,
-                 associate_public_ip_address: pulumi.Input[Optional[_builtins.bool]] = None,
-                 block_device_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]] = None,
-                 capacity_reservation_selector_terms: pulumi.Input[Optional[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]] = None,
-                 context: pulumi.Input[Optional[_builtins.str]] = None,
-                 detailed_monitoring: pulumi.Input[Optional[_builtins.bool]] = None,
-                 instance_profile: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_store_policy: pulumi.Input[Optional[_builtins.str]] = None,
-                 kubelet: pulumi.Input[Optional['KubeletConfigurationArgsArgs']] = None,
-                 metadata_options: pulumi.Input[Optional['MetadataOptionsArgsArgs']] = None,
-                 role: pulumi.Input[Optional[_builtins.str]] = None,
-                 security_group_selector_terms: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]] = None,
-                 subnet_selector_terms: pulumi.Input[Optional[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 user_data: pulumi.Input[Optional[_builtins.str]] = None):
+                 ami_family: Optional[pulumi.Input[_builtins.str]] = None,
+                 ami_selector_terms: Optional[pulumi.Input[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]] = None,
+                 associate_public_ip_address: Optional[pulumi.Input[_builtins.bool]] = None,
+                 block_device_mappings: Optional[pulumi.Input[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]] = None,
+                 capacity_reservation_selector_terms: Optional[pulumi.Input[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]] = None,
+                 context: Optional[pulumi.Input[_builtins.str]] = None,
+                 detailed_monitoring: Optional[pulumi.Input[_builtins.bool]] = None,
+                 instance_profile: Optional[pulumi.Input[_builtins.str]] = None,
+                 instance_store_policy: Optional[pulumi.Input[_builtins.str]] = None,
+                 kubelet: Optional[pulumi.Input['KubeletConfigurationArgsArgs']] = None,
+                 metadata_options: Optional[pulumi.Input['MetadataOptionsArgsArgs']] = None,
+                 role: Optional[pulumi.Input[_builtins.str]] = None,
+                 security_group_selector_terms: Optional[pulumi.Input[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]] = None,
+                 subnet_selector_terms: Optional[pulumi.Input[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 user_data: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] ami_family: AMI family shorthand used when no amiSelectorTerms are specified. One of: 'AL2', 'AL2023', 'Bottlerocket', 'Windows2019', 'Windows2022'. Example: 'AL2'.
         :param pulumi.Input[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]] ami_selector_terms: Selectors for the AMIs used to launch nodes. Example: [{alias: "al2@latest"}].
@@ -338,235 +338,235 @@ class AWSNodeClassSpecArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="amiFamily")
-    def ami_family(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def ami_family(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         AMI family shorthand used when no amiSelectorTerms are specified. One of: 'AL2', 'AL2023', 'Bottlerocket', 'Windows2019', 'Windows2022'. Example: 'AL2'.
         """
         return pulumi.get(self, "ami_family")
 
     @ami_family.setter
-    def ami_family(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def ami_family(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "ami_family", value)
 
     @_builtins.property
     @pulumi.getter(name="amiSelectorTerms")
-    def ami_selector_terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]]:
+    def ami_selector_terms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]]:
         """
         Selectors for the AMIs used to launch nodes. Example: [{alias: "al2@latest"}].
         """
         return pulumi.get(self, "ami_selector_terms")
 
     @ami_selector_terms.setter
-    def ami_selector_terms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]]):
+    def ami_selector_terms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AMISelectorTermArgsArgs']]]]):
         pulumi.set(self, "ami_selector_terms", value)
 
     @_builtins.property
     @pulumi.getter(name="associatePublicIpAddress")
-    def associate_public_ip_address(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def associate_public_ip_address(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to assign a public IP address to provisioned nodes. Example: false.
         """
         return pulumi.get(self, "associate_public_ip_address")
 
     @associate_public_ip_address.setter
-    def associate_public_ip_address(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def associate_public_ip_address(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "associate_public_ip_address", value)
 
     @_builtins.property
     @pulumi.getter(name="blockDeviceMappings")
-    def block_device_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]]:
+    def block_device_mappings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]]:
         """
         EBS block device mappings for nodes. Example: [{deviceName: "/dev/xvda", rootVolume: true, ebs: {volumeSize: "50Gi", volumeType: "gp3"}}].
         """
         return pulumi.get(self, "block_device_mappings")
 
     @block_device_mappings.setter
-    def block_device_mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]]):
+    def block_device_mappings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['BlockDeviceMappingArgsArgs']]]]):
         pulumi.set(self, "block_device_mappings", value)
 
     @_builtins.property
     @pulumi.getter(name="capacityReservationSelectorTerms")
-    def capacity_reservation_selector_terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]]:
+    def capacity_reservation_selector_terms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]]:
         """
         Selectors for EC2 capacity reservations to prioritize. Example: [{tags: {"aws:ec2:fleet-id": "fleet-123"}}].
         """
         return pulumi.get(self, "capacity_reservation_selector_terms")
 
     @capacity_reservation_selector_terms.setter
-    def capacity_reservation_selector_terms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]]):
+    def capacity_reservation_selector_terms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['CapacityReservationSelectorTermArgsArgs']]]]):
         pulumi.set(self, "capacity_reservation_selector_terms", value)
 
     @_builtins.property
     @pulumi.getter
-    def context(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def context(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Additional EC2 launch template context ARN for advanced customization. Example: 'arn:aws:ec2:us-east-1:123456789012:launch-template/lt-0abc123'.
         """
         return pulumi.get(self, "context")
 
     @context.setter
-    def context(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def context(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "context", value)
 
     @_builtins.property
     @pulumi.getter(name="detailedMonitoring")
-    def detailed_monitoring(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def detailed_monitoring(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Enable detailed (1-minute interval) CloudWatch monitoring for instances. Example: false.
         """
         return pulumi.get(self, "detailed_monitoring")
 
     @detailed_monitoring.setter
-    def detailed_monitoring(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def detailed_monitoring(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "detailed_monitoring", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceProfile")
-    def instance_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def instance_profile(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         IAM instance profile name to use directly (alternative to Role). Example: 'KarpenterNodeInstanceProfile-my-cluster'.
         """
         return pulumi.get(self, "instance_profile")
 
     @instance_profile.setter
-    def instance_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def instance_profile(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "instance_profile", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceStorePolicy")
-    def instance_store_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def instance_store_policy(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Policy for handling NVMe instance store volumes. One of: 'INSTANCE_STORE_POLICY_RAID0'. Example: 'INSTANCE_STORE_POLICY_RAID0'.
         """
         return pulumi.get(self, "instance_store_policy")
 
     @instance_store_policy.setter
-    def instance_store_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def instance_store_policy(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "instance_store_policy", value)
 
     @_builtins.property
     @pulumi.getter
-    def kubelet(self) -> pulumi.Input[Optional['KubeletConfigurationArgsArgs']]:
+    def kubelet(self) -> Optional[pulumi.Input['KubeletConfigurationArgsArgs']]:
         """
         Kubelet configuration overrides applied to all nodes in this class.
         """
         return pulumi.get(self, "kubelet")
 
     @kubelet.setter
-    def kubelet(self, value: pulumi.Input[Optional['KubeletConfigurationArgsArgs']]):
+    def kubelet(self, value: Optional[pulumi.Input['KubeletConfigurationArgsArgs']]):
         pulumi.set(self, "kubelet", value)
 
     @_builtins.property
     @pulumi.getter(name="metadataOptions")
-    def metadata_options(self) -> pulumi.Input[Optional['MetadataOptionsArgsArgs']]:
+    def metadata_options(self) -> Optional[pulumi.Input['MetadataOptionsArgsArgs']]:
         """
         EC2 instance metadata service (IMDS) configuration.
         """
         return pulumi.get(self, "metadata_options")
 
     @metadata_options.setter
-    def metadata_options(self, value: pulumi.Input[Optional['MetadataOptionsArgsArgs']]):
+    def metadata_options(self, value: Optional[pulumi.Input['MetadataOptionsArgsArgs']]):
         pulumi.set(self, "metadata_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def role(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         IAM role name assigned to nodes (Karpenter creates the instance profile). Example: 'KarpenterNodeRole-my-cluster'.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def role(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "role", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupSelectorTerms")
-    def security_group_selector_terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]]:
+    def security_group_selector_terms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]]:
         """
         Selectors for security groups attached to provisioned nodes. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
         """
         return pulumi.get(self, "security_group_selector_terms")
 
     @security_group_selector_terms.setter
-    def security_group_selector_terms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]]):
+    def security_group_selector_terms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SecurityGroupSelectorTermArgsArgs']]]]):
         pulumi.set(self, "security_group_selector_terms", value)
 
     @_builtins.property
     @pulumi.getter(name="subnetSelectorTerms")
-    def subnet_selector_terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]]:
+    def subnet_selector_terms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]]:
         """
         Selectors for the subnets nodes will be launched into. Example: [{tags: {"karpenter.sh/discovery": "my-cluster"}}].
         """
         return pulumi.get(self, "subnet_selector_terms")
 
     @subnet_selector_terms.setter
-    def subnet_selector_terms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]]):
+    def subnet_selector_terms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SubnetSelectorTermArgsArgs']]]]):
         pulumi.set(self, "subnet_selector_terms", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         AWS tags applied to all resources (instances, volumes, ENIs) created by this node class. Example: {"environment": "production", "team": "platform"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="userData")
-    def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def user_data(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Custom user data script merged into the node launch template (base64 or plain text). Example: '#!/bin/bash\\necho hello'.
         """
         return pulumi.get(self, "user_data")
 
     @user_data.setter
-    def user_data(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def user_data(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "user_data", value)
 
 
 class AzureKubeletConfigurationArgsArgsDict(TypedDict):
-    allowed_unsafe_sysctls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_unsafe_sysctls: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     Unsafe sysctl patterns permitted on nodes. Example: ["net.ipv4.*", "net.ipv6.*"].
     """
-    container_log_max_files: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    container_log_max_files: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum number of container log files to retain per container. Example: 5.
     """
-    container_log_max_size: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    container_log_max_size: NotRequired[pulumi.Input[_builtins.str]]
     """
     Maximum container log file size before rotation. Example: '10Mi'.
     """
-    cpu_cfs_quota: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    cpu_cfs_quota: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to enforce CPU CFS quota limits for containers. Example: true.
     """
-    cpu_cfs_quota_period: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    cpu_cfs_quota_period: NotRequired[pulumi.Input[_builtins.str]]
     """
     CPU CFS quota period. Example: '100ms'.
     """
-    cpu_manager_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    cpu_manager_policy: NotRequired[pulumi.Input[_builtins.str]]
     """
     CPU manager policy for CPU pinning. One of: 'none', 'static'. Example: 'static'.
     """
-    image_gc_high_threshold_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    image_gc_high_threshold_percent: NotRequired[pulumi.Input[_builtins.int]]
     """
     Disk usage % that triggers image garbage collection. Example: 85.
     """
-    image_gc_low_threshold_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    image_gc_low_threshold_percent: NotRequired[pulumi.Input[_builtins.int]]
     """
     Disk usage % at which image GC stops freeing space. Example: 70.
     """
-    pod_pids_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    pod_pids_limit: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum number of process IDs allowed per pod. Example: 1024.
     """
-    topology_manager_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    topology_manager_policy: NotRequired[pulumi.Input[_builtins.str]]
     """
     Topology manager policy for NUMA-aware workloads. One of: 'none', 'best-effort', 'restricted', 'single-numa-node'. Example: 'none'.
     """
@@ -574,16 +574,16 @@ class AzureKubeletConfigurationArgsArgsDict(TypedDict):
 @pulumi.input_type
 class AzureKubeletConfigurationArgsArgs:
     def __init__(__self__, *,
-                 allowed_unsafe_sysctls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 container_log_max_files: pulumi.Input[Optional[_builtins.int]] = None,
-                 container_log_max_size: pulumi.Input[Optional[_builtins.str]] = None,
-                 cpu_cfs_quota: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cpu_cfs_quota_period: pulumi.Input[Optional[_builtins.str]] = None,
-                 cpu_manager_policy: pulumi.Input[Optional[_builtins.str]] = None,
-                 image_gc_high_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 image_gc_low_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 pod_pids_limit: pulumi.Input[Optional[_builtins.int]] = None,
-                 topology_manager_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 allowed_unsafe_sysctls: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 container_log_max_files: Optional[pulumi.Input[_builtins.int]] = None,
+                 container_log_max_size: Optional[pulumi.Input[_builtins.str]] = None,
+                 cpu_cfs_quota: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cpu_cfs_quota_period: Optional[pulumi.Input[_builtins.str]] = None,
+                 cpu_manager_policy: Optional[pulumi.Input[_builtins.str]] = None,
+                 image_gc_high_threshold_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 image_gc_low_threshold_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 pod_pids_limit: Optional[pulumi.Input[_builtins.int]] = None,
+                 topology_manager_policy: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_unsafe_sysctls: Unsafe sysctl patterns permitted on nodes. Example: ["net.ipv4.*", "net.ipv6.*"].
         :param pulumi.Input[_builtins.int] container_log_max_files: Maximum number of container log files to retain per container. Example: 5.
@@ -619,152 +619,152 @@ class AzureKubeletConfigurationArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowedUnsafeSysctls")
-    def allowed_unsafe_sysctls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def allowed_unsafe_sysctls(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Unsafe sysctl patterns permitted on nodes. Example: ["net.ipv4.*", "net.ipv6.*"].
         """
         return pulumi.get(self, "allowed_unsafe_sysctls")
 
     @allowed_unsafe_sysctls.setter
-    def allowed_unsafe_sysctls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def allowed_unsafe_sysctls(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allowed_unsafe_sysctls", value)
 
     @_builtins.property
     @pulumi.getter(name="containerLogMaxFiles")
-    def container_log_max_files(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def container_log_max_files(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum number of container log files to retain per container. Example: 5.
         """
         return pulumi.get(self, "container_log_max_files")
 
     @container_log_max_files.setter
-    def container_log_max_files(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def container_log_max_files(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "container_log_max_files", value)
 
     @_builtins.property
     @pulumi.getter(name="containerLogMaxSize")
-    def container_log_max_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def container_log_max_size(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Maximum container log file size before rotation. Example: '10Mi'.
         """
         return pulumi.get(self, "container_log_max_size")
 
     @container_log_max_size.setter
-    def container_log_max_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def container_log_max_size(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "container_log_max_size", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuCfsQuota")
-    def cpu_cfs_quota(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def cpu_cfs_quota(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to enforce CPU CFS quota limits for containers. Example: true.
         """
         return pulumi.get(self, "cpu_cfs_quota")
 
     @cpu_cfs_quota.setter
-    def cpu_cfs_quota(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def cpu_cfs_quota(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "cpu_cfs_quota", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuCfsQuotaPeriod")
-    def cpu_cfs_quota_period(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cpu_cfs_quota_period(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         CPU CFS quota period. Example: '100ms'.
         """
         return pulumi.get(self, "cpu_cfs_quota_period")
 
     @cpu_cfs_quota_period.setter
-    def cpu_cfs_quota_period(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cpu_cfs_quota_period(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "cpu_cfs_quota_period", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuManagerPolicy")
-    def cpu_manager_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cpu_manager_policy(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         CPU manager policy for CPU pinning. One of: 'none', 'static'. Example: 'static'.
         """
         return pulumi.get(self, "cpu_manager_policy")
 
     @cpu_manager_policy.setter
-    def cpu_manager_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cpu_manager_policy(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "cpu_manager_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="imageGcHighThresholdPercent")
-    def image_gc_high_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def image_gc_high_threshold_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Disk usage % that triggers image garbage collection. Example: 85.
         """
         return pulumi.get(self, "image_gc_high_threshold_percent")
 
     @image_gc_high_threshold_percent.setter
-    def image_gc_high_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def image_gc_high_threshold_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "image_gc_high_threshold_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="imageGcLowThresholdPercent")
-    def image_gc_low_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def image_gc_low_threshold_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Disk usage % at which image GC stops freeing space. Example: 70.
         """
         return pulumi.get(self, "image_gc_low_threshold_percent")
 
     @image_gc_low_threshold_percent.setter
-    def image_gc_low_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def image_gc_low_threshold_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "image_gc_low_threshold_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="podPidsLimit")
-    def pod_pids_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def pod_pids_limit(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum number of process IDs allowed per pod. Example: 1024.
         """
         return pulumi.get(self, "pod_pids_limit")
 
     @pod_pids_limit.setter
-    def pod_pids_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def pod_pids_limit(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "pod_pids_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="topologyManagerPolicy")
-    def topology_manager_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def topology_manager_policy(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Topology manager policy for NUMA-aware workloads. One of: 'none', 'best-effort', 'restricted', 'single-numa-node'. Example: 'none'.
         """
         return pulumi.get(self, "topology_manager_policy")
 
     @topology_manager_policy.setter
-    def topology_manager_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def topology_manager_policy(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "topology_manager_policy", value)
 
 
 class AzureNodeClassSpecArgsArgsDict(TypedDict):
-    fips_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    fips_mode: NotRequired[pulumi.Input[_builtins.str]]
     """
     FIPS 140-2 compliance mode for the node. One of: 'Enabled', 'Disabled'. Example: 'Disabled'.
     """
-    image_family: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    image_family: NotRequired[pulumi.Input[_builtins.str]]
     """
     Azure node image family. One of: 'AzureLinux', 'Ubuntu2204'. Example: 'AzureLinux'.
     """
-    image_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    kubelet: NotRequired[pulumi.Input[Optional['AzureKubeletConfigurationArgsArgsDict']]]
+    image_version: NotRequired[pulumi.Input[_builtins.str]]
+    kubelet: NotRequired[pulumi.Input['AzureKubeletConfigurationArgsArgsDict']]
     """
     Kubelet configuration overrides for Azure nodes.
     """
-    max_pods: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_pods: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum pods per node, overrides the AKS cluster default. Example: 110.
     """
-    os_disk_size_gb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    os_disk_size_gb: NotRequired[pulumi.Input[_builtins.int]]
     """
     OS disk size in GB. Example: 128.
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Azure tags applied to all resources created by this node class. Example: {"environment": "production"}.
     """
-    vnet_subnet_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    vnet_subnet_id: NotRequired[pulumi.Input[_builtins.str]]
     """
     Azure VNet subnet resource ID where nodes will be placed. Example: '/subscriptions/sub-id/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/nodesubnet'.
     """
@@ -772,14 +772,14 @@ class AzureNodeClassSpecArgsArgsDict(TypedDict):
 @pulumi.input_type
 class AzureNodeClassSpecArgsArgs:
     def __init__(__self__, *,
-                 fips_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 image_family: pulumi.Input[Optional[_builtins.str]] = None,
-                 image_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 kubelet: pulumi.Input[Optional['AzureKubeletConfigurationArgsArgs']] = None,
-                 max_pods: pulumi.Input[Optional[_builtins.int]] = None,
-                 os_disk_size_gb: pulumi.Input[Optional[_builtins.int]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 vnet_subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 fips_mode: Optional[pulumi.Input[_builtins.str]] = None,
+                 image_family: Optional[pulumi.Input[_builtins.str]] = None,
+                 image_version: Optional[pulumi.Input[_builtins.str]] = None,
+                 kubelet: Optional[pulumi.Input['AzureKubeletConfigurationArgsArgs']] = None,
+                 max_pods: Optional[pulumi.Input[_builtins.int]] = None,
+                 os_disk_size_gb: Optional[pulumi.Input[_builtins.int]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 vnet_subnet_id: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] fips_mode: FIPS 140-2 compliance mode for the node. One of: 'Enabled', 'Disabled'. Example: 'Disabled'.
         :param pulumi.Input[_builtins.str] image_family: Azure node image family. One of: 'AzureLinux', 'Ubuntu2204'. Example: 'AzureLinux'.
@@ -808,132 +808,132 @@ class AzureNodeClassSpecArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="fipsMode")
-    def fips_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def fips_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         FIPS 140-2 compliance mode for the node. One of: 'Enabled', 'Disabled'. Example: 'Disabled'.
         """
         return pulumi.get(self, "fips_mode")
 
     @fips_mode.setter
-    def fips_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def fips_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "fips_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="imageFamily")
-    def image_family(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def image_family(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Azure node image family. One of: 'AzureLinux', 'Ubuntu2204'. Example: 'AzureLinux'.
         """
         return pulumi.get(self, "image_family")
 
     @image_family.setter
-    def image_family(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def image_family(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "image_family", value)
 
     @_builtins.property
     @pulumi.getter(name="imageVersion")
-    def image_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def image_version(self) -> Optional[pulumi.Input[_builtins.str]]:
         return pulumi.get(self, "image_version")
 
     @image_version.setter
-    def image_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def image_version(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "image_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def kubelet(self) -> pulumi.Input[Optional['AzureKubeletConfigurationArgsArgs']]:
+    def kubelet(self) -> Optional[pulumi.Input['AzureKubeletConfigurationArgsArgs']]:
         """
         Kubelet configuration overrides for Azure nodes.
         """
         return pulumi.get(self, "kubelet")
 
     @kubelet.setter
-    def kubelet(self, value: pulumi.Input[Optional['AzureKubeletConfigurationArgsArgs']]):
+    def kubelet(self, value: Optional[pulumi.Input['AzureKubeletConfigurationArgsArgs']]):
         pulumi.set(self, "kubelet", value)
 
     @_builtins.property
     @pulumi.getter(name="maxPods")
-    def max_pods(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_pods(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum pods per node, overrides the AKS cluster default. Example: 110.
         """
         return pulumi.get(self, "max_pods")
 
     @max_pods.setter
-    def max_pods(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_pods(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_pods", value)
 
     @_builtins.property
     @pulumi.getter(name="osDiskSizeGb")
-    def os_disk_size_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def os_disk_size_gb(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         OS disk size in GB. Example: 128.
         """
         return pulumi.get(self, "os_disk_size_gb")
 
     @os_disk_size_gb.setter
-    def os_disk_size_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def os_disk_size_gb(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "os_disk_size_gb", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Azure tags applied to all resources created by this node class. Example: {"environment": "production"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="vnetSubnetId")
-    def vnet_subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def vnet_subnet_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Azure VNet subnet resource ID where nodes will be placed. Example: '/subscriptions/sub-id/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/nodesubnet'.
         """
         return pulumi.get(self, "vnet_subnet_id")
 
     @vnet_subnet_id.setter
-    def vnet_subnet_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def vnet_subnet_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "vnet_subnet_id", value)
 
 
 class BlockDeviceArgsArgsDict(TypedDict):
-    delete_on_termination: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    delete_on_termination: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to delete the EBS volume when the instance terminates. Example: true.
     """
-    encrypted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    encrypted: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to encrypt the EBS volume. Example: true.
     """
-    iops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    iops: NotRequired[pulumi.Input[_builtins.int]]
     """
     IOPS to provision for io1/io2 volume types. Example: 3000.
     """
-    kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kms_key_id: NotRequired[pulumi.Input[_builtins.str]]
     """
     KMS key ID or ARN used to encrypt the volume. Example: 'arn:aws:kms:us-east-1:123456789012:key/mrk-abc123'.
     """
-    snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    snapshot_id: NotRequired[pulumi.Input[_builtins.str]]
     """
     EBS snapshot ID to restore the volume from. Example: 'snap-0a1b2c3d4e5f'.
     """
-    throughput: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    throughput: NotRequired[pulumi.Input[_builtins.int]]
     """
     Throughput in MiB/s for gp3 volumes (125-1000). Example: 125.
     """
-    volume_initialization_rate: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    volume_initialization_rate: NotRequired[pulumi.Input[_builtins.int]]
     """
     Rate in MiB/s for initializing volumes from snapshots. Example: 300.
     """
-    volume_size: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    volume_size: NotRequired[pulumi.Input[_builtins.str]]
     """
     Volume size with unit suffix. Example: '20Gi'.
     """
-    volume_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    volume_type: NotRequired[pulumi.Input[_builtins.str]]
     """
     EBS volume type. One of: 'gp2', 'gp3', 'io1', 'io2', 'st1', 'sc1'. Example: 'gp3'.
     """
@@ -941,15 +941,15 @@ class BlockDeviceArgsArgsDict(TypedDict):
 @pulumi.input_type
 class BlockDeviceArgsArgs:
     def __init__(__self__, *,
-                 delete_on_termination: pulumi.Input[Optional[_builtins.bool]] = None,
-                 encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 iops: pulumi.Input[Optional[_builtins.int]] = None,
-                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 throughput: pulumi.Input[Optional[_builtins.int]] = None,
-                 volume_initialization_rate: pulumi.Input[Optional[_builtins.int]] = None,
-                 volume_size: pulumi.Input[Optional[_builtins.str]] = None,
-                 volume_type: pulumi.Input[Optional[_builtins.str]] = None):
+                 delete_on_termination: Optional[pulumi.Input[_builtins.bool]] = None,
+                 encrypted: Optional[pulumi.Input[_builtins.bool]] = None,
+                 iops: Optional[pulumi.Input[_builtins.int]] = None,
+                 kms_key_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 snapshot_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 throughput: Optional[pulumi.Input[_builtins.int]] = None,
+                 volume_initialization_rate: Optional[pulumi.Input[_builtins.int]] = None,
+                 volume_size: Optional[pulumi.Input[_builtins.str]] = None,
+                 volume_type: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] delete_on_termination: Whether to delete the EBS volume when the instance terminates. Example: true.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to encrypt the EBS volume. Example: true.
@@ -982,123 +982,123 @@ class BlockDeviceArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="deleteOnTermination")
-    def delete_on_termination(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def delete_on_termination(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to delete the EBS volume when the instance terminates. Example: true.
         """
         return pulumi.get(self, "delete_on_termination")
 
     @delete_on_termination.setter
-    def delete_on_termination(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def delete_on_termination(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "delete_on_termination", value)
 
     @_builtins.property
     @pulumi.getter
-    def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def encrypted(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to encrypt the EBS volume. Example: true.
         """
         return pulumi.get(self, "encrypted")
 
     @encrypted.setter
-    def encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def encrypted(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "encrypted", value)
 
     @_builtins.property
     @pulumi.getter
-    def iops(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def iops(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         IOPS to provision for io1/io2 volume types. Example: 3000.
         """
         return pulumi.get(self, "iops")
 
     @iops.setter
-    def iops(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def iops(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "iops", value)
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
-    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def kms_key_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         KMS key ID or ARN used to encrypt the volume. Example: 'arn:aws:kms:us-east-1:123456789012:key/mrk-abc123'.
         """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
-    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def kms_key_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter(name="snapshotId")
-    def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def snapshot_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         EBS snapshot ID to restore the volume from. Example: 'snap-0a1b2c3d4e5f'.
         """
         return pulumi.get(self, "snapshot_id")
 
     @snapshot_id.setter
-    def snapshot_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def snapshot_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "snapshot_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def throughput(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def throughput(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Throughput in MiB/s for gp3 volumes (125-1000). Example: 125.
         """
         return pulumi.get(self, "throughput")
 
     @throughput.setter
-    def throughput(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def throughput(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "throughput", value)
 
     @_builtins.property
     @pulumi.getter(name="volumeInitializationRate")
-    def volume_initialization_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def volume_initialization_rate(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Rate in MiB/s for initializing volumes from snapshots. Example: 300.
         """
         return pulumi.get(self, "volume_initialization_rate")
 
     @volume_initialization_rate.setter
-    def volume_initialization_rate(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def volume_initialization_rate(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "volume_initialization_rate", value)
 
     @_builtins.property
     @pulumi.getter(name="volumeSize")
-    def volume_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def volume_size(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Volume size with unit suffix. Example: '20Gi'.
         """
         return pulumi.get(self, "volume_size")
 
     @volume_size.setter
-    def volume_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def volume_size(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "volume_size", value)
 
     @_builtins.property
     @pulumi.getter(name="volumeType")
-    def volume_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def volume_type(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         EBS volume type. One of: 'gp2', 'gp3', 'io1', 'io2', 'st1', 'sc1'. Example: 'gp3'.
         """
         return pulumi.get(self, "volume_type")
 
     @volume_type.setter
-    def volume_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def volume_type(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "volume_type", value)
 
 
 class BlockDeviceMappingArgsArgsDict(TypedDict):
-    device_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    device_name: NotRequired[pulumi.Input[_builtins.str]]
     """
     Device name to map the volume to. Example: '/dev/xvda' (root on AL2), '/dev/sdb' (data volume).
     """
-    ebs: NotRequired[pulumi.Input[Optional['BlockDeviceArgsArgsDict']]]
+    ebs: NotRequired[pulumi.Input['BlockDeviceArgsArgsDict']]
     """
     EBS volume configuration for this device mapping.
     """
-    root_volume: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    root_volume: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether this mapping is for the root (boot) volume. Example: true.
     """
@@ -1106,9 +1106,9 @@ class BlockDeviceMappingArgsArgsDict(TypedDict):
 @pulumi.input_type
 class BlockDeviceMappingArgsArgs:
     def __init__(__self__, *,
-                 device_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 ebs: pulumi.Input[Optional['BlockDeviceArgsArgs']] = None,
-                 root_volume: pulumi.Input[Optional[_builtins.bool]] = None):
+                 device_name: Optional[pulumi.Input[_builtins.str]] = None,
+                 ebs: Optional[pulumi.Input['BlockDeviceArgsArgs']] = None,
+                 root_volume: Optional[pulumi.Input[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] device_name: Device name to map the volume to. Example: '/dev/xvda' (root on AL2), '/dev/sdb' (data volume).
         :param pulumi.Input['BlockDeviceArgsArgs'] ebs: EBS volume configuration for this device mapping.
@@ -1123,51 +1123,51 @@ class BlockDeviceMappingArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="deviceName")
-    def device_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def device_name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Device name to map the volume to. Example: '/dev/xvda' (root on AL2), '/dev/sdb' (data volume).
         """
         return pulumi.get(self, "device_name")
 
     @device_name.setter
-    def device_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def device_name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "device_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def ebs(self) -> pulumi.Input[Optional['BlockDeviceArgsArgs']]:
+    def ebs(self) -> Optional[pulumi.Input['BlockDeviceArgsArgs']]:
         """
         EBS volume configuration for this device mapping.
         """
         return pulumi.get(self, "ebs")
 
     @ebs.setter
-    def ebs(self, value: pulumi.Input[Optional['BlockDeviceArgsArgs']]):
+    def ebs(self, value: Optional[pulumi.Input['BlockDeviceArgsArgs']]):
         pulumi.set(self, "ebs", value)
 
     @_builtins.property
     @pulumi.getter(name="rootVolume")
-    def root_volume(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def root_volume(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether this mapping is for the root (boot) volume. Example: true.
         """
         return pulumi.get(self, "root_volume")
 
     @root_volume.setter
-    def root_volume(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def root_volume(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "root_volume", value)
 
 
 class CapacityReservationSelectorTermArgsArgsDict(TypedDict):
-    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[_builtins.str]]
     """
     Explicit capacity reservation ID. Example: 'cr-0a1b2c3d4e5f'.
     """
-    owner_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_id: NotRequired[pulumi.Input[_builtins.str]]
     """
     AWS account ID that owns the capacity reservation. Example: '123456789012'.
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Map of AWS tags used to select capacity reservations. Example: {"aws:ec2:fleet-id": "fleet-123"}.
     """
@@ -1175,9 +1175,9 @@ class CapacityReservationSelectorTermArgsArgsDict(TypedDict):
 @pulumi.input_type
 class CapacityReservationSelectorTermArgsArgs:
     def __init__(__self__, *,
-                 id: pulumi.Input[Optional[_builtins.str]] = None,
-                 owner_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 id: Optional[pulumi.Input[_builtins.str]] = None,
+                 owner_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] id: Explicit capacity reservation ID. Example: 'cr-0a1b2c3d4e5f'.
         :param pulumi.Input[_builtins.str] owner_id: AWS account ID that owns the capacity reservation. Example: '123456789012'.
@@ -1192,38 +1192,38 @@ class CapacityReservationSelectorTermArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Explicit capacity reservation ID. Example: 'cr-0a1b2c3d4e5f'.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerId")
-    def owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def owner_id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         AWS account ID that owns the capacity reservation. Example: '123456789012'.
         """
         return pulumi.get(self, "owner_id")
 
     @owner_id.setter
-    def owner_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def owner_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "owner_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of AWS tags used to select capacity reservations. Example: {"aws:ec2:fleet-id": "fleet-123"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
 
@@ -1232,15 +1232,15 @@ class ContainerResourceRuleConfigArgsArgsDict(TypedDict):
     """
     Name of the container this config applies to. Example: 'main'.
     """
-    cpu_rule: NotRequired[pulumi.Input[Optional['ResourceRuleConfigArgsArgsDict']]]
+    cpu_rule: NotRequired[pulumi.Input['ResourceRuleConfigArgsArgsDict']]
     """
     CPU resource rule for this container.
     """
-    gpu_rule: NotRequired[pulumi.Input[Optional['ResourceRuleConfigArgsArgsDict']]]
+    gpu_rule: NotRequired[pulumi.Input['ResourceRuleConfigArgsArgsDict']]
     """
     GPU resource rule for this container.
     """
-    memory_rule: NotRequired[pulumi.Input[Optional['ResourceRuleConfigArgsArgsDict']]]
+    memory_rule: NotRequired[pulumi.Input['ResourceRuleConfigArgsArgsDict']]
     """
     Memory resource rule for this container.
     """
@@ -1249,9 +1249,9 @@ class ContainerResourceRuleConfigArgsArgsDict(TypedDict):
 class ContainerResourceRuleConfigArgsArgs:
     def __init__(__self__, *,
                  container_name: pulumi.Input[_builtins.str],
-                 cpu_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
-                 gpu_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None,
-                 memory_rule: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']] = None):
+                 cpu_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
+                 gpu_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None,
+                 memory_rule: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] container_name: Name of the container this config applies to. Example: 'main'.
         :param pulumi.Input['ResourceRuleConfigArgsArgs'] cpu_rule: CPU resource rule for this container.
@@ -1280,55 +1280,55 @@ class ContainerResourceRuleConfigArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="cpuRule")
-    def cpu_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
+    def cpu_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
         """
         CPU resource rule for this container.
         """
         return pulumi.get(self, "cpu_rule")
 
     @cpu_rule.setter
-    def cpu_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
+    def cpu_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "cpu_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuRule")
-    def gpu_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
+    def gpu_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
         """
         GPU resource rule for this container.
         """
         return pulumi.get(self, "gpu_rule")
 
     @gpu_rule.setter
-    def gpu_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
+    def gpu_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "gpu_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryRule")
-    def memory_rule(self) -> pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]:
+    def memory_rule(self) -> Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]:
         """
         Memory resource rule for this container.
         """
         return pulumi.get(self, "memory_rule")
 
     @memory_rule.setter
-    def memory_rule(self, value: pulumi.Input[Optional['ResourceRuleConfigArgsArgs']]):
+    def memory_rule(self, value: Optional[pulumi.Input['ResourceRuleConfigArgsArgs']]):
         pulumi.set(self, "memory_rule", value)
 
 
 class DisruptionBudgetArgsArgsDict(TypedDict):
-    duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    duration: NotRequired[pulumi.Input[_builtins.str]]
     """
     How long the budget window stays active after the cron fires. Example: '8h'.
     """
-    nodes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    nodes: NotRequired[pulumi.Input[_builtins.str]]
     """
     Maximum nodes that may be disrupted simultaneously, as an absolute count or percentage. Example: '10%' or '5'.
     """
-    reasons: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    reasons: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     Disruption reasons this budget applies to. Valid values: 'Underutilized', 'Empty', 'Drifted'. Example: ["Underutilized", "Empty"].
     """
-    schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schedule: NotRequired[pulumi.Input[_builtins.str]]
     """
     Cron schedule (5-field UTC) during which this budget is active. Example: '0 9 * * mon-fri' (weekday business hours).
     """
@@ -1336,10 +1336,10 @@ class DisruptionBudgetArgsArgsDict(TypedDict):
 @pulumi.input_type
 class DisruptionBudgetArgsArgs:
     def __init__(__self__, *,
-                 duration: pulumi.Input[Optional[_builtins.str]] = None,
-                 nodes: pulumi.Input[Optional[_builtins.str]] = None,
-                 reasons: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 schedule: pulumi.Input[Optional[_builtins.str]] = None):
+                 duration: Optional[pulumi.Input[_builtins.str]] = None,
+                 nodes: Optional[pulumi.Input[_builtins.str]] = None,
+                 reasons: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 schedule: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] duration: How long the budget window stays active after the cron fires. Example: '8h'.
         :param pulumi.Input[_builtins.str] nodes: Maximum nodes that may be disrupted simultaneously, as an absolute count or percentage. Example: '10%' or '5'.
@@ -1357,75 +1357,75 @@ class DisruptionBudgetArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def duration(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         How long the budget window stays active after the cron fires. Example: '8h'.
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def duration(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def nodes(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def nodes(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Maximum nodes that may be disrupted simultaneously, as an absolute count or percentage. Example: '10%' or '5'.
         """
         return pulumi.get(self, "nodes")
 
     @nodes.setter
-    def nodes(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def nodes(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "nodes", value)
 
     @_builtins.property
     @pulumi.getter
-    def reasons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def reasons(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Disruption reasons this budget applies to. Valid values: 'Underutilized', 'Empty', 'Drifted'. Example: ["Underutilized", "Empty"].
         """
         return pulumi.get(self, "reasons")
 
     @reasons.setter
-    def reasons(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def reasons(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "reasons", value)
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Cron schedule (5-field UTC) during which this budget is active. Example: '0 9 * * mon-fri' (weekday business hours).
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "schedule", value)
 
 
 class DisruptionPolicyArgsArgsDict(TypedDict):
-    budgets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DisruptionBudgetArgsArgsDict']]]]]
+    budgets: NotRequired[pulumi.Input[Sequence[pulumi.Input['DisruptionBudgetArgsArgsDict']]]]
     """
     Disruption budgets controlling how many nodes can be disrupted simultaneously. Example: [{reasons: ["Underutilized"], nodes: "10%"}].
     """
-    consolidate_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    consolidate_after: NotRequired[pulumi.Input[_builtins.str]]
     """
     Duration to wait after a node becomes empty before consolidating. Example: '30s'.
     """
-    consolidation_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    consolidation_policy: NotRequired[pulumi.Input[_builtins.str]]
     """
     When to consolidate nodes. One of: 'WhenEmpty', 'WhenEmptyOrUnderutilized'. Example: 'WhenEmptyOrUnderutilized'.
     """
-    expire_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    expire_after: NotRequired[pulumi.Input[_builtins.str]]
     """
     Duration after which provisioned nodes are replaced regardless of load. Example: '720h' (30 days).
     """
-    termination_grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    termination_grace_period_seconds: NotRequired[pulumi.Input[_builtins.int]]
     """
     Grace period in seconds before forcefully terminating a draining node. Example: 600.
     """
-    ttl_seconds_after_empty: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    ttl_seconds_after_empty: NotRequired[pulumi.Input[_builtins.int]]
     """
     Seconds before an empty node is terminated (deprecated; prefer consolidateAfter). Example: 30.
     """
@@ -1433,12 +1433,12 @@ class DisruptionPolicyArgsArgsDict(TypedDict):
 @pulumi.input_type
 class DisruptionPolicyArgsArgs:
     def __init__(__self__, *,
-                 budgets: pulumi.Input[Optional[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]] = None,
-                 consolidate_after: pulumi.Input[Optional[_builtins.str]] = None,
-                 consolidation_policy: pulumi.Input[Optional[_builtins.str]] = None,
-                 expire_after: pulumi.Input[Optional[_builtins.str]] = None,
-                 termination_grace_period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 ttl_seconds_after_empty: pulumi.Input[Optional[_builtins.int]] = None):
+                 budgets: Optional[pulumi.Input[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]] = None,
+                 consolidate_after: Optional[pulumi.Input[_builtins.str]] = None,
+                 consolidation_policy: Optional[pulumi.Input[_builtins.str]] = None,
+                 expire_after: Optional[pulumi.Input[_builtins.str]] = None,
+                 termination_grace_period_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 ttl_seconds_after_empty: Optional[pulumi.Input[_builtins.int]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]] budgets: Disruption budgets controlling how many nodes can be disrupted simultaneously. Example: [{reasons: ["Underutilized"], nodes: "10%"}].
         :param pulumi.Input[_builtins.str] consolidate_after: Duration to wait after a node becomes empty before consolidating. Example: '30s'.
@@ -1462,103 +1462,103 @@ class DisruptionPolicyArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def budgets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]]:
+    def budgets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]]:
         """
         Disruption budgets controlling how many nodes can be disrupted simultaneously. Example: [{reasons: ["Underutilized"], nodes: "10%"}].
         """
         return pulumi.get(self, "budgets")
 
     @budgets.setter
-    def budgets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]]):
+    def budgets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['DisruptionBudgetArgsArgs']]]]):
         pulumi.set(self, "budgets", value)
 
     @_builtins.property
     @pulumi.getter(name="consolidateAfter")
-    def consolidate_after(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def consolidate_after(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Duration to wait after a node becomes empty before consolidating. Example: '30s'.
         """
         return pulumi.get(self, "consolidate_after")
 
     @consolidate_after.setter
-    def consolidate_after(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def consolidate_after(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "consolidate_after", value)
 
     @_builtins.property
     @pulumi.getter(name="consolidationPolicy")
-    def consolidation_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def consolidation_policy(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         When to consolidate nodes. One of: 'WhenEmpty', 'WhenEmptyOrUnderutilized'. Example: 'WhenEmptyOrUnderutilized'.
         """
         return pulumi.get(self, "consolidation_policy")
 
     @consolidation_policy.setter
-    def consolidation_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def consolidation_policy(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "consolidation_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="expireAfter")
-    def expire_after(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def expire_after(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Duration after which provisioned nodes are replaced regardless of load. Example: '720h' (30 days).
         """
         return pulumi.get(self, "expire_after")
 
     @expire_after.setter
-    def expire_after(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def expire_after(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "expire_after", value)
 
     @_builtins.property
     @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def termination_grace_period_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Grace period in seconds before forcefully terminating a draining node. Example: 600.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
     @termination_grace_period_seconds.setter
-    def termination_grace_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def termination_grace_period_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "termination_grace_period_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="ttlSecondsAfterEmpty")
-    def ttl_seconds_after_empty(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def ttl_seconds_after_empty(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Seconds before an empty node is terminated (deprecated; prefer consolidateAfter). Example: 30.
         """
         return pulumi.get(self, "ttl_seconds_after_empty")
 
     @ttl_seconds_after_empty.setter
-    def ttl_seconds_after_empty(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def ttl_seconds_after_empty(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "ttl_seconds_after_empty", value)
 
 
 class EmergencyResponseConfigArgsArgsDict(TypedDict):
-    cpu_throttling_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    cpu_throttling_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     React to CPU throttling by increasing CPU request. Example: true.
     """
-    cpu_throttling_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    cpu_throttling_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied to CPU request on throttle reaction. Example: 1.5.
     """
-    cpu_throttling_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    cpu_throttling_threshold: NotRequired[pulumi.Input[_builtins.float]]
     """
     Throttle ratio threshold that triggers a reaction (0-1). Example: 0.8.
     """
-    oom_cooldown_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    oom_cooldown_seconds: NotRequired[pulumi.Input[_builtins.int]]
     """
     Seconds to wait between OOM reactions. Example: 60.
     """
-    oom_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    oom_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     React to OOM kills by increasing memory. Example: true.
     """
-    oom_max_reactions: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    oom_max_reactions: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum number of OOM reactions before giving up. Example: 3.
     """
-    oom_memory_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    oom_memory_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied to memory on OOM. Example: 2.0.
     """
@@ -1566,13 +1566,13 @@ class EmergencyResponseConfigArgsArgsDict(TypedDict):
 @pulumi.input_type
 class EmergencyResponseConfigArgsArgs:
     def __init__(__self__, *,
-                 cpu_throttling_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cpu_throttling_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 cpu_throttling_threshold: pulumi.Input[Optional[_builtins.float]] = None,
-                 oom_cooldown_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 oom_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 oom_max_reactions: pulumi.Input[Optional[_builtins.int]] = None,
-                 oom_memory_multiplier: pulumi.Input[Optional[_builtins.float]] = None):
+                 cpu_throttling_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 cpu_throttling_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 cpu_throttling_threshold: Optional[pulumi.Input[_builtins.float]] = None,
+                 oom_cooldown_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 oom_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 oom_max_reactions: Optional[pulumi.Input[_builtins.int]] = None,
+                 oom_memory_multiplier: Optional[pulumi.Input[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.bool] cpu_throttling_enabled: React to CPU throttling by increasing CPU request. Example: true.
         :param pulumi.Input[_builtins.float] cpu_throttling_multiplier: Multiplier applied to CPU request on throttle reaction. Example: 1.5.
@@ -1599,119 +1599,119 @@ class EmergencyResponseConfigArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="cpuThrottlingEnabled")
-    def cpu_throttling_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def cpu_throttling_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         React to CPU throttling by increasing CPU request. Example: true.
         """
         return pulumi.get(self, "cpu_throttling_enabled")
 
     @cpu_throttling_enabled.setter
-    def cpu_throttling_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def cpu_throttling_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "cpu_throttling_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuThrottlingMultiplier")
-    def cpu_throttling_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def cpu_throttling_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied to CPU request on throttle reaction. Example: 1.5.
         """
         return pulumi.get(self, "cpu_throttling_multiplier")
 
     @cpu_throttling_multiplier.setter
-    def cpu_throttling_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def cpu_throttling_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "cpu_throttling_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuThrottlingThreshold")
-    def cpu_throttling_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def cpu_throttling_threshold(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Throttle ratio threshold that triggers a reaction (0-1). Example: 0.8.
         """
         return pulumi.get(self, "cpu_throttling_threshold")
 
     @cpu_throttling_threshold.setter
-    def cpu_throttling_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def cpu_throttling_threshold(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "cpu_throttling_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="oomCooldownSeconds")
-    def oom_cooldown_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def oom_cooldown_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Seconds to wait between OOM reactions. Example: 60.
         """
         return pulumi.get(self, "oom_cooldown_seconds")
 
     @oom_cooldown_seconds.setter
-    def oom_cooldown_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def oom_cooldown_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "oom_cooldown_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="oomEnabled")
-    def oom_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def oom_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         React to OOM kills by increasing memory. Example: true.
         """
         return pulumi.get(self, "oom_enabled")
 
     @oom_enabled.setter
-    def oom_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def oom_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "oom_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="oomMaxReactions")
-    def oom_max_reactions(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def oom_max_reactions(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum number of OOM reactions before giving up. Example: 3.
         """
         return pulumi.get(self, "oom_max_reactions")
 
     @oom_max_reactions.setter
-    def oom_max_reactions(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def oom_max_reactions(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "oom_max_reactions", value)
 
     @_builtins.property
     @pulumi.getter(name="oomMemoryMultiplier")
-    def oom_memory_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def oom_memory_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied to memory on OOM. Example: 2.0.
         """
         return pulumi.get(self, "oom_memory_multiplier")
 
     @oom_memory_multiplier.setter
-    def oom_memory_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def oom_memory_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "oom_memory_multiplier", value)
 
 
 class HorizontalScalingArgsArgsDict(TypedDict):
-    composite_formula: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    composite_formula: NotRequired[pulumi.Input[_builtins.str]]
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Enable horizontal (replica) scaling. Example: true.
     """
-    max_replica_change_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_replica_change_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Maximum percentage change in replica count per recommendation cycle. Example: 50.0 allows up to 50% change.
     """
-    max_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_replicas: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum number of replicas to scale up to. Example: 10.
     """
-    min_data_points: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_data_points: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum data points required before a recommendation is emitted. Example: 20.
     """
-    min_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_replicas: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum number of replicas to maintain. Example: 2.
     """
-    network_target_throughput_bytes_per_sec: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    primary_metric: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_target_throughput_bytes_per_sec: NotRequired[pulumi.Input[_builtins.int]]
+    primary_metric: NotRequired[pulumi.Input[_builtins.str]]
     """
     Primary metric for HPA decisions. One of: 'cpu', 'memory', 'gpu', 'network_ingress', 'network_egress'. Example: 'cpu'.
     """
-    scale_down_cooldown_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    target_memory_utilization: NotRequired[pulumi.Input[Optional[_builtins.float]]]
-    target_utilization: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    scale_down_cooldown_seconds: NotRequired[pulumi.Input[_builtins.int]]
+    target_memory_utilization: NotRequired[pulumi.Input[_builtins.float]]
+    target_utilization: NotRequired[pulumi.Input[_builtins.float]]
     """
     Target utilization ratio (0-1) for the primary metric. Example: 0.7 targets 70% utilization.
     """
@@ -1719,17 +1719,17 @@ class HorizontalScalingArgsArgsDict(TypedDict):
 @pulumi.input_type
 class HorizontalScalingArgsArgs:
     def __init__(__self__, *,
-                 composite_formula: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 max_replica_change_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 max_replicas: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_replicas: pulumi.Input[Optional[_builtins.int]] = None,
-                 network_target_throughput_bytes_per_sec: pulumi.Input[Optional[_builtins.int]] = None,
-                 primary_metric: pulumi.Input[Optional[_builtins.str]] = None,
-                 scale_down_cooldown_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 target_memory_utilization: pulumi.Input[Optional[_builtins.float]] = None,
-                 target_utilization: pulumi.Input[Optional[_builtins.float]] = None):
+                 composite_formula: Optional[pulumi.Input[_builtins.str]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 max_replica_change_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 max_replicas: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_replicas: Optional[pulumi.Input[_builtins.int]] = None,
+                 network_target_throughput_bytes_per_sec: Optional[pulumi.Input[_builtins.int]] = None,
+                 primary_metric: Optional[pulumi.Input[_builtins.str]] = None,
+                 scale_down_cooldown_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 target_memory_utilization: Optional[pulumi.Input[_builtins.float]] = None,
+                 target_utilization: Optional[pulumi.Input[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable horizontal (replica) scaling. Example: true.
         :param pulumi.Input[_builtins.float] max_replica_change_percent: Maximum percentage change in replica count per recommendation cycle. Example: 50.0 allows up to 50% change.
@@ -1764,155 +1764,155 @@ class HorizontalScalingArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="compositeFormula")
-    def composite_formula(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def composite_formula(self) -> Optional[pulumi.Input[_builtins.str]]:
         return pulumi.get(self, "composite_formula")
 
     @composite_formula.setter
-    def composite_formula(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def composite_formula(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "composite_formula", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Enable horizontal (replica) scaling. Example: true.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="maxReplicaChangePercent")
-    def max_replica_change_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def max_replica_change_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Maximum percentage change in replica count per recommendation cycle. Example: 50.0 allows up to 50% change.
         """
         return pulumi.get(self, "max_replica_change_percent")
 
     @max_replica_change_percent.setter
-    def max_replica_change_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def max_replica_change_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "max_replica_change_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="maxReplicas")
-    def max_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_replicas(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum number of replicas to scale up to. Example: 10.
         """
         return pulumi.get(self, "max_replicas")
 
     @max_replicas.setter
-    def max_replicas(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_replicas(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_replicas", value)
 
     @_builtins.property
     @pulumi.getter(name="minDataPoints")
-    def min_data_points(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_data_points(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum data points required before a recommendation is emitted. Example: 20.
         """
         return pulumi.get(self, "min_data_points")
 
     @min_data_points.setter
-    def min_data_points(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_data_points(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_data_points", value)
 
     @_builtins.property
     @pulumi.getter(name="minReplicas")
-    def min_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_replicas(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum number of replicas to maintain. Example: 2.
         """
         return pulumi.get(self, "min_replicas")
 
     @min_replicas.setter
-    def min_replicas(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_replicas(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_replicas", value)
 
     @_builtins.property
     @pulumi.getter(name="networkTargetThroughputBytesPerSec")
-    def network_target_throughput_bytes_per_sec(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def network_target_throughput_bytes_per_sec(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "network_target_throughput_bytes_per_sec")
 
     @network_target_throughput_bytes_per_sec.setter
-    def network_target_throughput_bytes_per_sec(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def network_target_throughput_bytes_per_sec(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "network_target_throughput_bytes_per_sec", value)
 
     @_builtins.property
     @pulumi.getter(name="primaryMetric")
-    def primary_metric(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def primary_metric(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Primary metric for HPA decisions. One of: 'cpu', 'memory', 'gpu', 'network_ingress', 'network_egress'. Example: 'cpu'.
         """
         return pulumi.get(self, "primary_metric")
 
     @primary_metric.setter
-    def primary_metric(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def primary_metric(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "primary_metric", value)
 
     @_builtins.property
     @pulumi.getter(name="scaleDownCooldownSeconds")
-    def scale_down_cooldown_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def scale_down_cooldown_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "scale_down_cooldown_seconds")
 
     @scale_down_cooldown_seconds.setter
-    def scale_down_cooldown_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def scale_down_cooldown_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "scale_down_cooldown_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="targetMemoryUtilization")
-    def target_memory_utilization(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def target_memory_utilization(self) -> Optional[pulumi.Input[_builtins.float]]:
         return pulumi.get(self, "target_memory_utilization")
 
     @target_memory_utilization.setter
-    def target_memory_utilization(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def target_memory_utilization(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "target_memory_utilization", value)
 
     @_builtins.property
     @pulumi.getter(name="targetUtilization")
-    def target_utilization(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def target_utilization(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Target utilization ratio (0-1) for the primary metric. Example: 0.7 targets 70% utilization.
         """
         return pulumi.get(self, "target_utilization")
 
     @target_utilization.setter
-    def target_utilization(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def target_utilization(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "target_utilization", value)
 
 
 class JVMHeapRuleConfigArgsArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether JVM heap optimization is enabled.
     """
-    headroom_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    headroom_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied on top of the target percentile for safety headroom.
     """
-    max_heap_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_heap_bytes: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum heap size in bytes.
     """
-    min_heap_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_heap_bytes: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum heap size in bytes.
     """
-    non_heap_overhead_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    non_heap_overhead_bytes: NotRequired[pulumi.Input[_builtins.int]]
     """
     Non-heap overhead in bytes (alternative to percent).
     """
-    non_heap_overhead_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    non_heap_overhead_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
     """
-    prefer_container_support: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    prefer_container_support: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
     """
-    target_percentile: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    target_percentile: NotRequired[pulumi.Input[_builtins.float]]
     """
     Target percentile for heap sizing (0.0–1.0).
     """
@@ -1920,14 +1920,14 @@ class JVMHeapRuleConfigArgsArgsDict(TypedDict):
 @pulumi.input_type
 class JVMHeapRuleConfigArgsArgs:
     def __init__(__self__, *,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 headroom_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 max_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_heap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 non_heap_overhead_bytes: pulumi.Input[Optional[_builtins.int]] = None,
-                 non_heap_overhead_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 prefer_container_support: pulumi.Input[Optional[_builtins.bool]] = None,
-                 target_percentile: pulumi.Input[Optional[_builtins.float]] = None):
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 headroom_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 max_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_heap_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 non_heap_overhead_bytes: Optional[pulumi.Input[_builtins.int]] = None,
+                 non_heap_overhead_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 prefer_container_support: Optional[pulumi.Input[_builtins.bool]] = None,
+                 target_percentile: Optional[pulumi.Input[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether JVM heap optimization is enabled.
         :param pulumi.Input[_builtins.float] headroom_multiplier: Multiplier applied on top of the target percentile for safety headroom.
@@ -1957,147 +1957,147 @@ class JVMHeapRuleConfigArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether JVM heap optimization is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="headroomMultiplier")
-    def headroom_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def headroom_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied on top of the target percentile for safety headroom.
         """
         return pulumi.get(self, "headroom_multiplier")
 
     @headroom_multiplier.setter
-    def headroom_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def headroom_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "headroom_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="maxHeapBytes")
-    def max_heap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_heap_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum heap size in bytes.
         """
         return pulumi.get(self, "max_heap_bytes")
 
     @max_heap_bytes.setter
-    def max_heap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_heap_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_heap_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="minHeapBytes")
-    def min_heap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_heap_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum heap size in bytes.
         """
         return pulumi.get(self, "min_heap_bytes")
 
     @min_heap_bytes.setter
-    def min_heap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_heap_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_heap_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="nonHeapOverheadBytes")
-    def non_heap_overhead_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def non_heap_overhead_bytes(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Non-heap overhead in bytes (alternative to percent).
         """
         return pulumi.get(self, "non_heap_overhead_bytes")
 
     @non_heap_overhead_bytes.setter
-    def non_heap_overhead_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def non_heap_overhead_bytes(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "non_heap_overhead_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="nonHeapOverheadPercent")
-    def non_heap_overhead_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def non_heap_overhead_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Non-heap overhead as a fraction of heap (e.g. 0.1 = 10%).
         """
         return pulumi.get(self, "non_heap_overhead_percent")
 
     @non_heap_overhead_percent.setter
-    def non_heap_overhead_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def non_heap_overhead_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "non_heap_overhead_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="preferContainerSupport")
-    def prefer_container_support(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def prefer_container_support(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Prefer container-aware GC tuning flags (-XX:+UseContainerSupport).
         """
         return pulumi.get(self, "prefer_container_support")
 
     @prefer_container_support.setter
-    def prefer_container_support(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def prefer_container_support(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "prefer_container_support", value)
 
     @_builtins.property
     @pulumi.getter(name="targetPercentile")
-    def target_percentile(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def target_percentile(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Target percentile for heap sizing (0.0–1.0).
         """
         return pulumi.get(self, "target_percentile")
 
     @target_percentile.setter
-    def target_percentile(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def target_percentile(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "target_percentile", value)
 
 
 class KubeletConfigurationArgsArgsDict(TypedDict):
-    cluster_dns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    cluster_dns: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
     """
-    cpu_cfs_quota: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    cpu_cfs_quota: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to enforce CPU CFS quota limits for containers. Example: true.
     """
-    eviction_hard: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    eviction_hard: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Hard eviction thresholds — pods are evicted immediately when crossed. Example: {"memory.available": "100Mi", "nodefs.available": "10%"}.
     """
-    eviction_max_pod_grace_period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    eviction_max_pod_grace_period: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum pod termination grace period (seconds) during eviction. Example: 90.
     """
-    eviction_soft: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    eviction_soft: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Soft eviction thresholds — eviction begins after the grace period expires. Example: {"memory.available": "200Mi"}.
     """
-    eviction_soft_grace_period: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    eviction_soft_grace_period: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Grace period before acting on a soft eviction threshold. Example: {"memory.available": "90s"}.
     """
-    image_gc_high_threshold_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    image_gc_high_threshold_percent: NotRequired[pulumi.Input[_builtins.int]]
     """
     Disk usage % that triggers image garbage collection. Example: 85.
     """
-    image_gc_low_threshold_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    image_gc_low_threshold_percent: NotRequired[pulumi.Input[_builtins.int]]
     """
     Disk usage % at which image GC stops freeing space. Example: 70.
     """
-    kube_reserved: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    kube_reserved: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Resources reserved for Kubernetes system components (kubelet, kube-proxy). Example: {"cpu": "100m", "memory": "100Mi"}.
     """
-    max_pods: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_pods: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum number of pods allowed per node. Example: 110.
     """
-    pods_per_core: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    pods_per_core: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum pods per CPU core; multiplied by node core count for effective max. Example: 10.
     """
-    system_reserved: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    system_reserved: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Resources reserved for OS system daemons (not Kubernetes). Example: {"cpu": "100m", "memory": "100Mi"}.
     """
@@ -2105,18 +2105,18 @@ class KubeletConfigurationArgsArgsDict(TypedDict):
 @pulumi.input_type
 class KubeletConfigurationArgsArgs:
     def __init__(__self__, *,
-                 cluster_dns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 cpu_cfs_quota: pulumi.Input[Optional[_builtins.bool]] = None,
-                 eviction_hard: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 eviction_max_pod_grace_period: pulumi.Input[Optional[_builtins.int]] = None,
-                 eviction_soft: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 eviction_soft_grace_period: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 image_gc_high_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 image_gc_low_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 kube_reserved: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 max_pods: pulumi.Input[Optional[_builtins.int]] = None,
-                 pods_per_core: pulumi.Input[Optional[_builtins.int]] = None,
-                 system_reserved: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 cluster_dns: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 cpu_cfs_quota: Optional[pulumi.Input[_builtins.bool]] = None,
+                 eviction_hard: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 eviction_max_pod_grace_period: Optional[pulumi.Input[_builtins.int]] = None,
+                 eviction_soft: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 eviction_soft_grace_period: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 image_gc_high_threshold_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 image_gc_low_threshold_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 kube_reserved: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 max_pods: Optional[pulumi.Input[_builtins.int]] = None,
+                 pods_per_core: Optional[pulumi.Input[_builtins.int]] = None,
+                 system_reserved: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_dns: DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
         :param pulumi.Input[_builtins.bool] cpu_cfs_quota: Whether to enforce CPU CFS quota limits for containers. Example: true.
@@ -2158,155 +2158,155 @@ class KubeletConfigurationArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="clusterDns")
-    def cluster_dns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def cluster_dns(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         DNS server IP addresses passed to kubelet. Example: ["10.96.0.10"].
         """
         return pulumi.get(self, "cluster_dns")
 
     @cluster_dns.setter
-    def cluster_dns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def cluster_dns(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "cluster_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="cpuCfsQuota")
-    def cpu_cfs_quota(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def cpu_cfs_quota(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to enforce CPU CFS quota limits for containers. Example: true.
         """
         return pulumi.get(self, "cpu_cfs_quota")
 
     @cpu_cfs_quota.setter
-    def cpu_cfs_quota(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def cpu_cfs_quota(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "cpu_cfs_quota", value)
 
     @_builtins.property
     @pulumi.getter(name="evictionHard")
-    def eviction_hard(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def eviction_hard(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Hard eviction thresholds — pods are evicted immediately when crossed. Example: {"memory.available": "100Mi", "nodefs.available": "10%"}.
         """
         return pulumi.get(self, "eviction_hard")
 
     @eviction_hard.setter
-    def eviction_hard(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def eviction_hard(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "eviction_hard", value)
 
     @_builtins.property
     @pulumi.getter(name="evictionMaxPodGracePeriod")
-    def eviction_max_pod_grace_period(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def eviction_max_pod_grace_period(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum pod termination grace period (seconds) during eviction. Example: 90.
         """
         return pulumi.get(self, "eviction_max_pod_grace_period")
 
     @eviction_max_pod_grace_period.setter
-    def eviction_max_pod_grace_period(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def eviction_max_pod_grace_period(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "eviction_max_pod_grace_period", value)
 
     @_builtins.property
     @pulumi.getter(name="evictionSoft")
-    def eviction_soft(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def eviction_soft(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Soft eviction thresholds — eviction begins after the grace period expires. Example: {"memory.available": "200Mi"}.
         """
         return pulumi.get(self, "eviction_soft")
 
     @eviction_soft.setter
-    def eviction_soft(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def eviction_soft(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "eviction_soft", value)
 
     @_builtins.property
     @pulumi.getter(name="evictionSoftGracePeriod")
-    def eviction_soft_grace_period(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def eviction_soft_grace_period(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Grace period before acting on a soft eviction threshold. Example: {"memory.available": "90s"}.
         """
         return pulumi.get(self, "eviction_soft_grace_period")
 
     @eviction_soft_grace_period.setter
-    def eviction_soft_grace_period(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def eviction_soft_grace_period(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "eviction_soft_grace_period", value)
 
     @_builtins.property
     @pulumi.getter(name="imageGcHighThresholdPercent")
-    def image_gc_high_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def image_gc_high_threshold_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Disk usage % that triggers image garbage collection. Example: 85.
         """
         return pulumi.get(self, "image_gc_high_threshold_percent")
 
     @image_gc_high_threshold_percent.setter
-    def image_gc_high_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def image_gc_high_threshold_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "image_gc_high_threshold_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="imageGcLowThresholdPercent")
-    def image_gc_low_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def image_gc_low_threshold_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Disk usage % at which image GC stops freeing space. Example: 70.
         """
         return pulumi.get(self, "image_gc_low_threshold_percent")
 
     @image_gc_low_threshold_percent.setter
-    def image_gc_low_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def image_gc_low_threshold_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "image_gc_low_threshold_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="kubeReserved")
-    def kube_reserved(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def kube_reserved(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Resources reserved for Kubernetes system components (kubelet, kube-proxy). Example: {"cpu": "100m", "memory": "100Mi"}.
         """
         return pulumi.get(self, "kube_reserved")
 
     @kube_reserved.setter
-    def kube_reserved(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def kube_reserved(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "kube_reserved", value)
 
     @_builtins.property
     @pulumi.getter(name="maxPods")
-    def max_pods(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_pods(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum number of pods allowed per node. Example: 110.
         """
         return pulumi.get(self, "max_pods")
 
     @max_pods.setter
-    def max_pods(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_pods(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_pods", value)
 
     @_builtins.property
     @pulumi.getter(name="podsPerCore")
-    def pods_per_core(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def pods_per_core(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum pods per CPU core; multiplied by node core count for effective max. Example: 10.
         """
         return pulumi.get(self, "pods_per_core")
 
     @pods_per_core.setter
-    def pods_per_core(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def pods_per_core(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "pods_per_core", value)
 
     @_builtins.property
     @pulumi.getter(name="systemReserved")
-    def system_reserved(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def system_reserved(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Resources reserved for OS system daemons (not Kubernetes). Example: {"cpu": "100m", "memory": "100Mi"}.
         """
         return pulumi.get(self, "system_reserved")
 
     @system_reserved.setter
-    def system_reserved(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def system_reserved(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "system_reserved", value)
 
 
 class LabelSelectorArgsArgsDict(TypedDict):
-    match_expressions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgsDict']]]]]
+    match_expressions: NotRequired[pulumi.Input[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgsDict']]]]
     """
     List of label selector requirements joined by AND.
     """
-    match_labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    match_labels: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Map of label key-value pairs that must all match exactly.
     """
@@ -2314,8 +2314,8 @@ class LabelSelectorArgsArgsDict(TypedDict):
 @pulumi.input_type
 class LabelSelectorArgsArgs:
     def __init__(__self__, *,
-                 match_expressions: pulumi.Input[Optional[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]] = None,
-                 match_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 match_expressions: Optional[pulumi.Input[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]] = None,
+                 match_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]] match_expressions: List of label selector requirements joined by AND.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] match_labels: Map of label key-value pairs that must all match exactly.
@@ -2327,39 +2327,39 @@ class LabelSelectorArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="matchExpressions")
-    def match_expressions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]]:
+    def match_expressions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]]:
         """
         List of label selector requirements joined by AND.
         """
         return pulumi.get(self, "match_expressions")
 
     @match_expressions.setter
-    def match_expressions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]]):
+    def match_expressions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['LabelSelectorRequirementArgsArgs']]]]):
         pulumi.set(self, "match_expressions", value)
 
     @_builtins.property
     @pulumi.getter(name="matchLabels")
-    def match_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def match_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of label key-value pairs that must all match exactly.
         """
         return pulumi.get(self, "match_labels")
 
     @match_labels.setter
-    def match_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def match_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_labels", value)
 
 
 class LabelSelectorRequirementArgsArgsDict(TypedDict):
-    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[_builtins.str]]
     """
     The label key that the selector applies to.
     """
-    operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    operator: NotRequired[pulumi.Input[_builtins.str]]
     """
     Operator relating the key and values. One of: 'In', 'NotIn', 'Exists', 'DoesNotExist'.
     """
-    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     Array of string values. Required for 'In' and 'NotIn' operators.
     """
@@ -2367,9 +2367,9 @@ class LabelSelectorRequirementArgsArgsDict(TypedDict):
 @pulumi.input_type
 class LabelSelectorRequirementArgsArgs:
     def __init__(__self__, *,
-                 key: pulumi.Input[Optional[_builtins.str]] = None,
-                 operator: pulumi.Input[Optional[_builtins.str]] = None,
-                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 key: Optional[pulumi.Input[_builtins.str]] = None,
+                 operator: Optional[pulumi.Input[_builtins.str]] = None,
+                 values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] key: The label key that the selector applies to.
         :param pulumi.Input[_builtins.str] operator: Operator relating the key and values. One of: 'In', 'NotIn', 'Exists', 'DoesNotExist'.
@@ -2384,55 +2384,55 @@ class LabelSelectorRequirementArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def key(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         The label key that the selector applies to.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def key(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def operator(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Operator relating the key and values. One of: 'In', 'NotIn', 'Exists', 'DoesNotExist'.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def operator(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Array of string values. Required for 'In' and 'NotIn' operators.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class MetadataOptionsArgsArgsDict(TypedDict):
-    http_endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    http_endpoint: NotRequired[pulumi.Input[_builtins.str]]
     """
     Enable or disable the EC2 instance metadata endpoint. One of: 'enabled', 'disabled'. Example: 'enabled'.
     """
-    http_protocol_ipv6: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    http_protocol_ipv6: NotRequired[pulumi.Input[_builtins.str]]
     """
     Enable IPv6 for the metadata endpoint. One of: 'enabled', 'disabled'. Example: 'disabled'.
     """
-    http_put_response_hop_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    http_put_response_hop_limit: NotRequired[pulumi.Input[_builtins.int]]
     """
     HTTP PUT response hop limit for metadata requests (1-64). Set to 1 to block pod-level IMDS access. Example: 1.
     """
-    http_tokens: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    http_tokens: NotRequired[pulumi.Input[_builtins.str]]
     """
     Whether to require IMDSv2 session tokens (recommended). One of: 'optional', 'required'. Example: 'required'.
     """
@@ -2440,10 +2440,10 @@ class MetadataOptionsArgsArgsDict(TypedDict):
 @pulumi.input_type
 class MetadataOptionsArgsArgs:
     def __init__(__self__, *,
-                 http_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                 http_protocol_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
-                 http_put_response_hop_limit: pulumi.Input[Optional[_builtins.int]] = None,
-                 http_tokens: pulumi.Input[Optional[_builtins.str]] = None):
+                 http_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
+                 http_protocol_ipv6: Optional[pulumi.Input[_builtins.str]] = None,
+                 http_put_response_hop_limit: Optional[pulumi.Input[_builtins.int]] = None,
+                 http_tokens: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] http_endpoint: Enable or disable the EC2 instance metadata endpoint. One of: 'enabled', 'disabled'. Example: 'enabled'.
         :param pulumi.Input[_builtins.str] http_protocol_ipv6: Enable IPv6 for the metadata endpoint. One of: 'enabled', 'disabled'. Example: 'disabled'.
@@ -2461,59 +2461,59 @@ class MetadataOptionsArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="httpEndpoint")
-    def http_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def http_endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Enable or disable the EC2 instance metadata endpoint. One of: 'enabled', 'disabled'. Example: 'enabled'.
         """
         return pulumi.get(self, "http_endpoint")
 
     @http_endpoint.setter
-    def http_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def http_endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "http_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="httpProtocolIpv6")
-    def http_protocol_ipv6(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def http_protocol_ipv6(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Enable IPv6 for the metadata endpoint. One of: 'enabled', 'disabled'. Example: 'disabled'.
         """
         return pulumi.get(self, "http_protocol_ipv6")
 
     @http_protocol_ipv6.setter
-    def http_protocol_ipv6(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def http_protocol_ipv6(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "http_protocol_ipv6", value)
 
     @_builtins.property
     @pulumi.getter(name="httpPutResponseHopLimit")
-    def http_put_response_hop_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def http_put_response_hop_limit(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         HTTP PUT response hop limit for metadata requests (1-64). Set to 1 to block pod-level IMDS access. Example: 1.
         """
         return pulumi.get(self, "http_put_response_hop_limit")
 
     @http_put_response_hop_limit.setter
-    def http_put_response_hop_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def http_put_response_hop_limit(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "http_put_response_hop_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="httpTokens")
-    def http_tokens(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def http_tokens(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Whether to require IMDSv2 session tokens (recommended). One of: 'optional', 'required'. Example: 'required'.
         """
         return pulumi.get(self, "http_tokens")
 
     @http_tokens.setter
-    def http_tokens(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def http_tokens(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "http_tokens", value)
 
 
 class NamePatternArgsArgsDict(TypedDict):
-    flags: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    flags: NotRequired[pulumi.Input[_builtins.str]]
     """
     Optional regex flags (e.g. 'i' for case-insensitive).
     """
-    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    pattern: NotRequired[pulumi.Input[_builtins.str]]
     """
     Regular expression pattern to match workload names.
     """
@@ -2521,8 +2521,8 @@ class NamePatternArgsArgsDict(TypedDict):
 @pulumi.input_type
 class NamePatternArgsArgs:
     def __init__(__self__, *,
-                 flags: pulumi.Input[Optional[_builtins.str]] = None,
-                 pattern: pulumi.Input[Optional[_builtins.str]] = None):
+                 flags: Optional[pulumi.Input[_builtins.str]] = None,
+                 pattern: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] flags: Optional regex flags (e.g. 'i' for case-insensitive).
         :param pulumi.Input[_builtins.str] pattern: Regular expression pattern to match workload names.
@@ -2534,35 +2534,35 @@ class NamePatternArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def flags(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def flags(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Optional regex flags (e.g. 'i' for case-insensitive).
         """
         return pulumi.get(self, "flags")
 
     @flags.setter
-    def flags(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def flags(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "flags", value)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def pattern(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Regular expression pattern to match workload names.
         """
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def pattern(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "pattern", value)
 
 
 class RawKarpenterSpecArgsArgsDict(TypedDict):
-    nodeclass_yaml: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    nodeclass_yaml: NotRequired[pulumi.Input[_builtins.str]]
     """
     Raw YAML for a complete Karpenter NodeClass resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.k8s.aws/v1\\nkind: EC2NodeClass\\nmetadata:\\n  name: default\\n...'.
     """
-    nodepool_yaml: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    nodepool_yaml: NotRequired[pulumi.Input[_builtins.str]]
     """
     Raw YAML for a complete Karpenter NodePool resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.sh/v1\\nkind: NodePool\\nmetadata:\\n  name: default\\n...'.
     """
@@ -2570,8 +2570,8 @@ class RawKarpenterSpecArgsArgsDict(TypedDict):
 @pulumi.input_type
 class RawKarpenterSpecArgsArgs:
     def __init__(__self__, *,
-                 nodeclass_yaml: pulumi.Input[Optional[_builtins.str]] = None,
-                 nodepool_yaml: pulumi.Input[Optional[_builtins.str]] = None):
+                 nodeclass_yaml: Optional[pulumi.Input[_builtins.str]] = None,
+                 nodepool_yaml: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] nodeclass_yaml: Raw YAML for a complete Karpenter NodeClass resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.k8s.aws/v1\\nkind: EC2NodeClass\\nmetadata:\\n  name: default\\n...'.
         :param pulumi.Input[_builtins.str] nodepool_yaml: Raw YAML for a complete Karpenter NodePool resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.sh/v1\\nkind: NodePool\\nmetadata:\\n  name: default\\n...'.
@@ -2583,35 +2583,35 @@ class RawKarpenterSpecArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="nodeclassYaml")
-    def nodeclass_yaml(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def nodeclass_yaml(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Raw YAML for a complete Karpenter NodeClass resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.k8s.aws/v1\\nkind: EC2NodeClass\\nmetadata:\\n  name: default\\n...'.
         """
         return pulumi.get(self, "nodeclass_yaml")
 
     @nodeclass_yaml.setter
-    def nodeclass_yaml(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def nodeclass_yaml(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "nodeclass_yaml", value)
 
     @_builtins.property
     @pulumi.getter(name="nodepoolYaml")
-    def nodepool_yaml(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def nodepool_yaml(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Raw YAML for a complete Karpenter NodePool resource — use as an escape hatch when structured fields are insufficient. Example: 'apiVersion: karpenter.sh/v1\\nkind: NodePool\\nmetadata:\\n  name: default\\n...'.
         """
         return pulumi.get(self, "nodepool_yaml")
 
     @nodepool_yaml.setter
-    def nodepool_yaml(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def nodepool_yaml(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "nodepool_yaml", value)
 
 
 class ResourceLimitsArgsArgsDict(TypedDict):
-    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    cpu: NotRequired[pulumi.Input[_builtins.str]]
     """
     Maximum total vCPUs that may be provisioned across all nodes in this pool. Example: '1000'.
     """
-    memory: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    memory: NotRequired[pulumi.Input[_builtins.str]]
     """
     Maximum total memory that may be provisioned across all nodes. Example: '1000Gi'.
     """
@@ -2619,8 +2619,8 @@ class ResourceLimitsArgsArgsDict(TypedDict):
 @pulumi.input_type
 class ResourceLimitsArgsArgs:
     def __init__(__self__, *,
-                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
-                 memory: pulumi.Input[Optional[_builtins.str]] = None):
+                 cpu: Optional[pulumi.Input[_builtins.str]] = None,
+                 memory: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] cpu: Maximum total vCPUs that may be provisioned across all nodes in this pool. Example: '1000'.
         :param pulumi.Input[_builtins.str] memory: Maximum total memory that may be provisioned across all nodes. Example: '1000Gi'.
@@ -2632,77 +2632,77 @@ class ResourceLimitsArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cpu(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Maximum total vCPUs that may be provisioned across all nodes in this pool. Example: '1000'.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cpu(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def memory(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Maximum total memory that may be provisioned across all nodes. Example: '1000Gi'.
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def memory(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "memory", value)
 
 
 class ResourceRuleConfigArgsArgsDict(TypedDict):
-    ceiling_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    ceiling_percent: NotRequired[pulumi.Input[_builtins.int]]
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Enable this resource axis rule. Example: true.
     """
-    floor_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    initial_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    floor_percent: NotRequired[pulumi.Input[_builtins.int]]
+    initial_limit: NotRequired[pulumi.Input[_builtins.int]]
     """
     Removed: no longer accepted by the API. Setting this field returns an error.
     """
-    initial_request: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    initial_request: NotRequired[pulumi.Input[_builtins.int]]
     """
     Removed: no longer accepted by the API. Setting this field returns an error.
     """
-    limit_ceiling_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    limit_floor_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    limit_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    limit_ceiling_percent: NotRequired[pulumi.Input[_builtins.int]]
+    limit_floor_percent: NotRequired[pulumi.Input[_builtins.int]]
+    limit_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied to the request to derive the resource limit. Example: 1.5.
     """
-    limit_use_rss: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    limits_adjustment_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    limit_use_rss: NotRequired[pulumi.Input[_builtins.bool]]
+    limits_adjustment_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to also adjust resource limits alongside requests. Example: true.
     """
-    limits_removal_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    limits_removal_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Actively remove limits from workloads. Example: false.
     """
-    max_request: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_request: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum resource request (millicores for CPU, bytes for memory/GPU). Example: 4000.
     """
-    max_scale_down_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_scale_down_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Removed: no longer accepted by the API. Setting this field returns an error.
     """
-    max_scale_up_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_scale_up_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Removed: no longer accepted by the API. Setting this field returns an error.
     """
-    min_request: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_request: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum resource request (millicores for CPU, bytes for memory/GPU). Example: 100.
     """
-    request_use_rss: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    target_percentile: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    request_use_rss: NotRequired[pulumi.Input[_builtins.bool]]
+    target_percentile: NotRequired[pulumi.Input[_builtins.float]]
     """
     Percentile of usage data used as the recommendation target (0-1). Example: 0.95.
     """
@@ -2710,23 +2710,23 @@ class ResourceRuleConfigArgsArgsDict(TypedDict):
 @pulumi.input_type
 class ResourceRuleConfigArgsArgs:
     def __init__(__self__, *,
-                 ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 initial_limit: pulumi.Input[Optional[_builtins.int]] = None,
-                 initial_request: pulumi.Input[Optional[_builtins.int]] = None,
-                 limit_ceiling_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 limit_floor_percent: pulumi.Input[Optional[_builtins.int]] = None,
-                 limit_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 limit_use_rss: pulumi.Input[Optional[_builtins.bool]] = None,
-                 limits_adjustment_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 limits_removal_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 max_request: pulumi.Input[Optional[_builtins.int]] = None,
-                 max_scale_down_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 max_scale_up_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 min_request: pulumi.Input[Optional[_builtins.int]] = None,
-                 request_use_rss: pulumi.Input[Optional[_builtins.bool]] = None,
-                 target_percentile: pulumi.Input[Optional[_builtins.float]] = None):
+                 ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 initial_limit: Optional[pulumi.Input[_builtins.int]] = None,
+                 initial_request: Optional[pulumi.Input[_builtins.int]] = None,
+                 limit_ceiling_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 limit_floor_percent: Optional[pulumi.Input[_builtins.int]] = None,
+                 limit_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 limit_use_rss: Optional[pulumi.Input[_builtins.bool]] = None,
+                 limits_adjustment_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 limits_removal_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 max_request: Optional[pulumi.Input[_builtins.int]] = None,
+                 max_scale_down_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 max_scale_up_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 min_request: Optional[pulumi.Input[_builtins.int]] = None,
+                 request_use_rss: Optional[pulumi.Input[_builtins.bool]] = None,
+                 target_percentile: Optional[pulumi.Input[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable this resource axis rule. Example: true.
         :param pulumi.Input[_builtins.int] initial_limit: Removed: no longer accepted by the API. Setting this field returns an error.
@@ -2777,201 +2777,201 @@ class ResourceRuleConfigArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="ceilingPercent")
-    def ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "ceiling_percent")
 
     @ceiling_percent.setter
-    def ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Enable this resource axis rule. Example: true.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="floorPercent")
-    def floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "floor_percent")
 
     @floor_percent.setter
-    def floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="initialLimit")
-    def initial_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def initial_limit(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "initial_limit")
 
     @initial_limit.setter
-    def initial_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def initial_limit(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "initial_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="initialRequest")
-    def initial_request(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def initial_request(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "initial_request")
 
     @initial_request.setter
-    def initial_request(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def initial_request(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "initial_request", value)
 
     @_builtins.property
     @pulumi.getter(name="limitCeilingPercent")
-    def limit_ceiling_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def limit_ceiling_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "limit_ceiling_percent")
 
     @limit_ceiling_percent.setter
-    def limit_ceiling_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def limit_ceiling_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "limit_ceiling_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="limitFloorPercent")
-    def limit_floor_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def limit_floor_percent(self) -> Optional[pulumi.Input[_builtins.int]]:
         return pulumi.get(self, "limit_floor_percent")
 
     @limit_floor_percent.setter
-    def limit_floor_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def limit_floor_percent(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "limit_floor_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="limitMultiplier")
-    def limit_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def limit_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied to the request to derive the resource limit. Example: 1.5.
         """
         return pulumi.get(self, "limit_multiplier")
 
     @limit_multiplier.setter
-    def limit_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def limit_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "limit_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="limitUseRss")
-    def limit_use_rss(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limit_use_rss(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "limit_use_rss")
 
     @limit_use_rss.setter
-    def limit_use_rss(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limit_use_rss(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limit_use_rss", value)
 
     @_builtins.property
     @pulumi.getter(name="limitsAdjustmentEnabled")
-    def limits_adjustment_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limits_adjustment_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to also adjust resource limits alongside requests. Example: true.
         """
         return pulumi.get(self, "limits_adjustment_enabled")
 
     @limits_adjustment_enabled.setter
-    def limits_adjustment_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limits_adjustment_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limits_adjustment_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="limitsRemovalEnabled")
-    def limits_removal_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limits_removal_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Actively remove limits from workloads. Example: false.
         """
         return pulumi.get(self, "limits_removal_enabled")
 
     @limits_removal_enabled.setter
-    def limits_removal_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limits_removal_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limits_removal_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="maxRequest")
-    def max_request(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_request(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum resource request (millicores for CPU, bytes for memory/GPU). Example: 4000.
         """
         return pulumi.get(self, "max_request")
 
     @max_request.setter
-    def max_request(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_request(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_request", value)
 
     @_builtins.property
     @pulumi.getter(name="maxScaleDownPercent")
-    def max_scale_down_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def max_scale_down_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "max_scale_down_percent")
 
     @max_scale_down_percent.setter
-    def max_scale_down_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def max_scale_down_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "max_scale_down_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="maxScaleUpPercent")
-    def max_scale_up_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def max_scale_up_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Removed: no longer accepted by the API. Setting this field returns an error.
         """
         return pulumi.get(self, "max_scale_up_percent")
 
     @max_scale_up_percent.setter
-    def max_scale_up_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def max_scale_up_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "max_scale_up_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="minRequest")
-    def min_request(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_request(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum resource request (millicores for CPU, bytes for memory/GPU). Example: 100.
         """
         return pulumi.get(self, "min_request")
 
     @min_request.setter
-    def min_request(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_request(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_request", value)
 
     @_builtins.property
     @pulumi.getter(name="requestUseRss")
-    def request_use_rss(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def request_use_rss(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "request_use_rss")
 
     @request_use_rss.setter
-    def request_use_rss(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def request_use_rss(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "request_use_rss", value)
 
     @_builtins.property
     @pulumi.getter(name="targetPercentile")
-    def target_percentile(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def target_percentile(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Percentile of usage data used as the recommendation target (0-1). Example: 0.95.
         """
         return pulumi.get(self, "target_percentile")
 
     @target_percentile.setter
-    def target_percentile(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def target_percentile(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "target_percentile", value)
 
 
 class SecurityGroupSelectorTermArgsArgsDict(TypedDict):
-    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[_builtins.str]]
     """
     Explicit AWS security group ID. Example: 'sg-0a1b2c3d4e5f'.
     """
-    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[_builtins.str]]
     """
     Security group name filter (exact match). Example: 'my-cluster-node-sg'.
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
     """
@@ -2979,9 +2979,9 @@ class SecurityGroupSelectorTermArgsArgsDict(TypedDict):
 @pulumi.input_type
 class SecurityGroupSelectorTermArgsArgs:
     def __init__(__self__, *,
-                 id: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 id: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] id: Explicit AWS security group ID. Example: 'sg-0a1b2c3d4e5f'.
         :param pulumi.Input[_builtins.str] name: Security group name filter (exact match). Example: 'my-cluster-node-sg'.
@@ -2996,47 +2996,47 @@ class SecurityGroupSelectorTermArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Explicit AWS security group ID. Example: 'sg-0a1b2c3d4e5f'.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Security group name filter (exact match). Example: 'my-cluster-node-sg'.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of AWS tags used to select security groups. Example: {"karpenter.sh/discovery": "my-cluster"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
 
 class StringSetSelectorArgsArgsDict(TypedDict):
-    in_: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    in_: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     Values to include. If non-empty, the value must match one entry.
     """
-    not_in: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    not_in: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
     """
     Values to exclude. Always excluded regardless of In.
     """
@@ -3044,8 +3044,8 @@ class StringSetSelectorArgsArgsDict(TypedDict):
 @pulumi.input_type
 class StringSetSelectorArgsArgs:
     def __init__(__self__, *,
-                 in_: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 not_in: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 in_: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 not_in: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] in_: Values to include. If non-empty, the value must match one entry.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] not_in: Values to exclude. Always excluded regardless of In.
@@ -3057,35 +3057,35 @@ class StringSetSelectorArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="in")
-    def in_(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def in_(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Values to include. If non-empty, the value must match one entry.
         """
         return pulumi.get(self, "in_")
 
     @in_.setter
-    def in_(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def in_(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "in_", value)
 
     @_builtins.property
     @pulumi.getter(name="notIn")
-    def not_in(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def not_in(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Values to exclude. Always excluded regardless of In.
         """
         return pulumi.get(self, "not_in")
 
     @not_in.setter
-    def not_in(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def not_in(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "not_in", value)
 
 
 class SubnetSelectorTermArgsArgsDict(TypedDict):
-    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[_builtins.str]]
     """
     Explicit AWS subnet ID (use instead of tags for a fixed subnet). Example: 'subnet-0a1b2c3d4e5f'.
     """
-    tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    tags: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
     """
     Map of AWS tags used to select subnets. Example: {"karpenter.sh/discovery": "my-cluster"}.
     """
@@ -3093,8 +3093,8 @@ class SubnetSelectorTermArgsArgsDict(TypedDict):
 @pulumi.input_type
 class SubnetSelectorTermArgsArgs:
     def __init__(__self__, *,
-                 id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 id: Optional[pulumi.Input[_builtins.str]] = None,
+                 tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] id: Explicit AWS subnet ID (use instead of tags for a fixed subnet). Example: 'subnet-0a1b2c3d4e5f'.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of AWS tags used to select subnets. Example: {"karpenter.sh/discovery": "my-cluster"}.
@@ -3106,26 +3106,26 @@ class SubnetSelectorTermArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Explicit AWS subnet ID (use instead of tags for a fixed subnet). Example: 'subnet-0a1b2c3d4e5f'.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of AWS tags used to select subnets. Example: {"karpenter.sh/discovery": "my-cluster"}.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
 
@@ -3138,7 +3138,7 @@ class TaintArgsArgsDict(TypedDict):
     """
     Taint key to apply to provisioned nodes. Example: 'dedicated'.
     """
-    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[_builtins.str]]
     """
     Taint value associated with the key. Example: 'gpu'.
     """
@@ -3148,7 +3148,7 @@ class TaintArgsArgs:
     def __init__(__self__, *,
                  effect: pulumi.Input[_builtins.str],
                  key: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[Optional[_builtins.str]] = None):
+                 value: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] effect: Taint effect. One of: 'NoSchedule', 'PreferNoSchedule', 'NoExecute'. Example: 'NoSchedule'.
         :param pulumi.Input[_builtins.str] key: Taint key to apply to provisioned nodes. Example: 'dedicated'.
@@ -3185,65 +3185,65 @@ class TaintArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def value(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
         Taint value associated with the key. Example: 'gpu'.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def value(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class VerticalScalingArgsArgsDict(TypedDict):
-    adjust_req_even_if_not_set: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    adjust_req_even_if_not_set: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Recommend requests even when the workload has no existing requests set. Default: false.
     """
-    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Enable vertical scaling for this resource type. Example: true
     """
-    limit_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    limit_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied to the request to derive the resource limit. Example: 1.5 sets limit to 150% of request.
     """
-    limit_use_rss: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    limits_adjustment_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    limit_use_rss: NotRequired[pulumi.Input[_builtins.bool]]
+    limits_adjustment_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Whether to also adjust resource limits alongside requests. Example: true.
     """
-    limits_removal_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    limits_removal_enabled: NotRequired[pulumi.Input[_builtins.bool]]
     """
     Actively remove limits from workloads (CPU axis only — memory limits removal is not supported). Takes precedence over limitsAdjustmentEnabled when set. Default: false.
     """
-    max_request: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_request: NotRequired[pulumi.Input[_builtins.int]]
     """
     Maximum resource request in millicores (CPU) or bytes (memory/GPU). Example: 4000 (= 4 CPU cores), 1073741824 (= 1Gi memory).
     """
-    max_scale_down_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_scale_down_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Maximum percentage decrease allowed in a single recommendation cycle. Example: 20.0 allows up to 20% decrease. Default: 1.0.
     """
-    max_scale_up_percent: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_scale_up_percent: NotRequired[pulumi.Input[_builtins.float]]
     """
     Maximum percentage increase allowed in a single recommendation cycle. Example: 50.0 allows up to 50% increase. Default: 1000.0.
     """
-    min_data_points: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_data_points: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum number of data points required before a recommendation is emitted. Example: 20 (default).
     """
-    min_request: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    min_request: NotRequired[pulumi.Input[_builtins.int]]
     """
     Minimum resource request in millicores (CPU) or bytes (memory/GPU). Example: 100 (= 100m CPU), 134217728 (= 128Mi memory).
     """
-    overhead_multiplier: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    overhead_multiplier: NotRequired[pulumi.Input[_builtins.float]]
     """
     Multiplier applied on top of the recommendation to add headroom. Example: 1.15 adds 15% overhead.
     """
-    request_use_rss: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    target_percentile: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    request_use_rss: NotRequired[pulumi.Input[_builtins.bool]]
+    target_percentile: NotRequired[pulumi.Input[_builtins.float]]
     """
     Percentile of usage data used as the recommendation target (0-1). Example: 0.95 targets the 95th percentile.
     """
@@ -3251,20 +3251,20 @@ class VerticalScalingArgsArgsDict(TypedDict):
 @pulumi.input_type
 class VerticalScalingArgsArgs:
     def __init__(__self__, *,
-                 adjust_req_even_if_not_set: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 limit_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 limit_use_rss: pulumi.Input[Optional[_builtins.bool]] = None,
-                 limits_adjustment_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 limits_removal_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 max_request: pulumi.Input[Optional[_builtins.int]] = None,
-                 max_scale_down_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 max_scale_up_percent: pulumi.Input[Optional[_builtins.float]] = None,
-                 min_data_points: pulumi.Input[Optional[_builtins.int]] = None,
-                 min_request: pulumi.Input[Optional[_builtins.int]] = None,
-                 overhead_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 request_use_rss: pulumi.Input[Optional[_builtins.bool]] = None,
-                 target_percentile: pulumi.Input[Optional[_builtins.float]] = None):
+                 adjust_req_even_if_not_set: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 limit_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 limit_use_rss: Optional[pulumi.Input[_builtins.bool]] = None,
+                 limits_adjustment_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 limits_removal_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 max_request: Optional[pulumi.Input[_builtins.int]] = None,
+                 max_scale_down_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 max_scale_up_percent: Optional[pulumi.Input[_builtins.float]] = None,
+                 min_data_points: Optional[pulumi.Input[_builtins.int]] = None,
+                 min_request: Optional[pulumi.Input[_builtins.int]] = None,
+                 overhead_multiplier: Optional[pulumi.Input[_builtins.float]] = None,
+                 request_use_rss: Optional[pulumi.Input[_builtins.bool]] = None,
+                 target_percentile: Optional[pulumi.Input[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.bool] adjust_req_even_if_not_set: Recommend requests even when the workload has no existing requests set. Default: false.
         :param pulumi.Input[_builtins.bool] enabled: Enable vertical scaling for this resource type. Example: true
@@ -3316,178 +3316,178 @@ class VerticalScalingArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="adjustReqEvenIfNotSet")
-    def adjust_req_even_if_not_set(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def adjust_req_even_if_not_set(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Recommend requests even when the workload has no existing requests set. Default: false.
         """
         return pulumi.get(self, "adjust_req_even_if_not_set")
 
     @adjust_req_even_if_not_set.setter
-    def adjust_req_even_if_not_set(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def adjust_req_even_if_not_set(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "adjust_req_even_if_not_set", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Enable vertical scaling for this resource type. Example: true
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="limitMultiplier")
-    def limit_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def limit_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied to the request to derive the resource limit. Example: 1.5 sets limit to 150% of request.
         """
         return pulumi.get(self, "limit_multiplier")
 
     @limit_multiplier.setter
-    def limit_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def limit_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "limit_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="limitUseRss")
-    def limit_use_rss(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limit_use_rss(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "limit_use_rss")
 
     @limit_use_rss.setter
-    def limit_use_rss(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limit_use_rss(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limit_use_rss", value)
 
     @_builtins.property
     @pulumi.getter(name="limitsAdjustmentEnabled")
-    def limits_adjustment_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limits_adjustment_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Whether to also adjust resource limits alongside requests. Example: true.
         """
         return pulumi.get(self, "limits_adjustment_enabled")
 
     @limits_adjustment_enabled.setter
-    def limits_adjustment_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limits_adjustment_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limits_adjustment_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="limitsRemovalEnabled")
-    def limits_removal_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def limits_removal_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
         Actively remove limits from workloads (CPU axis only — memory limits removal is not supported). Takes precedence over limitsAdjustmentEnabled when set. Default: false.
         """
         return pulumi.get(self, "limits_removal_enabled")
 
     @limits_removal_enabled.setter
-    def limits_removal_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def limits_removal_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "limits_removal_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="maxRequest")
-    def max_request(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_request(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Maximum resource request in millicores (CPU) or bytes (memory/GPU). Example: 4000 (= 4 CPU cores), 1073741824 (= 1Gi memory).
         """
         return pulumi.get(self, "max_request")
 
     @max_request.setter
-    def max_request(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_request(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "max_request", value)
 
     @_builtins.property
     @pulumi.getter(name="maxScaleDownPercent")
-    def max_scale_down_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def max_scale_down_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Maximum percentage decrease allowed in a single recommendation cycle. Example: 20.0 allows up to 20% decrease. Default: 1.0.
         """
         return pulumi.get(self, "max_scale_down_percent")
 
     @max_scale_down_percent.setter
-    def max_scale_down_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def max_scale_down_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "max_scale_down_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="maxScaleUpPercent")
-    def max_scale_up_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def max_scale_up_percent(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Maximum percentage increase allowed in a single recommendation cycle. Example: 50.0 allows up to 50% increase. Default: 1000.0.
         """
         return pulumi.get(self, "max_scale_up_percent")
 
     @max_scale_up_percent.setter
-    def max_scale_up_percent(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def max_scale_up_percent(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "max_scale_up_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="minDataPoints")
-    def min_data_points(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_data_points(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum number of data points required before a recommendation is emitted. Example: 20 (default).
         """
         return pulumi.get(self, "min_data_points")
 
     @min_data_points.setter
-    def min_data_points(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_data_points(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_data_points", value)
 
     @_builtins.property
     @pulumi.getter(name="minRequest")
-    def min_request(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def min_request(self) -> Optional[pulumi.Input[_builtins.int]]:
         """
         Minimum resource request in millicores (CPU) or bytes (memory/GPU). Example: 100 (= 100m CPU), 134217728 (= 128Mi memory).
         """
         return pulumi.get(self, "min_request")
 
     @min_request.setter
-    def min_request(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def min_request(self, value: Optional[pulumi.Input[_builtins.int]]):
         pulumi.set(self, "min_request", value)
 
     @_builtins.property
     @pulumi.getter(name="overheadMultiplier")
-    def overhead_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def overhead_multiplier(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Multiplier applied on top of the recommendation to add headroom. Example: 1.15 adds 15% overhead.
         """
         return pulumi.get(self, "overhead_multiplier")
 
     @overhead_multiplier.setter
-    def overhead_multiplier(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def overhead_multiplier(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "overhead_multiplier", value)
 
     @_builtins.property
     @pulumi.getter(name="requestUseRss")
-    def request_use_rss(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def request_use_rss(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "request_use_rss")
 
     @request_use_rss.setter
-    def request_use_rss(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def request_use_rss(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "request_use_rss", value)
 
     @_builtins.property
     @pulumi.getter(name="targetPercentile")
-    def target_percentile(self) -> pulumi.Input[Optional[_builtins.float]]:
+    def target_percentile(self) -> Optional[pulumi.Input[_builtins.float]]:
         """
         Percentile of usage data used as the recommendation target (0-1). Example: 0.95 targets the 95th percentile.
         """
         return pulumi.get(self, "target_percentile")
 
     @target_percentile.setter
-    def target_percentile(self, value: pulumi.Input[Optional[_builtins.float]]):
+    def target_percentile(self, value: Optional[pulumi.Input[_builtins.float]]):
         pulumi.set(self, "target_percentile", value)
 
 
 class ZonalShiftConfigArgsArgsDict(TypedDict):
-    allow_zone_fallback: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    evict_impacted_nodes: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    respect_zonal_shift: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_zone_fallback: NotRequired[pulumi.Input[_builtins.bool]]
+    evict_impacted_nodes: NotRequired[pulumi.Input[_builtins.bool]]
+    respect_zonal_shift: NotRequired[pulumi.Input[_builtins.bool]]
 
 @pulumi.input_type
 class ZonalShiftConfigArgsArgs:
     def __init__(__self__, *,
-                 allow_zone_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
-                 evict_impacted_nodes: pulumi.Input[Optional[_builtins.bool]] = None,
-                 respect_zonal_shift: pulumi.Input[Optional[_builtins.bool]] = None):
+                 allow_zone_fallback: Optional[pulumi.Input[_builtins.bool]] = None,
+                 evict_impacted_nodes: Optional[pulumi.Input[_builtins.bool]] = None,
+                 respect_zonal_shift: Optional[pulumi.Input[_builtins.bool]] = None):
         if allow_zone_fallback is not None:
             pulumi.set(__self__, "allow_zone_fallback", allow_zone_fallback)
         if evict_impacted_nodes is not None:
@@ -3497,29 +3497,29 @@ class ZonalShiftConfigArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowZoneFallback")
-    def allow_zone_fallback(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def allow_zone_fallback(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "allow_zone_fallback")
 
     @allow_zone_fallback.setter
-    def allow_zone_fallback(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def allow_zone_fallback(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "allow_zone_fallback", value)
 
     @_builtins.property
     @pulumi.getter(name="evictImpactedNodes")
-    def evict_impacted_nodes(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def evict_impacted_nodes(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "evict_impacted_nodes")
 
     @evict_impacted_nodes.setter
-    def evict_impacted_nodes(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def evict_impacted_nodes(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "evict_impacted_nodes", value)
 
     @_builtins.property
     @pulumi.getter(name="respectZonalShift")
-    def respect_zonal_shift(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def respect_zonal_shift(self) -> Optional[pulumi.Input[_builtins.bool]]:
         return pulumi.get(self, "respect_zonal_shift")
 
     @respect_zonal_shift.setter
-    def respect_zonal_shift(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def respect_zonal_shift(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "respect_zonal_shift", value)
 
 

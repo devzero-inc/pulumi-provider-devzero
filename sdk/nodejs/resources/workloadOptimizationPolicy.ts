@@ -19,16 +19,6 @@ export class WorkloadOptimizationPolicy extends pulumi.CustomResource {
         return new WorkloadOptimizationPolicy(name, undefined as any, { ...opts, id: id });
     }
 
-    /**
-     * Check whether an existing WorkloadOptimizationPolicy resource with the given ID exists.
-     *
-     * @param id The _unique_ provider ID of the resource to check.
-     * @param opts Optional settings to control the behavior of the CustomResource.
-     */
-    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("devzero:resources:WorkloadOptimizationPolicy", id, {}, { ...opts }, undefined);
-    }
-
     /** @internal */
     public static readonly __pulumiType = 'devzero:resources:WorkloadOptimizationPolicy';
 
@@ -282,111 +272,111 @@ export interface WorkloadOptimizationPolicyArgs {
     /**
      * Events that trigger a recommendation action. Valid: 'schedule', 'admission'.
      */
-    actionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    actionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * Allow in-place memory limit decrease (requires useInPlaceVerticalScaling).
      */
-    allowInPlaceMemoryLimitDecrease?: pulumi.Input<boolean | undefined>;
+    allowInPlaceMemoryLimitDecrease?: pulumi.Input<boolean>;
     /**
      * List of cluster IDs this policy applies to.
      */
-    clusterIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    clusterIds?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * Rule config mode: 'recommended' or 'custom'. Empty means unspecified (server default).
      */
-    configMode?: pulumi.Input<string | undefined>;
+    configMode?: pulumi.Input<string>;
     /**
      * Minimum minutes between successive actions. Default: 360.
      */
-    cooldownMinutes?: pulumi.Input<number | undefined>;
+    cooldownMinutes?: pulumi.Input<number>;
     /**
      * CPU pmax ratio threshold (0.0–1.0) used for pmax protection.
      */
-    cpuPmaxRatioThreshold?: pulumi.Input<number | undefined>;
+    cpuPmaxRatioThreshold?: pulumi.Input<number>;
     /**
      * CPU vertical scaling configuration.
      */
-    cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
+    cpuRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
     /**
      * Enable CPU startup boost to allow temporary higher CPU on pod start.
      */
-    cpuStartupBoostEnabled?: pulumi.Input<boolean | undefined>;
+    cpuStartupBoostEnabled?: pulumi.Input<boolean>;
     /**
      * Maximum seconds startup boost is allowed to run.
      */
-    cpuStartupMaxSeconds?: pulumi.Input<number | undefined>;
+    cpuStartupMaxSeconds?: pulumi.Input<number>;
     /**
      * Seconds after pod start before startup boost expires.
      */
-    cpuStartupSettleSeconds?: pulumi.Input<number | undefined>;
+    cpuStartupSettleSeconds?: pulumi.Input<number>;
     /**
      * Cron expression for scheduled actions (e.g. '0 2 * * *').
      */
-    cronSchedule?: pulumi.Input<string | undefined>;
+    cronSchedule?: pulumi.Input<string>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string>;
     /**
      * Events that trigger workload detection.
      */
-    detectionTriggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    detectionTriggers?: pulumi.Input<pulumi.Input<string>[]>;
     /**
      * When true, the policy is disabled and no recommendations are generated.
      */
-    disabled?: pulumi.Input<boolean | undefined>;
+    disabled?: pulumi.Input<boolean>;
     /**
      * Emergency response configuration for resource pressure events.
      */
-    emergencyResponse?: pulumi.Input<inputs.resources.EmergencyResponseConfigArgsArgs | undefined>;
+    emergencyResponse?: pulumi.Input<inputs.resources.EmergencyResponseConfigArgsArgs>;
     /**
      * Enable pmax (peak-max) protection to avoid OOM from burst load.
      */
-    enablePmaxProtection?: pulumi.Input<boolean | undefined>;
+    enablePmaxProtection?: pulumi.Input<boolean>;
     /**
      * When true, HPA management is enabled for matching workloads.
      */
-    hpaEnabled?: pulumi.Input<boolean | undefined>;
+    hpaEnabled?: pulumi.Input<boolean>;
     /**
      * How to size a workload that has a customer HPA. One of: 'size_normally', 'clamp_to_target', 'skip_scaled_resource', 'skip_workload'.
      */
-    hpaHandling?: pulumi.Input<string | undefined>;
+    hpaHandling?: pulumi.Input<string>;
     /**
      * Headroom below HPA target when hpaHandling is 'clamp_to_target' (percent, 0–90). Default: 20.
      */
-    hpaTargetHeadroomPercent?: pulumi.Input<number | undefined>;
+    hpaTargetHeadroomPercent?: pulumi.Input<number>;
     /**
      * Minimum CPU millicores during JVM startup.
      */
-    jvmCpuStartupFloorMillicores?: pulumi.Input<number | undefined>;
+    jvmCpuStartupFloorMillicores?: pulumi.Input<number>;
     /**
      * JVM heap optimization configuration.
      */
-    jvmHeapRule?: pulumi.Input<inputs.resources.JVMHeapRuleConfigArgsArgs | undefined>;
+    jvmHeapRule?: pulumi.Input<inputs.resources.JVMHeapRuleConfigArgsArgs>;
     /**
      * Include/exclude selector for workload kinds (e.g. 'Deployment', 'StatefulSet').
      */
-    kindSelector?: pulumi.Input<inputs.resources.StringSetSelectorArgsArgs | undefined>;
+    kindSelector?: pulumi.Input<inputs.resources.StringSetSelectorArgsArgs>;
     /**
      * Label selector for workloads.
      */
-    labelSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs | undefined>;
+    labelSelector?: pulumi.Input<inputs.resources.LabelSelectorArgsArgs>;
     /**
      * When true, use CRIU live migration instead of pod eviction.
      */
-    liveMigrationEnabled?: pulumi.Input<boolean | undefined>;
+    liveMigrationEnabled?: pulumi.Input<boolean>;
     /**
      * Metrics lookback window in seconds. Default: 7 days.
      */
-    lookbackPeriodSeconds?: pulumi.Input<number | undefined>;
+    lookbackPeriodSeconds?: pulumi.Input<number>;
     /**
      * Memory vertical scaling configuration.
      */
-    memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs | undefined>;
+    memoryRule?: pulumi.Input<inputs.resources.ResourceRuleConfigArgsArgs>;
     /**
      * Minimum percent change required before a new recommendation is applied.
      */
-    minChangePercent?: pulumi.Input<number | undefined>;
+    minChangePercent?: pulumi.Input<number>;
     /**
      * Human-friendly name for this optimization policy.
      */
@@ -394,29 +384,29 @@ export interface WorkloadOptimizationPolicyArgs {
     /**
      * Regular expression pattern to match workload names.
      */
-    namePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs | undefined>;
+    namePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs>;
     /**
      * Regular expression pattern to match namespace names.
      */
-    namespacePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs | undefined>;
+    namespacePattern?: pulumi.Input<inputs.resources.NamePatternArgsArgs>;
     /**
      * Include/exclude selector for namespaces.
      */
-    namespaceSelector?: pulumi.Input<inputs.resources.StringSetSelectorArgsArgs | undefined>;
+    namespaceSelector?: pulumi.Input<inputs.resources.StringSetSelectorArgsArgs>;
     /**
      * Memory pmax ratio threshold (0.0–1.0) used for pmax protection.
      */
-    pmaxRatioThreshold?: pulumi.Input<number | undefined>;
+    pmaxRatioThreshold?: pulumi.Input<number>;
     /**
      * When true, claim workloads owned by an external/CRD provider.
      */
-    takeOverExternal?: pulumi.Input<boolean | undefined>;
+    takeOverExternal?: pulumi.Input<boolean>;
     /**
      * When true, claim workloads already owned by another policy.
      */
-    takeOverOwned?: pulumi.Input<boolean | undefined>;
+    takeOverOwned?: pulumi.Input<boolean>;
     /**
      * When true, use in-place vertical scaling (IPVS) where supported.
      */
-    useInPlaceVerticalScaling?: pulumi.Input<boolean | undefined>;
+    useInPlaceVerticalScaling?: pulumi.Input<boolean>;
 }
