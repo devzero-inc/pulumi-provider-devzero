@@ -372,6 +372,10 @@ type NodePolicyArgs struct {
 	// AWS fallback for aws.role when neither role nor instanceProfile is set.
 	MasterOverrideRoleName *string `pulumi:"masterOverrideRoleName,optional"`
 
+	// Native Karpenter JSON documents (presence is authoritative over typed compatibility fields)
+	NodepoolSpec   *string `pulumi:"nodepoolSpec,optional"`
+	NodeclassSpecs *string `pulumi:"nodeclassSpecs,optional"`
+
 	// Raw Karpenter YAML (escape hatch for full customization)
 	Raw []RawKarpenterSpecArgs `pulumi:"raw,optional"`
 }
@@ -405,6 +409,8 @@ func (s *NodePolicyState) Annotate(a infer.Annotator) {
 	a.Describe(&s.NodeClassName, "Override name for the generated Karpenter NodeClass resource. Example: 'prod-aws-nodeclass'.")
 	a.Describe(&s.Aws, "AWS-specific EC2NodeClass configuration (subnets, AMIs, IAM role, EBS, etc.).")
 	a.Describe(&s.Azure, "Azure-specific AKSNodeClass configuration (VNet subnet, OS disk, image family, etc.).")
+	a.Describe(&s.NodepoolSpec, "Native Kubernetes NodePool.spec JSON document (excluding DevZero-owned paths). When set, this document is authoritative over typed compatibility fields; omitting it preserves legacy typed-field merge behavior.")
+	a.Describe(&s.NodeclassSpecs, "Native NodeClass.spec Kubernetes JSON objects keyed by cloud provider (aws, azure, gcp, oci). When set, this document is authoritative over typed provider fields; omitting it preserves legacy typed-field merge behavior.")
 	a.Describe(&s.Raw, "Raw Karpenter YAML for full NodePool/NodeClass customization — use only when structured fields are insufficient.")
 }
 
@@ -571,6 +577,14 @@ func nodePolicyArgsToProto(teamID, id string, a NodePolicyArgs) *apiv1.NodePolic
 	if a.MasterOverrideRoleName != nil {
 		p.MasterOverrideRoleName = *a.MasterOverrideRoleName
 	}
+	if a.NodepoolSpec != nil {
+		v := *a.NodepoolSpec
+		p.NodepoolSpec = &v
+	}
+	if a.NodeclassSpecs != nil {
+		v := *a.NodeclassSpecs
+		p.NodeclassSpecs = &v
+	}
 	return p
 }
 
@@ -614,6 +628,14 @@ func nodePolicyProtoToArgs(p *apiv1.NodePolicy) NodePolicyArgs {
 	a.CloudProviderId = int64PtrToIntPtr(p.CloudProviderId)
 	if p.MasterOverrideRoleName != "" {
 		a.MasterOverrideRoleName = &p.MasterOverrideRoleName
+	}
+	if p.NodepoolSpec != nil {
+		v := *p.NodepoolSpec
+		a.NodepoolSpec = &v
+	}
+	if p.NodeclassSpecs != nil {
+		v := *p.NodeclassSpecs
+		a.NodeclassSpecs = &v
 	}
 	return a
 }
